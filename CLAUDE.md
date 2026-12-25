@@ -1273,9 +1273,15 @@ riconoscerla passava per un'auto: server sul telefono acceso finché era collega
   `Need.MYGLASS` finché dura e per un minuto, per il tocco su un risultato. Non riceve niente più di un estraneo. Nel
   registro «myGlass collegata: non conta come auto»; con «Comanda da fuori: io.github.sirionero.myglass» non è stata
   riconosciuta. Col server fermo la prima ricerca lo fa partire ma myGlass non l'aspetta: risponde a quella dopo. Per questo
-  in `onDestroy` il minuto resta (con CAR, lì a 0, il server si fermava mentre partiva e non rispondeva mai). Se Android
-  congela Xonos prima del minuto (circa 10 s dopo che myGlass si scollega, da AOSP), il server resta congelato con lei e si
-  ferma al risveglio.
+  in `onDestroy` il minuto resta (con CAR, lì a 0, il server si fermava mentre partiva e non rispondeva mai).
+- **Il minuto di solito non finisce**: scollegata myGlass niente tiene sveglio Xonos, e da Android 14 dopo 10 s viene
+  congelato (dopo 10 minuti in 12 e 13; da `CachedAppOptimizer`), col server, che resta in memoria senza usare il processore
+  finché qualcosa sveglia Xonos o Android lo chiude. Al risveglio il timer scaduto si muove prima di chi lo ha svegliato:
+  fermava il server, e un'auto aspettava l'arresto e un avvio intero. Ora un timer in ritardo (`LATE_MS`) aspetta 3 s
+  (`WOKEN_MS`): un'auto, un'altra ricerca, il tocco su un risultato trovano il server acceso; se non serve a nessuno si
+  ferma. Solo se l'ultimo bisogno era MYGLASS. SCREEN, MYCAR e ACCOUNT scaduti mentre Xonos era congelato fermano il server
+  appena si sveglia, come su `main`, e lì l'auto aspetta ancora: per farlo valere anche per loro si toglie `glassLast` in
+  `ServerKeeper.plan`, da decidere con l'utente.
 - **Le ricerche da fuori** (`Searches`) restavano nella mappa finché viveva il servizio. Ora una se ne va con la sua ultima
   pagina o quando chi l'ha chiesta si scollega. `onGetSearchResult` le guarda subito, fuori dalla coroutine: di un browser di
   prima Media3 serve insieme le richieste uguali, e la prima toglie la voce. Le ultime 16 di `Menu.searches` restano:
@@ -1284,7 +1290,10 @@ riconoscerla passava per un'auto: server sul telefono acceso finché era collega
   `ServerKeeper` lì non ci sono).
 - Provato: `MyGlassCheckKt`, `KeeperCheckKt`; e il testo vero delle funzioni toccate, prima e dopo, con Media3, Android e
   tempo finti (fuori dal repository): 3000 giornate a caso di Gearslip, myCar, Android Auto, Bluetooth, un browser di Media3
-  e una finta myGlass, identiche. **Non provato**: sul telefono, con myGlass firmata davvero e con un'auto.
+  e una finta myGlass, identiche, e altre 4000 in cui Android congela Xonos, identiche. Un'auto che sveglia Xonos congelato
+  dopo una ricerca di myGlass (server finto: 8 s per partire, 4 per fermarsi) ha il menu dopo 0,9 s: su `main` dopo 8,9,
+  senza i 3 s dopo 12,4. **Non provato**: sul telefono, con myGlass firmata davvero, con un'auto, con un congelamento vero;
+  quanto dura un arresto vero non è misurato.
 
 ## Lingue
 

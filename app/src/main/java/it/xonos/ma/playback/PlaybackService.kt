@@ -5,6 +5,7 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
+import android.content.pm.PackageManager
 import android.media.AudioDeviceCallback
 import android.media.AudioDeviceInfo
 import android.media.AudioManager
@@ -209,7 +210,7 @@ class PlaybackService : MediaLibraryService() {
 
     override fun onDestroy() {
         // Il servizio se ne va (fermo e senza nessuno legato): da qui l'app può essere congelata in pochi secondi. Musica e
-        // auto non tengono più il server sul telefono; lo schermo e myCar sì, con le loro attese.
+        // auto non tengono più il server sul telefono; lo schermo, myCar e la domanda di myGlass sì, con le loro attese.
         destroyed = true
         // Prima che il lettore si chiuda: dove era arrivato, e l'ascolto in corso nel diario.
         noteListening(force = true)
@@ -359,7 +360,8 @@ class PlaybackService : MediaLibraryService() {
 
     /**
      * Chi comanda il lettore da fuori (Gearslip, l'autoradio col Bluetooth): finché c'è, il server sul telefono resta
-     * acceso. Non Xonos stesso (lo schermo, la notifica) né la ripresa dei media del sistema, che si lega anche lei.
+     * acceso. Non Xonos stesso (lo schermo, la notifica) né la ripresa dei media del sistema, che si lega anche lei. E
+     * nemmeno myGlass, che lo tiene solo finché aspetta una risposta (vedi [answer]).
      */
     private val outside = mutableSetOf<MediaSession.ControllerInfo>()
 
@@ -376,7 +378,7 @@ class PlaybackService : MediaLibraryService() {
      * Chi sfoglia il menu da fuori (Gearslip, Android Auto): finché c'è, è un viaggio in auto, il luogo degli ascolti nel
      * diario (vedi [Listening.carTrip]). Non basta comandare: cuffie, orologi e app come KDE Connect arrivano coi tasti
      * (per Media3 restano collegati fino a 5 minuti dopo l'ultimo comando), e non sono l'auto. Nemmeno il Bluetooth, che
-     * all'accensione sfoglia tutte le app: un'autoradio solo Bluetooth conta come telefono.
+     * all'accensione sfoglia tutte le app: un'autoradio solo Bluetooth conta come telefono. Né myGlass, che cerca dalla Home.
      */
     private val trips = mutableSetOf<MediaSession.ControllerInfo>()
 
@@ -386,6 +388,32 @@ class PlaybackService : MediaLibraryService() {
         change()
         val after = trips.isNotEmpty()
         if (before != after) listening.carTrip(after)
+    }
+
+    /**
+     * [who] è myGlass (vedi [MyGlass]). Niente scorciatoie nella build di prova: senza la firma vera è uno come gli altri.
+     */
+    private fun isMyGlass(who: MediaSession.ControllerInfo): Boolean = MyGlass.matches(
+        who.packageName,
+        packages = { packageManager.getPackagesForUid(who.uid) },
+        signed = { pkg, sha256 ->
+            Build.VERSION.SDK_INT >= Build.VERSION_CODES.P &&
+                packageManager.hasSigningCertificate(pkg, sha256, PackageManager.CERT_INPUT_SHA256)
+        },
+    )
+
+    /**
+     * Risponde a una domanda da fuori: un elenco, una ricerca. Il server sul telefono per un'auto resta acceso finché è
+     * collegata ([outside]); per myGlass finché dura la domanda. A [reply] va il bisogno di chi chiede.
+     */
+    private fun <T> answer(who: MediaSession.ControllerInfo, reply: suspend (Need) -> T): ListenableFuture<T> = scope.future {
+        if (!isMyGlass(who)) return@future reply(Need.CAR)
+        app.keeper.hold(Need.MYGLASS)
+        try {
+            reply(Need.MYGLASS)
+        } finally {
+            app.keeper.release(Need.MYGLASS)
+        }
     }
 
     /** Come ci presentiamo a Music Assistant, deciso a ogni connessione (la rete può essere cambiata). */
@@ -468,9 +496,9 @@ class PlaybackService : MediaLibraryService() {
     /**
      * Gearslip e myCar chiedono il menu appena si collegano, spesso prima che Xonos sia collegato a Music Assistant
      * (all'avvio, o col server sul telefono che parte): si aspetta il collegamento, al massimo [BROWSE_WAIT_MS],
-     * invece di rispondere con cartelle in errore e voci vuote che l'auto poi non richiede.
+     * invece di rispondere con cartelle in errore e voci vuote che l'auto poi non richiede. [need] è di chi chiede.
      */
-    private suspend fun awaitConnected() {
+    private suspend fun awaitConnected(need: Need) {
         val now = app.repo.connection.value
         // Niente da aspettare: senza un Music Assistant scelto, con un problema che non passa da solo (token, versione,
         // indirizzo), col server sul telefono da aggiornare o che Xonos non prova più ad avviare, o dopo un'attesa già
@@ -481,7 +509,7 @@ class PlaybackService : MediaLibraryService() {
         val ok = if (server != null) {
             if (!server.installed) return
             // Fermo perché nessuno lo usava (o chiuso da Android): l'auto lo risveglia, e il menu aspetta che riparta.
-            app.keeper.touch(Need.CAR)
+            app.keeper.touch(need)
             withTimeoutOrNull(PHONE_BROWSE_WAIT_MS) {
                 while (app.repo.connection.value !is Connection.Connected) {
                     if (server.state == PhoneServerControl.State.FAILED && app.phoneServerGivenUp) return@withTimeoutOrNull false
@@ -675,7 +703,9 @@ class PlaybackService : MediaLibraryService() {
             controller: MediaSession.ControllerInfo,
         ): ListenableFuture<MediaSession.ConnectionResult> {
             val pkg = controller.packageName
-            if (pkg != this@PlaybackService.packageName && pkg != SYSTEM_UI) {
+            if (isMyGlass(controller)) {
+                Log.i(TAG, "myGlass collegata: non conta come auto")
+            } else if (pkg != this@PlaybackService.packageName && pkg != SYSTEM_UI) {
                 outsideChanged {
                     if (outside.add(controller)) Log.i(TAG, "Comanda da fuori: $pkg")
                 }
@@ -694,7 +724,7 @@ class PlaybackService : MediaLibraryService() {
             params: LibraryParams?,
         ): ListenableFuture<LibraryResult<MediaItem>> {
             val pkg = browser.packageName
-            if (pkg != this@PlaybackService.packageName && pkg != SYSTEM_UI && pkg !in BLUETOOTH) {
+            if (pkg != this@PlaybackService.packageName && pkg != SYSTEM_UI && pkg !in BLUETOOTH && !isMyGlass(browser)) {
                 tripsChanged { trips.add(browser) }
             }
             return Futures.immediateFuture(LibraryResult.ofItem(tree.root(), params))
@@ -718,8 +748,8 @@ class PlaybackService : MediaLibraryService() {
             page: Int,
             pageSize: Int,
             params: LibraryParams?,
-        ): ListenableFuture<LibraryResult<ImmutableList<MediaItem>>> = scope.future {
-            awaitConnected()
+        ): ListenableFuture<LibraryResult<ImmutableList<MediaItem>>> = answer(browser) { need ->
+            awaitConnected(need)
             try {
                 LibraryResult.ofItemList(tree.children(parentId).page(page, pageSize), params)
             } catch (e: Exception) {
@@ -733,8 +763,8 @@ class PlaybackService : MediaLibraryService() {
             browser: MediaSession.ControllerInfo,
             query: String,
             params: LibraryParams?,
-        ): ListenableFuture<LibraryResult<Void>> = scope.future {
-            awaitConnected()
+        ): ListenableFuture<LibraryResult<Void>> = answer(browser) { need ->
+            awaitConnected(need)
             val results = try {
                 tree.search(query)
             } catch (e: Exception) {
@@ -753,9 +783,9 @@ class PlaybackService : MediaLibraryService() {
             page: Int,
             pageSize: Int,
             params: LibraryParams?,
-        ): ListenableFuture<LibraryResult<ImmutableList<MediaItem>>> = scope.future {
+        ): ListenableFuture<LibraryResult<ImmutableList<MediaItem>>> = answer(browser) { need ->
             // onSearch ha già aspettato e messo i risultati.
-            if (searches[query] == null) awaitConnected()
+            if (searches[query] == null) awaitConnected(need)
             try {
                 val results = searches[query] ?: tree.search(query)
                 LibraryResult.ofItemList(results.page(page, pageSize), params)

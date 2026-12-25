@@ -19,6 +19,7 @@ import kotlin.coroutines.resume
  * - ogni bisogno ha la sua scadenza (schermo lasciato con 3 minuti e musica con 0: si ferma dopo i 3 minuti);
  * - lasciare un bisogno mai tenuto non fa niente; dopo l'app tolta dai recenti l'attesa si accorcia;
  * - un bisogno che arriva mentre il server si ferma lo fa ripartire, anche se lo stato dice ancora "acceso";
+ * - una domanda di myGlass lo tiene acceso finché dura, e un minuto dopo;
  * - se Xonos non usa il server sul telefono, non parte mai.
  */
 fun main() = runBlocking {
@@ -219,6 +220,27 @@ fun main() = runBlocking {
         b.keeper.touch(Need.CAR, 1_000)
         b.time.advance(10 * minute)
         check("Un bisogno di un momento non lascia un bisogno tenuto", b.server.alive && b.server.stops == 1 && b.server.starts == 2)
+        b.job.cancel()
+    }
+
+    run {
+        // myGlass cerca col server fermo, e la domanda dura più della sua attesa (il server che parte, un servizio lento).
+        val b = bench()
+        b.keeper.hold(Need.MYGLASS)
+        b.time.settle()
+        check("Una domanda di myGlass avvia il server", b.server.alive && b.server.starts == 1)
+        b.time.advance(5 * minute)
+        check("... che non si ferma finché dura", b.server.alive && b.server.stops == 0)
+        // Due ricerche insieme: myGlass non ha aspettato la prima e ha chiesto di nuovo.
+        b.keeper.hold(Need.MYGLASS)
+        b.keeper.release(Need.MYGLASS)
+        b.time.advance(5 * minute)
+        check("... nemmeno se una finisce e un'altra no", b.server.alive && b.server.stops == 0)
+        b.keeper.release(Need.MYGLASS)
+        b.time.advance(minute - 1_000)
+        check("Avuta la risposta, resta acceso un minuto", b.server.alive && b.server.stops == 0)
+        b.time.advance(2_000)
+        check("... poi si ferma: niente lo tiene come per un'auto", !b.server.alive && b.server.stops == 1 && !b.keeper.wanted, b.server.events.toString())
         b.job.cancel()
     }
 

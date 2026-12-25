@@ -20,10 +20,10 @@ private const val MINUTE = 60_000L
  * cpu"): prima restava acceso dall'apertura dell'app fino a quando Android chiudeva tutto.
  *
  * I bisogni ([Need]): lo schermo di Xonos, la musica che suona o sta per suonare, chi comanda da fuori (Gearslip,
- * l'autoradio col Bluetooth), il ponte di myCar, l'account chiesto da myCar. [hold] tiene un bisogno e fa partire il
- * server, se Xonos lo usa; [release] lo lascia, ma il server resta acceso ancora per l'attesa del bisogno (tornando
- * subito non si aspetta l'avvio); [touch] è un bisogno di un momento. Quando tutti i bisogni sono scaduti il server si
- * ferma, e il primo che arriva dopo lo fa ripartire. Avvio e arresto vanno uno alla volta.
+ * l'autoradio col Bluetooth), il ponte di myCar, l'account chiesto da myCar, una domanda di myGlass. [hold] tiene un
+ * bisogno e fa partire il server, se Xonos lo usa; [release] lo lascia, ma il server resta acceso ancora per l'attesa
+ * del bisogno (tornando subito non si aspetta l'avvio); [touch] è un bisogno di un momento. Quando tutti i bisogni sono
+ * scaduti il server si ferma, e il primo che arriva dopo lo fa ripartire. Avvio e arresto vanno uno alla volta.
  *
  * Un bisogno si può tenere più volte (due schermate aperte insieme): conta quante, e si lascia quando l'ultima lo lascia.
  *
@@ -66,6 +66,12 @@ class ServerKeeper(
 
         /** myCar ha chiesto l'account. */
         ACCOUNT(2 * MINUTE),
+
+        /**
+         * myGlass aspetta la risposta a una ricerca. Si scollega appena l'ha, o dopo pochi secondi: il minuto è per il tocco
+         * su un risultato, e per riprovare quando il server era fermo e stava ancora partendo.
+         */
+        MYGLASS(1 * MINUTE),
     }
 
     private class Hold {

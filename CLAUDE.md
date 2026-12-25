@@ -158,7 +158,8 @@ prima di cominciare: le cose scritte qui sono già state verificate, non vanno r
 | `data/AccountProvider.kt` | L'account (indirizzi, token, nome utente) per myCar, che ha Xonos dentro di sé: `content://it.xonos.ma.account`, metodo `account`; risponde solo a `io.github.sirionero.mycar` (e `.dev`) firmati col certificato di myCar (SHA-256 `e477a479…cccc31`), a nessun altro |
 | `data/MyCarBridge.kt` | Il ponte per myCar lasciata fuori da Tailscale (dalla 0.1.40): myCar si lega al servizio (azione `io.github.sirionero.mycar.BRIDGE`) e gli chiede una connessione verso Music Assistant; Xonos la apre e le passa l'altro capo di un socket locale. Solo a myCar firmata col suo certificato (la build di prova anche a myCar `.dev`), solo verso gli indirizzi scritti qui. Risposte: OK 1, NOT_MYCAR 2, NOT_OURS 3, NO_ANSWER 4, OTHER 0 |
 | `phone/MainActivity.kt` | L'app sul telefono: Compose, lingua, MediaController verso il servizio finché è in vista |
-| `phone/model/ServerKeeper.kt` | Quando il server sul telefono serve (schermo, musica, auto, myCar, account): lo avvia e lo ferma dopo un'attesa (dalla 0.1.55, `KeeperCheckKt`) |
+| `playback/MyGlass.kt`, `playback/Searches.kt` | Chi è myGlass, che cerca da fuori ma non è un'auto; i risultati delle ricerche da fuori finché non vengono ritirati, mai più di quattro (`MyGlassCheckKt`) |
+| `phone/model/ServerKeeper.kt` | Quando il server sul telefono serve (schermo, musica, auto, myCar, account, una domanda di myGlass): lo avvia e lo ferma dopo un'attesa (dalla 0.1.55, `KeeperCheckKt`) |
 | `data/Logged.kt` | Cosa può finire nel logcat: tipi d'errore e forme degli id, mai titoli, nomi, indirizzi (`LoggedCheckKt`) |
 | `server/ServerLines.kt` | Le righe del server verso il logcat: solo `XONOS_LOG`, stati e uscita grezza, mai i record di Music Assistant (`ServerLinesCheckKt`) |
 | `phone/ControllerLink.kt` | `PlayerLink` dal MediaController: lo stesso `MaPlayer` che vede Gearslip |
@@ -1256,6 +1257,34 @@ brani della coda segnati non disponibili per sempre (`queue_item.available = Fal
   niente nome né istanza nelle righe di Xonos. Non coperti dall'autotest: le righe cambiate dentro play_index e il
   precarico (`load_next_queue_item`), il ripristino della coda dalla cache. **Non provato**: sul telefono (la rete tolta e
   ridata a Xonos, `onBlockedStatusChanged`) e con Spotify vero.
+
+## myGlass che cerca (ramo `claude/myglass-ricerca`)
+
+myGlass (`SirioNero/myGlass`), la Home dello stesso autore, cercherà in Xonos come un browser di prima: si collega, cerca, si
+scollega alla risposta o dopo 3 s; il tocco su un risultato è un collegamento nuovo con `playFromMediaId`. Senza
+riconoscerla passava per un'auto: server sul telefono acceso finché era collegata, e un viaggio nel diario.
+- **Chi è** (`MyGlass`, `PlaybackService.isMyGlass`): il pacchetto esatto, che sia di chi chiama, col suo certificato. Mai
+  `.dev`, e nessuna scorciatoia nella build di prova. In Media3 1.11.1 il nome di un browser di prima è quello che il
+  `MediaBrowserService` di Android ha confrontato con l'uid (`connect`: letto nei sorgenti da Android 8 a 17). Quello di un
+  MediaController lo dichiara lui, e `MediaSessionRecord` lo passa com'è (letto da Android 13 a 17), anche se Media3 da
+  Android 13 lo dà per verificato: per questo la regola parte dall'uid. Xonos non ha `<queries>` ma vede myGlass lo stesso:
+  chi si lega a un servizio diventa visibile all'app del servizio (`grantImplicitAccess` in `ActiveServices`).
+- **Cosa cambia per lei**: niente viaggio e niente `Need.CAR`. Ogni domanda (`answer`: un elenco, una ricerca) tiene
+  `Need.MYGLASS` finché dura e per un minuto, per il tocco su un risultato. Non riceve niente più di un estraneo. Nel
+  registro «myGlass collegata: non conta come auto»; con «Comanda da fuori: io.github.sirionero.myglass» non è stata
+  riconosciuta. Col server fermo la prima ricerca lo fa partire ma myGlass non l'aspetta: risponde a quella dopo. Per questo
+  in `onDestroy` il minuto resta (con CAR, lì a 0, il server si fermava mentre partiva e non rispondeva mai). Se Android
+  congela Xonos prima del minuto (circa 10 s dopo che myGlass si scollega, da AOSP), il server resta congelato con lei e si
+  ferma al risveglio.
+- **Le ricerche da fuori** (`Searches`) restavano nella mappa finché viveva il servizio. Ora una se ne va con la sua ultima
+  pagina o quando chi l'ha chiesta si scollega. `onGetSearchResult` le guarda subito, fuori dalla coroutine: di un browser di
+  prima Media3 serve insieme le richieste uguali, e la prima toglie la voce. Le ultime 16 di `Menu.searches` restano:
+  servono ad aprire le cartelle dei risultati.
+- Da portare in myCar: solo `Searches` (il suo `PlaybackService` ha la stessa mappa; non è esportato, e viaggi e
+  `ServerKeeper` lì non ci sono).
+- Provato: `MyGlassCheckKt`, `KeeperCheckKt`; e il testo vero delle funzioni toccate, prima e dopo, con Media3, Android e
+  tempo finti (fuori dal repository): 3000 giornate a caso di Gearslip, myCar, Android Auto, Bluetooth, un browser di Media3
+  e una finta myGlass, identiche. **Non provato**: sul telefono, con myGlass firmata davvero e con un'auto.
 
 ## Lingue
 

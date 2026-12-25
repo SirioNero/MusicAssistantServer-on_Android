@@ -2,8 +2,8 @@ package it.xonos.ma.playback
 
 /**
  * myGlass, la Home dello stesso autore, cerca in Xonos collegandosi come fa un'auto, ma non lo è: niente viaggio nel
- * diario, e il server sul telefono acceso solo per la sua domanda (vedi [PlaybackService]). Riconoscerla non le dà niente
- * che non abbia un estraneo.
+ * diario, e il server sul telefono acceso solo per la sua domanda e per un minuto dopo (vedi [PlaybackService]).
+ * Riconoscerla non le dà niente che non abbia un estraneo.
  *
  * Senza Android: il banco di prova (MyGlassCheck) prova la regola.
  */

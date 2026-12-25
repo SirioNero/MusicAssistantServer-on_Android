@@ -362,7 +362,7 @@ class PlaybackService : MediaLibraryService() {
     /**
      * Chi comanda il lettore da fuori (Gearslip, l'autoradio col Bluetooth): finché c'è, il server sul telefono resta
      * acceso. Non Xonos stesso (lo schermo, la notifica) né la ripresa dei media del sistema, che si lega anche lei. E
-     * nemmeno myGlass, che lo tiene solo finché aspetta una risposta (vedi [answer]).
+     * nemmeno myGlass, che lo tiene solo finché aspetta una risposta e per un minuto dopo (vedi [answer]).
      */
     private val outside = mutableSetOf<MediaSession.ControllerInfo>()
 
@@ -405,7 +405,8 @@ class PlaybackService : MediaLibraryService() {
 
     /**
      * Risponde a una domanda da fuori: un elenco, una ricerca. Il server sul telefono per un'auto resta acceso finché è
-     * collegata ([outside]); per myGlass finché dura la domanda. A [reply] va il bisogno di chi chiede.
+     * collegata ([outside]); per myGlass finché dura la domanda e per un minuto dopo. A [reply] va il bisogno di chi
+     * chiede.
      */
     private fun <T> answer(who: MediaSession.ControllerInfo, reply: suspend (Need) -> T): ListenableFuture<T> = scope.future {
         if (!isMyGlass(who)) return@future reply(Need.CAR)

@@ -5,7 +5,7 @@ import it.xonos.ma.playback.Searches
 
 /**
  * myGlass che cerca in Xonos, senza Android: chi è myGlass ([MyGlass]) e la mappa delle ricerche da fuori che si svuota
- * ([Searches]). Il server acceso solo per la sua domanda lo prova KeeperCheck.
+ * ([Searches]). Il server acceso solo per la sua domanda, e per un minuto dopo, lo prova KeeperCheck.
  */
 fun main() {
     var failures = 0

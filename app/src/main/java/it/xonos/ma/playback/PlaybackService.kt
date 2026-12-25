@@ -97,7 +97,7 @@ class PlaybackService : MediaLibraryService() {
 
     private val scope = MainScope()
     private val main = Handler(Looper.getMainLooper())
-    private val searches = mutableMapOf<String, List<MediaItem>>()
+    private val searches = Searches<MediaSession.ControllerInfo, MediaItem>()
 
     private var wakeLock: PowerManager.WakeLock? = null
     private var wifiLock: WifiManager.WifiLock? = null
@@ -260,6 +260,7 @@ class PlaybackService : MediaLibraryService() {
         if (intent?.action == LEGACY_BROWSER) {
             outsideChanged { outside.removeAll { it.controllerVersion == MediaSession.ControllerInfo.LEGACY_CONTROLLER_VERSION } }
             tripsChanged { trips.removeAll { it.controllerVersion == MediaSession.ControllerInfo.LEGACY_CONTROLLER_VERSION } }
+            searches.forget { it.controllerVersion == MediaSession.ControllerInfo.LEGACY_CONTROLLER_VERSION }
         }
         super.onUnbind(intent)
         return true
@@ -716,6 +717,7 @@ class PlaybackService : MediaLibraryService() {
         override fun onDisconnected(session: MediaSession, controller: MediaSession.ControllerInfo) {
             outsideChanged { outside.remove(controller) }
             tripsChanged { trips.remove(controller) }
+            searches.forget { it == controller }
         }
 
         override fun onGetLibraryRoot(
@@ -771,7 +773,8 @@ class PlaybackService : MediaLibraryService() {
                 Log.w(TAG, "Ricerca non riuscita: ${Logged.error(e)}")
                 emptyList()
             }
-            searches[query] = results
+            // Chi intanto si è scollegato non li ritirerà.
+            if (browser in session.connectedControllers) searches.put(browser, query, results)
             session.notifySearchResultChanged(browser, query, results.size, params)
             LibraryResult.ofVoid()
         }
@@ -783,14 +786,23 @@ class PlaybackService : MediaLibraryService() {
             page: Int,
             pageSize: Int,
             params: LibraryParams?,
-        ): ListenableFuture<LibraryResult<ImmutableList<MediaItem>>> = answer(browser) { need ->
-            // onSearch ha già aspettato e messo i risultati.
-            if (searches[query] == null) awaitConnected(need)
-            try {
-                val results = searches[query] ?: tree.search(query)
-                LibraryResult.ofItemList(results.page(page, pageSize), params)
-            } catch (e: Exception) {
-                LibraryResult.ofError(SessionError.ERROR_IO)
+        ): ListenableFuture<LibraryResult<ImmutableList<MediaItem>>> {
+            // onSearch ha già aspettato e messo i risultati. Si guardano subito, non nella coroutine: di un browser di prima
+            // Media3 serve insieme tutte le ricerche uguali, e la prima servita toglie la voce.
+            val ready = searches[browser, query]
+            if (ready != null) {
+                return scope.future {
+                    searches.served(browser, query, page, pageSize)
+                    LibraryResult.ofItemList(ready.page(page, pageSize), params)
+                }
+            }
+            return answer(browser) { need ->
+                awaitConnected(need)
+                try {
+                    LibraryResult.ofItemList(tree.search(query).page(page, pageSize), params)
+                } catch (e: Exception) {
+                    LibraryResult.ofError(SessionError.ERROR_IO)
+                }
             }
         }
 

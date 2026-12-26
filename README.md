@@ -184,15 +184,27 @@ Bug reports and pull requests are welcome, especially from people trying Xonos i
 
 `tools/` has what’s needed to check Xonos without a phone: a test Music Assistant in Docker, a JVM harness that does what the car and the phone app do, `tools/screens`, which draws the phone’s screens to PNG with Compose Desktop, and `tools/server`, which checks Music Assistant for the phone on a computer or on the emulator (see `tools/README.md`).
 
-### Donations
+### Pour Binks a sake
 
-Xonos is free and has no ads. If it’s useful to you, you can support it with bitcoin:
+<p align="center">
+  <img src="docs/pour-binks-a-sake.svg" alt="Pour Binks a sake: a QR code for Bitcoin and one for Lightning" width="820">
+</p>
+
+Xonos is a free app, with no ads and no tracking. Pour Binks a sake to support the project.
+
+**Bitcoin**: send any amount to this address from your Bitcoin wallet.
 
 ```
 bc1qu8q2sc5kuccjj3zpzzfpj85xn7szp73nae9xlx
 ```
 
 The same address is in the app, at the bottom of Settings, with buttons to copy it or open your wallet.
+
+**Lightning**: send any amount to this offer from a Lightning wallet that reads BOLT12 offers. The same offer works every time.
+
+```
+lno1pgqppmsrse80qf0aara4slvcjxrvu6j2rp5ftmjy4yntlsmsutpkvkt6878s8qcdajhkvvql4u7uzy3kprze6scetxlelt6zsez7cvr9gu8r5hv8qgp5lxfp2qmwy5p2373s6v2uk3qhf37j7jswy4attxwv4guvjpwwlygqx0zjdyg56psvp2dp85030cva49xwpu2kzy42jv4qemts386yhdfe8673xfvhmv20c9pqq96lxfjht0gmjwrsx6lesqazfguy0w8d4py64upykyrhc9tp950tqlhmvej3xqcnet5pqqedmqpphys3at8e8tsj4sm6p0ejgm0q6h3sn8ha7gl6vqhxcp6e2n2ehz3qq2afrj9kmuych7gdjwkr4uvq
+```
 
 ### License
 
@@ -317,15 +329,27 @@ Home Assistant Cloud (Nabu Casa) solo llega a Home Assistant, no al puerto de Mu
 
 Los informes de errores y las pull requests son bienvenidos, sobre todo de quien prueba Xonos en el coche con instalaciones de Music Assistant distintas. Al informar de un problema, indica tu teléfono y tu coche, las versiones de Gearslip o myCar y de Music Assistant, y lo que ves y oyes. Cómo compilar y el mapa del código están en inglés: [Building](#building) y [Contributing](#contributing).
 
-### Donaciones
+### Invita a Binks a un sake
 
-Xonos es gratuito y no tiene anuncios. Si te resulta útil, puedes apoyarlo con bitcoin:
+<p align="center">
+  <img src="docs/pour-binks-a-sake.svg" alt="Invita a Binks a un sake: un código QR para Bitcoin y otro para Lightning" width="820">
+</p>
+
+Xonos es una app gratuita, sin anuncios y sin rastreo. Invita a Binks a un sake para apoyar el proyecto.
+
+**Bitcoin**: envía cualquier cantidad a esta dirección desde tu monedero Bitcoin.
 
 ```
 bc1qu8q2sc5kuccjj3zpzzfpj85xn7szp73nae9xlx
 ```
 
 La misma dirección está en la app, al final de Ajustes, con botones para copiarla o abrirla en tu monedero.
+
+**Lightning**: envía cualquier cantidad a esta oferta desde un monedero Lightning que lea ofertas BOLT12. La misma oferta sirve siempre.
+
+```
+lno1pgqppmsrse80qf0aara4slvcjxrvu6j2rp5ftmjy4yntlsmsutpkvkt6878s8qcdajhkvvql4u7uzy3kprze6scetxlelt6zsez7cvr9gu8r5hv8qgp5lxfp2qmwy5p2373s6v2uk3qhf37j7jswy4attxwv4guvjpwwlygqx0zjdyg56psvp2dp85030cva49xwpu2kzy42jv4qemts386yhdfe8673xfvhmv20c9pqq96lxfjht0gmjwrsx6lesqazfguy0w8d4py64upykyrhc9tp950tqlhmvej3xqcnet5pqqedmqpphys3at8e8tsj4sm6p0ejgm0q6h3sn8ha7gl6vqhxcp6e2n2ehz3qq2afrj9kmuych7gdjwkr4uvq
+```
 
 ### Licencia
 
@@ -450,15 +474,27 @@ Home Assistant Cloud (Nabu Casa) n’atteint que Home Assistant, pas le port de 
 
 Les rapports de bugs et les pull requests sont les bienvenus, surtout de la part de ceux qui essaient Xonos en voiture avec des installations Music Assistant différentes. Pour signaler un problème, indiquez votre téléphone et votre voiture, vos versions de Gearslip ou myCar et de Music Assistant, et ce que vous voyez et entendez. La compilation et le plan du code sont en anglais : [Building](#building) et [Contributing](#contributing).
 
-### Dons
+### Offrez un saké à Binks
 
-Xonos est gratuit et sans publicité. S’il vous est utile, vous pouvez le soutenir en bitcoins :
+<p align="center">
+  <img src="docs/pour-binks-a-sake.svg" alt="Offrez un saké à Binks : un code QR pour Bitcoin et un pour Lightning" width="820">
+</p>
+
+Xonos est une app gratuite, sans publicité ni pistage. Offrez un saké à Binks pour soutenir le projet.
+
+**Bitcoin** : envoyez le montant de votre choix à cette adresse depuis votre portefeuille Bitcoin.
 
 ```
 bc1qu8q2sc5kuccjj3zpzzfpj85xn7szp73nae9xlx
 ```
 
 La même adresse est dans l’app, en bas des Réglages, avec des boutons pour la copier ou l’ouvrir dans votre portefeuille.
+
+**Lightning** : envoyez le montant de votre choix à cette offre depuis un portefeuille Lightning qui lit les offres BOLT12. La même offre sert à chaque fois.
+
+```
+lno1pgqppmsrse80qf0aara4slvcjxrvu6j2rp5ftmjy4yntlsmsutpkvkt6878s8qcdajhkvvql4u7uzy3kprze6scetxlelt6zsez7cvr9gu8r5hv8qgp5lxfp2qmwy5p2373s6v2uk3qhf37j7jswy4attxwv4guvjpwwlygqx0zjdyg56psvp2dp85030cva49xwpu2kzy42jv4qemts386yhdfe8673xfvhmv20c9pqq96lxfjht0gmjwrsx6lesqazfguy0w8d4py64upykyrhc9tp950tqlhmvej3xqcnet5pqqedmqpphys3at8e8tsj4sm6p0ejgm0q6h3sn8ha7gl6vqhxcp6e2n2ehz3qq2afrj9kmuych7gdjwkr4uvq
+```
 
 ### Licence
 
@@ -583,15 +619,27 @@ Home Assistant Cloud (Nabu Casa) erreicht nur Home Assistant, nicht den Port von
 
 Fehlerberichte und Pull Requests sind willkommen, besonders von allen, die Xonos im Auto mit unterschiedlichen Music-Assistant-Setups ausprobieren. Wenn du ein Problem meldest, nenne Handy und Auto, deine Versionen von Gearslip oder myCar und von Music Assistant und was du siehst und hörst. Bauen und Code-Übersicht stehen auf Englisch: [Building](#building) und [Contributing](#contributing).
 
-### Spenden
+### Spendier Binks einen Sake
 
-Xonos ist kostenlos und werbefrei. Wenn es dir nützt, kannst du es mit Bitcoin unterstützen:
+<p align="center">
+  <img src="docs/pour-binks-a-sake.svg" alt="Spendier Binks einen Sake: ein QR-Code für Bitcoin und einer für Lightning" width="820">
+</p>
+
+Xonos ist eine kostenlose App, ohne Werbung und ohne Tracking. Spendier Binks einen Sake, um das Projekt zu unterstützen.
+
+**Bitcoin**: Sende einen beliebigen Betrag aus deiner Bitcoin-Wallet an diese Adresse.
 
 ```
 bc1qu8q2sc5kuccjj3zpzzfpj85xn7szp73nae9xlx
 ```
 
 Dieselbe Adresse steht in der App, unten in den Einstellungen, mit Knöpfen zum Kopieren oder zum Öffnen in deiner Wallet.
+
+**Lightning**: Sende einen beliebigen Betrag aus einer Lightning-Wallet, die BOLT12-Angebote liest, an dieses Angebot. Dasselbe Angebot gilt jedes Mal.
+
+```
+lno1pgqppmsrse80qf0aara4slvcjxrvu6j2rp5ftmjy4yntlsmsutpkvkt6878s8qcdajhkvvql4u7uzy3kprze6scetxlelt6zsez7cvr9gu8r5hv8qgp5lxfp2qmwy5p2373s6v2uk3qhf37j7jswy4attxwv4guvjpwwlygqx0zjdyg56psvp2dp85030cva49xwpu2kzy42jv4qemts386yhdfe8673xfvhmv20c9pqq96lxfjht0gmjwrsx6lesqazfguy0w8d4py64upykyrhc9tp950tqlhmvej3xqcnet5pqqedmqpphys3at8e8tsj4sm6p0ejgm0q6h3sn8ha7gl6vqhxcp6e2n2ehz3qq2afrj9kmuych7gdjwkr4uvq
+```
 
 ### Lizenz
 
@@ -716,15 +764,27 @@ Home Assistant Cloud (Nabu Casa) arriva solo a Home Assistant, non alla porta di
 
 Segnalazioni e pull request sono benvenute, soprattutto da chi prova Xonos in auto con impianti Music Assistant diversi. Quando segnali un problema indica telefono e auto, la versione di Gearslip o myCar e di Music Assistant, e cosa vedi e senti. Come si compila e la mappa del codice sono in inglese: [Building](#building) e [Contributing](#contributing).
 
-### Donazioni
+### Offri un liquore a Binks
 
-Xonos è gratuito e senza pubblicità. Se ti è utile, puoi sostenerlo con dei bitcoin:
+<p align="center">
+  <img src="docs/pour-binks-a-sake.svg" alt="Offri un liquore a Binks: un codice QR per Bitcoin e uno per Lightning" width="820">
+</p>
+
+Xonos è un’app gratuita, senza pubblicità e senza tracciamento. Offri un liquore a Binks per sostenere il progetto.
+
+**Bitcoin**: manda quanto vuoi a questo indirizzo dal tuo portafoglio Bitcoin.
 
 ```
 bc1qu8q2sc5kuccjj3zpzzfpj85xn7szp73nae9xlx
 ```
 
 Lo stesso indirizzo è nell’app, in fondo alle Impostazioni, con i pulsanti per copiarlo o aprire il tuo portafoglio.
+
+**Lightning**: manda quanto vuoi a questa offerta da un portafoglio Lightning che legge le offerte BOLT12. La stessa offerta vale ogni volta.
+
+```
+lno1pgqppmsrse80qf0aara4slvcjxrvu6j2rp5ftmjy4yntlsmsutpkvkt6878s8qcdajhkvvql4u7uzy3kprze6scetxlelt6zsez7cvr9gu8r5hv8qgp5lxfp2qmwy5p2373s6v2uk3qhf37j7jswy4attxwv4guvjpwwlygqx0zjdyg56psvp2dp85030cva49xwpu2kzy42jv4qemts386yhdfe8673xfvhmv20c9pqq96lxfjht0gmjwrsx6lesqazfguy0w8d4py64upykyrhc9tp950tqlhmvej3xqcnet5pqqedmqpphys3at8e8tsj4sm6p0ejgm0q6h3sn8ha7gl6vqhxcp6e2n2ehz3qq2afrj9kmuych7gdjwkr4uvq
+```
 
 ### Licenza
 
@@ -849,15 +909,27 @@ O Home Assistant Cloud (Nabu Casa) só chega ao Home Assistant, não à porta do
 
 Relatos de bugs e pull requests são bem-vindos, principalmente de quem testa o Xonos no carro com instalações diferentes do Music Assistant. Ao relatar um problema, informe seu telefone e seu carro, as versões do Gearslip ou do myCar e do Music Assistant, e o que você vê e ouve. A compilação e o mapa do código estão em inglês: [Building](#building) e [Contributing](#contributing).
 
-### Doações
+### Pague um saquê para o Binks
 
-O Xonos é gratuito e sem anúncios. Se for útil para você, pode apoiá-lo com bitcoin:
+<p align="center">
+  <img src="docs/pour-binks-a-sake.svg" alt="Pague um saquê para o Binks: um código QR para Bitcoin e outro para Lightning" width="820">
+</p>
+
+O Xonos é um app gratuito, sem anúncios e sem rastreamento. Pague um saquê para o Binks e apoie o projeto.
+
+**Bitcoin**: envie qualquer valor para este endereço pela sua carteira Bitcoin.
 
 ```
 bc1qu8q2sc5kuccjj3zpzzfpj85xn7szp73nae9xlx
 ```
 
 O mesmo endereço está no app, no fim das Configurações, com botões para copiá-lo ou abri-lo na sua carteira.
+
+**Lightning**: envie qualquer valor para esta oferta por uma carteira Lightning que leia ofertas BOLT12. A mesma oferta vale sempre.
+
+```
+lno1pgqppmsrse80qf0aara4slvcjxrvu6j2rp5ftmjy4yntlsmsutpkvkt6878s8qcdajhkvvql4u7uzy3kprze6scetxlelt6zsez7cvr9gu8r5hv8qgp5lxfp2qmwy5p2373s6v2uk3qhf37j7jswy4attxwv4guvjpwwlygqx0zjdyg56psvp2dp85030cva49xwpu2kzy42jv4qemts386yhdfe8673xfvhmv20c9pqq96lxfjht0gmjwrsx6lesqazfguy0w8d4py64upykyrhc9tp950tqlhmvej3xqcnet5pqqedmqpphys3at8e8tsj4sm6p0ejgm0q6h3sn8ha7gl6vqhxcp6e2n2ehz3qq2afrj9kmuych7gdjwkr4uvq
+```
 
 ### Licença
 

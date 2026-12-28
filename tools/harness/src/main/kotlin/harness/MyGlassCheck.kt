@@ -1,5 +1,6 @@
 package harness
 
+import it.xonos.ma.data.ServerInfo
 import it.xonos.ma.playback.MyGlass
 import it.xonos.ma.playback.QuickSearches
 import it.xonos.ma.playback.QuickSearches.Ask
@@ -16,6 +17,10 @@ import kotlinx.coroutines.cancel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeoutOrNull
+import org.json.JSONObject
+
+/** Music Assistant che non finisce mai di caricare i servizi. */
+private const val NEVER = Long.MAX_VALUE
 
 /** Le ricerche di tutti tranne myGlass, che non hanno un modo di chiedere: come prima del patto. */
 private fun <B, I> Searches<B, Ask?, I>.put(browser: B, query: String, results: List<I>) = put(browser, query, null, results)
@@ -240,6 +245,15 @@ fun main() {
         var connecting = 0L
         var libraryMs = 10L
         var everywhereMs = 30L
+
+        /**
+         * Quanto ci mette Music Assistant, da collegati, a finire di caricare i servizi: 0 già caricati (o non lo dice),
+         * [NEVER] mai. Con un'attesa la ricerca in tutti i servizi conta [connecting] in [QuickSearches.loaded], non qui.
+         */
+        var services = 0L
+
+        /** Quanto ha dato QuickSearches all'attesa dei servizi, l'ultima volta. */
+        var loadingGiven = -1L
         var libraryHas = listOf("dalla libreria")
         var everywhereHas = listOf("dalla libreria", "da un servizio")
         var fails = false
@@ -267,13 +281,23 @@ fun main() {
             },
             everywhere = { query ->
                 asked[query] = (asked[query] ?: 0) + 1
-                waits(connecting + everywhereMs)
+                waits((if (services == 0L) connecting else 0L) + everywhereMs)
                 if (fails) error("finto: Music Assistant non risponde")
                 everywhereHas
             },
-            // Come 2 s e 9 s, ma corti.
+            loaded = { ms ->
+                loadingGiven = ms
+                if (services == 0L) {
+                    true
+                } else {
+                    waits(connecting)
+                    withTimeoutOrNull(ms) { waits(services) } != null
+                }
+            },
+            // Come 2 s, 9 s e 5 s, ma corti.
             quickMs = 200,
             patientMs = 600,
+            loadingMs = 500,
         )
 
         suspend fun timed(query: String, within: Long = 200): Triple<QuickSearches.Answer<String>, Long, Int> {
@@ -525,6 +549,96 @@ fun main() {
         fails = true
         val (again, ms, _) = asks("faro", Ask.AGAIN)
         check("I servizi che falliscono prima e la libreria dopo: la libreria, senza MORE", again.from == From.LIBRARY_ALONE && !again.more && again.items == libraryHas && ms in 230..450, said(again, ms, 1))
+    }
+
+    // ---------- Music Assistant appena partito, che carica ancora i servizi (qui un decimo: 5 s sono 500 ms) ----------
+
+    run {
+        fun info(status: String?) = ServerInfo.from(JSONObject().put("server_id", "x").apply { status?.let { put("status", it) } })!!
+        check("Lo stato del server: \"starting\" carica ancora i servizi", info("starting").starting && info("starting").status == "starting")
+        check("... \"running\", nessuno stato (prima della 2.8), uno che non si conosce: pronto", listOf("running", null, "stopping", "stopped", "STARTING", "").none { info(it).starting })
+        check("Quanto si aspettano i servizi: 5 s, con 8 per cercare entro i 15 di myGlass", QuickSearches.LOADING_MS == 5_000L)
+    }
+
+    quickCheck {
+        services = 300
+        val (all, ms, searched) = asks("faro", Ask.ALL)
+        check("Servizi che si caricano in tempo: si aspetta, poi tutti i servizi", all.from == From.EVERYWHERE && !all.quiet && all.items == everywhereHas && ms in 300..600 && searched == 1 && loadingGiven == 500L, said(all, ms, searched))
+        services = 0
+        val (kept, keptMs, searchedKept) = asks("faro", Ask.AGAIN)
+        check("... e restano pronti per la domanda dopo", kept.from == From.KEPT && !kept.more && keptMs < 50 && searchedKept == 1, said(kept, keptMs, searchedKept))
+    }
+
+    quickCheck {
+        services = 400
+        val (again, ms, _) = asks("faro", Ask.AGAIN)
+        check("Con AGAIN la libreria non aspetta i servizi: allo scadere, segnata MORE", again.from == From.LIBRARY && again.more && again.items == libraryHas && ms in 150..380, said(again, ms, asked["faro"] ?: 0))
+        val (all, allMs, searched) = asks("faro", Ask.ALL)
+        check("... poi ALL quando i servizi sono caricati e hanno risposto: tutti, senza MORE, con la stessa ricerca", all.from == From.EVERYWHERE && !all.more && all.items == everywhereHas && ms + allMs in 400..700 && searched == 1, said(all, ms + allMs, searched))
+        val (hasty, hastyMs, _) = asks("vento", Ask.HASTY)
+        check("... e prima della 0.8.1, senza segni: la libreria allo scadere, come sempre", hasty.from == From.LIBRARY && !hasty.more && hastyMs in 150..380, said(hasty, hastyMs, 1))
+    }
+
+    quickCheck {
+        services = 300
+        val (patient, ms, _) = asks("faro", Ask.PATIENT)
+        check("La 0.8.1 senza segni, coi servizi che si caricano: tutti i servizi entro il tempo lungo", patient.from == From.EVERYWHERE && patient.items == everywhereHas && ms in 300..580, said(patient, ms, 1))
+    }
+
+    quickCheck {
+        // Il tempo per collegarsi non conta: i servizi caricati 400 ms dopo il collegamento, che ne ha presi 300.
+        connecting = 300
+        services = 400
+        val (all, ms, searched) = asks("faro", Ask.ALL)
+        check("L'attesa dei servizi conta da collegati", all.from == From.EVERYWHERE && all.items == everywhereHas && ms in 700..1_000 && searched == 1, said(all, ms, searched))
+    }
+
+    quickCheck {
+        services = NEVER
+        val (all, ms, searched) = asks("faro", Ask.ALL)
+        check("Servizi che non finiscono di caricarsi: passato il loro tempo si cerca con quelli che ci sono, e non è «tutti i servizi»", all.from == From.LOADING && !all.quiet && !all.more && all.items == everywhereHas && ms in 500..800 && searched == 1, said(all, ms, searched))
+        val (again, againMs, searchedAgain) = asks("faro", Ask.ALL)
+        check("... non si tiene: la domanda dopo cerca di nuovo, e aspetta di nuovo", again.from == From.LOADING && searchedAgain == 2 && againMs in 500..800, said(again, againMs, searchedAgain))
+        services = 0
+        val (ready, readyMs, searchedReady) = asks("faro", Ask.ALL)
+        check("... e caricati, la domanda dopo ha tutti i servizi, tenuti", ready.from == From.EVERYWHERE && searchedReady == 3 && readyMs < 300, said(ready, readyMs, searchedReady))
+    }
+
+    quickCheck {
+        services = NEVER
+        libraryHas = emptyList()
+        everywhereHas = emptyList()
+        val answers = listOf(Ask.ALL, Ask.AGAIN, Ask.PATIENT, Ask.HASTY).map { ask -> asks("maree$ask", ask).first }
+        check(
+            "Niente mentre i servizi si caricano ancora: non è «Niente», non si risponde, comunque si chieda",
+            answers.all { it.from == From.LOADING && it.quiet && it.items.isEmpty() && !it.more },
+            answers.map { it.from }.toString(),
+        )
+        services = 300
+        val (empty, _, _) = asks("carta", Ask.ALL)
+        check("... e niente coi servizi caricati: «Niente», vero", empty.from == From.EVERYWHERE && !empty.quiet && empty.items.isEmpty(), "${empty.from}")
+    }
+
+    quickCheck {
+        services = NEVER
+        libraryHas = emptyList()
+        everywhereHas = listOf("da un servizio caricato")
+        val (again, ms, _) = asks("faro", Ask.AGAIN)
+        check("Con AGAIN, niente in libreria e i servizi che non si caricano: quelli che ci sono, segnati MORE", again.from == From.LOADING && again.more && again.items == everywhereHas && ms in 500..800, said(again, ms, 1))
+        services = 300
+        everywhereHas = listOf("da un servizio caricato", "da Spotify")
+        val (all, allMs, searched) = asks("faro", Ask.ALL)
+        check("... e ALL è una ricerca nuova, coi servizi caricati: anche quelli che mancavano, senza MORE", all.from == From.EVERYWHERE && !all.more && all.items == everywhereHas && searched == 2, said(all, allMs, searched))
+    }
+
+    quickCheck {
+        services = NEVER
+        fails = true
+        val (failed, ms, _) = asks("faro", Ask.ALL)
+        check("Coi servizi che si caricano e la ricerca che fallisce: la libreria, senza MORE", failed.from == From.LIBRARY_ALONE && !failed.quiet && failed.items == libraryHas && ms in 500..800, said(failed, ms, 1))
+        libraryFails = true
+        val (none, _, _) = asks("sale", Ask.ALL)
+        check("... e fallisce anche la libreria: nessuna risposta", none.from == From.NOWHERE && none.quiet, "${none.from}")
     }
 
     // ---------- Quando fallisce tutto ----------

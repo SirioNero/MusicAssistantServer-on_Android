@@ -112,6 +112,7 @@ class PlaybackService : MediaLibraryService() {
         SystemClock::elapsedRealtime,
         library = { query -> forMyGlass { tree.songs(query, libraryOnly = true) } },
         everywhere = { query -> forMyGlass { tree.songs(query, libraryOnly = false) } },
+        loaded = { ms -> forMyGlass { servicesLoaded(ms) } },
     )
 
     /** Le domande di myGlass a cui nessuno ha saputo rispondere: si tace finché aspetta, poi si chiudono (vedi [Silences]). */
@@ -451,6 +452,23 @@ class PlaybackService : MediaLibraryService() {
     }
 
     /**
+     * Da collegati: aspetta al più [ms] che Music Assistant finisca di caricare i servizi (vedi [QuickSearches]). Nel log solo
+     * quanto si è aspettato, e se li stava ancora caricando.
+     */
+    private suspend fun servicesLoaded(ms: Long): Boolean {
+        if (!app.repo.starting.value) return true
+        val since = SystemClock.elapsedRealtime()
+        val loaded = app.repo.servicesLoaded(ms)
+        val waited = SystemClock.elapsedRealtime() - since
+        if (loaded) {
+            Log.i(TAG, "myGlass: Music Assistant ha caricato i servizi, aspettato $waited ms prima di cercare in tutti")
+        } else {
+            Log.i(TAG, "myGlass: Music Assistant caricava ancora i servizi dopo $waited ms: si cerca in quelli che ci sono")
+        }
+        return loaded
+    }
+
+    /**
      * Come chiede myGlass (vedi [QuickSearches.ask]): dalla 0.9.0 coi segni negli extras della domanda, che Media3 passa da
      * un browser di prima così come sono, a onSearch e a onGetSearchResult (`LibraryParams.extras`); senza, conta la versione
      * installata. Un extra che non si legge è un segno che non c'è.
@@ -476,7 +494,7 @@ class PlaybackService : MediaLibraryService() {
         val answer = quick.reply(query, ask)
         val marked = if (answer.more) ", segnati MORE" else ""
         Log.i(TAG, "myGlass: ${answer.items.size} brani in ${SystemClock.elapsedRealtime() - asked} ms (${answer.from.label}; ${ask.label}$marked)")
-        if (answer.from == QuickSearches.From.NOWHERE) return null
+        if (answer.quiet) return null
         return if (answer.more) answer.items.map(::withMore) else answer.items
     }
 

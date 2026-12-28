@@ -1303,8 +1303,8 @@ riconoscerla passava per un'auto: server sul telefono acceso finché era collega
   anche quando myGlass non aspetta più, e i brani restano pronti 5 minuti (`KEEP_MS`; al massimo 4 domande, solo in
   memoria; una ricerca non riuscita non resta): la stessa domanda li ha subito, anche quella fatta mentre Xonos si
   collegava. La stessa domanda mentre si cerca aspetta quella ricerca. Solo brani, al massimo 12, ognuno `play|uri` (suona
-  da solo). Nel registro «myGlass: N brani in M ms (già pronti | tutti i servizi | la libreria, il resto alla prossima)».
-  L'auto non cambia.
+  da solo). Nel registro «myGlass: N brani in M ms (già pronti | tutti i servizi | la libreria, gli altri servizi cercano
+  ancora | la libreria, gli altri servizi non sono riusciti; come ha chiesto[, segnati MORE])». L'auto non cambia.
   Provato su GitHub coi rami `ci/try-music*` di myGlass (`.github/try_music.py` e `music_server.py` lì): myGlass 0.8.0
   pubblicata con la sua firma, Music Assistant 2.10.8 ufficiale in Docker con 8 brani fatti con ffmpeg e un servizio finto
   che risponde a ogni ricerca dopo 6 s, Android 15 e 17, Xonos collegato dalla sua schermata. Music Assistant: in tutti i
@@ -1315,6 +1315,25 @@ riconoscerla passava per un'auto: server sul telefono acceso finché era collega
   servizi») senza, in 1,0-1,1 s da congelata (si ricollega); col server che riparte il primo tocco non fa in tempo e il
   secondo li ha in 0 ms («già pronti»). Il tocco su un brano suona in 0,8-3,3 s (prima 0,9-2,9), con myGlass davanti.
   `MyGlassCheckKt` per `QuickSearches`. **Non provato**: col server sul telefono, con Spotify vero, su un telefono vero.
+- **Il patto con myGlass 0.9.0** (`MyGlass.AGAIN`, `ALL`, `MORE`, tre booleani; `QuickSearches.ask` e `reply`): come chiede
+  si legge negli extras della domanda (`LibraryParams.extras`: Media3 1.11.1 ci mette quelli di `search(…)` di
+  `MediaBrowserCompat`, in `onSearch` e in `onGetSearchResult`, `LegacyConversions.convertToLibraryParams`).
+  - Con `AGAIN`: come sopra entro 2 s; se sono i soli brani della libreria mentre gli altri servizi cercano ancora, ognuno porta
+    `MORE = true` in `MediaMetadata.extras`, che di là è `description.extras` (`convertToMediaDescriptionCompat` copia gli
+    extras dei metadati). Non quando la ricerca in tutti i servizi è già fallita: non arriverà altro.
+  - Con `ALL` (vince su `AGAIN`): la risposta quando hanno risposto tutti i servizi, con la ricerca che è già in corso per
+    quelle parole, mai una seconda; se fallisce, la libreria (senza `MORE`); se anche quella è vuota, nessun brano.
+  - Senza segni conta la versione installata (`getPackageInfo`, letta solo allora): dalla 0.8.1 (`longVersionCode >= 801`,
+    `MyGlass.PATIENT`), che aspetta 15 s, tutti i servizi fino a 9 s (`PATIENT_MS`) prima della sola libreria; prima, e se
+    Android non la dice, entro 2 s come sopra.
+  - Solo per myGlass riconosciuta; un'auto, o chi mette quei segni senza essere myGlass, non cambia niente.
+  - `Searches` tiene una voce per browser, parole e modo (`Ask`; null per gli altri). Di un browser di prima Media3 tiene in
+    una lista le domande in attesa e, a ogni `notifySearchResultChanged`, toglie e serve tutte quelle con le stesse parole,
+    ognuna coi suoi extras (`BrowserLegacyCb.onSearchResultChanged`, sullo stesso thread): `AGAIN` e `ALL` insieme sulla
+    stessa connessione hanno ognuna la sua risposta, e senza il modo nella chiave chi chiede tutto avrebbe avuto la sola
+    libreria. Dopo l'annuncio non resta niente di quelle parole (`drained`): le ha già servite tutte.
+  - `MyGlassCheckKt` prova le regole senza Android; la prova vera è `.github/try_patto.py` sul ramo `ci/try-music-patto` di
+    myGlass (sotto).
 - Da portare in myCar: solo `Searches` (il suo `PlaybackService` ha la stessa mappa; non è esportato, e viaggi e
   `ServerKeeper` lì non ci sono). `QuickSearches` e `Menu.songs` servono solo a myGlass, che myCar non lo fa cercare.
 - Provato: `MyGlassCheckKt`, `KeeperCheckKt`; e il testo vero delle funzioni toccate, prima e dopo, con Media3, Android e

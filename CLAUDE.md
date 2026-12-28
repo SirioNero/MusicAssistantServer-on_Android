@@ -1266,9 +1266,11 @@ brani della coda segnati non disponibili per sempre (`queue_item.available = Fal
 
 ## myGlass che cerca (ramo `claude/myglass-ricerca`)
 
-myGlass (`SirioNero/myGlass`), la Home dello stesso autore, cercherà in Xonos come un browser di prima: si collega, cerca, si
-scollega alla risposta o dopo 3 s; il tocco su un risultato è un collegamento nuovo con `playFromMediaId`. Senza
-riconoscerla passava per un'auto: server sul telefono acceso finché era collegata, e un viaggio nel diario.
+myGlass (`SirioNero/myGlass`), la Home dello stesso autore, cerca in Xonos come un browser di prima: si collega, cerca, si
+scollega alla risposta o quando il suo tempo è finito (la 0.8.0 2 s per entrare e 3 per la risposta, dalla 0.8.1 5 e 15; la
+0.9.0, se non ha avuto risposta, chiede ancora una volta da sé); il tocco su un risultato è un collegamento nuovo con
+`playFromMediaId`. Senza riconoscerla passava per un'auto: server sul telefono acceso finché era collegata, e un viaggio nel
+diario.
 - **Chi è** (`MyGlass`, `PlaybackService.isMyGlass`): il pacchetto esatto, che sia di chi chiama, col suo certificato. Mai
   `.dev`, e nessuna scorciatoia nella build di prova. In Media3 1.11.1 il nome di un browser di prima è quello che il
   `MediaBrowserService` di Android ha confrontato con l'uid (`connect`: letto nei sorgenti da Android 8 a 17). Quello di un
@@ -1359,7 +1361,8 @@ riconoscerla passava per un'auto: server sul telefono acceso finché era collega
     `AGAIN` ne aveva 1, e 6 dove 4. Server veloce: tutto in
     0,1-0,5 s, mai `MORE`. myGlass 0.8.0 pubblicata, con la sua firma, con questo Xonos (Android 15 e 17, server veloce e
     lento): come prima, brani al primo tocco, in 2,0 s col servizio lento («la libreria, gli altri servizi cercano
-    ancora; senza segni, prima della 0.8.1»), e il tocco su un brano suona in 0,1-2,0 s.
+    ancora; senza segni, prima della 0.8.1»), e il tocco su un brano suona in 0,1-2,0 s. Con la 0.9.0 vera e la 0.8.1
+    firmate: sotto, «Con myGlass vera».
   - **Quando nessuno ci riesce** (`Silences`, `PlaybackService.searchForMyGlass` e `closeLater`). Col server che smette di
     rispondere, quando il collegamento con Music Assistant cade (`SocketTimeoutException`, circa 12 s dopo) mentre myGlass
     sta chiedendo, la ricerca falliva e Xonos rispondeva senza brani: myGlass scriveva «Niente in Xonos per …», che è falso,
@@ -1383,14 +1386,56 @@ riconoscerla passava per un'auto: server sul telefono acceso finché era collega
     Provato su GitHub (corsa 52289896574 di myGlass, `ci/try-music-patto`, `CASES=quiet` in `try_patto.py`: la sonda come
     myGlass, Android 17, servizio lento 6 s, Xonos chiusa prima di ogni domanda, codice di d3c0b81). Server fermo: con
     `AGAIN` e senza segni (801) niente per 20,0 s, poi l'elenco vuoto (Xonos: «0 brani in 20006 ms (nessuno ci è riuscito,
-    non si risponde; …)» e la chiusura), mai un errore; server in pausa (c'è e non risponde) lo stesso, 20,0 s. Una
-    myGlass che aspetta 15 s ha già smesso: dice «Xonos non ha risposto in tempo». Server ripartito, le stesse parole: i
-    brani (la libreria in 2,0 s con `MORE`, poi `ALL`), non il vuoto di prima. Da chiusa col servizio lento: `AGAIN` in
-    2,0 s con `MORE`, `ALL` dopo altri 4,5 s; le stesse parole 10 s dopo, con Xonos chiusa nel frattempo, in 0,46 s da una
-    ricerca nuova («tutti i servizi», non «già pronti»: la cache di Music Assistant). **Non provato** con myGlass vera,
-    sul telefono, col server sul telefono che si ferma.
-  - **Non provato**: con una myGlass 0.9.0 vera (la build di prova di myGlass è `.dev`, che Xonos non riconosce), sul
-    telefono, con Spotify vero, col server sul telefono.
+    non si risponde; …)» e la chiusura), mai un errore; server in pausa (c'è e non risponde) lo stesso, 20,0 s. Server
+    ripartito, le stesse parole: i brani (la libreria in 2,0 s con `MORE`, poi `ALL`), non il vuoto di prima. Da chiusa col
+    servizio lento: `AGAIN` in 2,0 s con `MORE`, `ALL` dopo altri 4,5 s; le stesse parole 10 s dopo, con Xonos chiusa nel
+    frattempo, in 0,46 s da una ricerca nuova («tutti i servizi», non «già pronti»: la cache di Music Assistant). La sonda
+    aspetta finché arriva qualcosa; myGlass vera smette prima: sotto.
+  - **Con myGlass vera** (banco `ci/try-music-nine` di myGlass, risultati in `ci/preview-ci-try-music-nine`; Xonos di
+    19d678d; Music Assistant 2.10.8 in Docker sul runner, veloce o con un servizio finto che dopo 6 s dà due brani suoi per
+    parola; il server che tace il banco lo mette in pausa: c'è, e non risponde). Corsa 52297035971: myGlass 0.8.1 firmata
+    per la release, Android 17. Corsa 52308231236: la 0.9.0 della Release a mano 52306193226 di myGlass (versionCode 900,
+    la chiave vera), Android 15 e 17. Xonos le riconosce tutte e due («myGlass collegata: non conta come auto»).
+    - Brani al primo tocco in tutti i casi, e solo brani: Xonos mai aperta, appena aperta, congelata da Android da sola
+      (lasciata un minuto senza suonare: `cgroup.freeze` 1, procState 16), server tornato, server che riparte. Con la 0.9.0:
+      server veloce, tutto in 28-997 ms («tutti i servizi»); servizio lento, la libreria in 2,0 s con `MORE`, poi `ALL`
+      sulla stessa connessione dopo altri 4,0-5,1 s, e gli altri brani sotto, senza che i primi si muovano; server che
+      riparte, la libreria in 3,0-14,1 s con `MORE`. Con la 0.8.1 (`PATIENT`) tutti i servizi: 35-155 ms col server
+      veloce, 6,0 s col servizio lento, 3,7-7,3 s col server che riparte. Il tocco su un brano suona in 0,9-4,5 s, con
+      myGlass davanti.
+    - Server in pausa, tre tocchi: mai «Niente», sempre «Xonos non ha risposto in tempo». Con la 0.8.1 a 16,4-17,2 s dal
+      tocco: Xonos «0 brani in 15260/9568/0 ms (nessuno ci è riuscito, non si risponde; …)», poi la chiusura 16001-16002 ms
+      dopo la domanda, o 20005 ms quando la ricerca aspetta il collegamento 20 s. **Con la 0.9.0 a 31,2-33,0 s** (31,5-32,9
+      con una 0.9.0 costruita e firmata nel banco, corsa 52297035971). Perché: Xonos tace; a 15 s la 0.9.0 smette e chiede
+      di nuovo da sé, una volta, con un collegamento nuovo (`askAgain` dopo `Heard.Late`, in `search/Players.kt` di
+      myGlass: pensato per un Xonos che si sta svegliando e tiene la domanda); Xonos tace ancora (di solito sa già di non
+      poter cercare, «0 brani in 0-1 ms»; al primo tocco a volte aspetta di nuovo il collegamento 20 s); altri 15 s e la
+      0.9.0 dice «non ha risposto in tempo» (a schermo un paio di secondi dopo: il banco guarda ogni 2 s). Per Media3 i due
+      collegamenti sono lo stesso browser (`BrowserLegacyCb.equals`: stesso pacchetto, pid e uid): la seconda domanda
+      annulla la chiusura della prima, e ce n'è una sola, a 31,1-31,2 s dal tocco (16 s dopo la seconda), o a 35,1-35,4 s
+      quando la seconda ricerca aspetta il collegamento.
+    - Accorciare i 30 s della 0.9.0 Xonos da solo non può: l'elenco vuoto lei lo dice «Niente con queste parole» (falso),
+      un errore «non si lascia cercare» (`onError` → `Refused`), e un segno nuovo non lo legge: un elemento non
+      riproducibile lo scarta (`songsIn` tiene solo quelli `isPlayable`) e resta l'elenco vuoto, cioè «Niente». Un segno «non
+      raggiungo il server» (Xonos lo sa in 0 ms dopo un'attesa andata a vuoto) può servire solo a una myGlass dopo la 0.9.0
+      che lo chieda nella domanda, come `AGAIN`; l'altra strada è di myGlass: non chiedere di nuovo quando Xonos l'ha fatta
+      entrare e ha taciuto. Da decidere con myGlass; intanto la riga dice «Chiedo a Xonos…».
+    - **Con la 0.1.59 pubblicata**, nelle stesse corse, il difetto dell'utente resta: col server in pausa la 0.9.0 dice
+      «Niente con queste parole» a tutti e tre i tocchi (18,3, 22,4 e 2,4 s; col servizio lento 14,2, 22,1 e 2,4 s: al
+      secondo perché la sua seconda domanda trova la 0.1.59 che risponde subito vuoto), la 0.8.1 «Niente in Xonos per
+      “maree”» al primo e al terzo; e tra le canzoni l'album, l'artista e la cartella «Tracks · N results», che la 0.1.59
+      segna riproducibili. La 0.9.0 non può distinguere un elenco vuoto vero da uno falso: lo toglie solo la 0.1.60, da
+      pubblicare prima della 0.9.0 o insieme.
+    - Il ▶ in fondo alla riga della 0.9.0 non c'è mai: vedi «Proposto, non fatto» qui sotto.
+  - **Non provato**: sul telefono, col server sul telefono che si ferma (sul banco Music Assistant è sul runner, messo in
+    pausa o fermato), con Spotify vero.
+- **Proposto, non fatto: il ▶ della 0.9.0** (`android.media.action.MEDIA_PLAY_FROM_SEARCH`). In fondo alla riga «Cerca “…” in
+  …» la 0.9.0 mette un ▶ («Ascolta subito in …») solo alle app che hanno un'attività con quell'azione (Spotify sì). Xonos
+  no: nel manifesto ci sono i due servizi, il ponte di myCar e MAIN. La sessione sa già suonare da una frase (`menu.play`
+  con `requestMetadata.searchQuery`, come la ricerca a voce dell'auto): mancherebbe un'attività senza schermata che riceve
+  le parole (`SearchManager.QUERY`), le passa alla sessione e si chiude, senza portare Xonos davanti. È una cosa nuova, non
+  un difetto: da decidere con l'utente, e da provare sul banco col ▶ della 0.9.0, perché la musica deve partire dopo che
+  l'attività si è chiusa (da Android 12 un servizio in primo piano parte da dietro solo in certi casi).
 - Da portare in myCar: solo `Searches` (il suo `PlaybackService` ha la stessa mappa; non è esportato, e viaggi e
   `ServerKeeper` lì non ci sono). `QuickSearches`, `Silences` e `Menu.songs` servono solo a myGlass, che myCar non lo fa
   cercare.
@@ -1398,8 +1443,9 @@ riconoscerla passava per un'auto: server sul telefono acceso finché era collega
   tempo finti (fuori dal repository): 3000 giornate a caso di Gearslip, myCar, Android Auto, Bluetooth, un browser di Media3
   e una finta myGlass, identiche, e altre 4000 in cui Android congela Xonos, identiche. Un'auto che sveglia Xonos congelato
   dopo una ricerca di myGlass (server finto: 8 s per partire, 4 per fermarsi) ha il menu dopo 0,9 s: su `main` dopo 8,9,
-  senza i 3 s dopo 12,4. **Non provato**: sul telefono, con myGlass firmata davvero, con un'auto, con un congelamento vero;
-  quanto dura un arresto vero non è misurato.
+  senza i 3 s dopo 12,4. Con myGlass firmata davvero e con Xonos congelato da Android da solo: sul banco, «Con myGlass
+  vera» qui sopra, ma con Music Assistant fuori dal telefono, quindi senza `ServerKeeper`. **Non provato**: sul telefono,
+  con un'auto, col server sul telefono congelato con Xonos; quanto dura un arresto vero non è misurato.
 
 ## Lingue
 

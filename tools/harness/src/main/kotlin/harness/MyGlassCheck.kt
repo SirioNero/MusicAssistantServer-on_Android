@@ -1,11 +1,22 @@
 package harness
 
 import it.xonos.ma.playback.MyGlass
+import it.xonos.ma.playback.QuickSearches
+import it.xonos.ma.playback.QuickSearches.From
 import it.xonos.ma.playback.Searches
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.async
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withTimeoutOrNull
 
 /**
- * myGlass che cerca in Xonos, senza Android: chi è myGlass ([MyGlass]) e la mappa delle ricerche da fuori che si svuota
- * ([Searches]). Il server acceso solo per la sua domanda, e per un minuto dopo, lo prova KeeperCheck.
+ * myGlass che cerca in Xonos, senza Android: chi è myGlass ([MyGlass]), la mappa delle ricerche da fuori che si svuota
+ * ([Searches]) e le sue risposte che non aspettano ([QuickSearches], con tempi veri ma corti). Il server acceso solo per la
+ * sua domanda, e per un minuto dopo, lo prova KeeperCheck.
  */
 fun main() {
     var failures = 0
@@ -128,6 +139,109 @@ fun main() {
         check("Una rifatta prende il posto della sua", searches.size == 4 && searches[glass, "47"] != null && searches[glass, "49"] == songs(9))
         for (i in 51..53) searches.put(glass, "$i", songs(2))
         check("... ed è la più nuova: dopo altre tre c'è ancora", searches[glass, "50"] == null && searches[glass, "49"] == songs(9) && searches.size == 4)
+    }
+
+    // ---------- Le risposte a myGlass, che non aspetta ----------
+
+    /**
+     * Un Music Assistant finto: [connecting] ms prima di poter cercare (Xonos che si collega), poi la libreria in
+     * [libraryMs] e tutti i servizi in [everywhereMs], o un errore. Conta le ricerche fatte. L'orologio dei brani tenuti lo
+     * muove la prova ([clock]).
+     */
+    class Server(val scope: CoroutineScope) {
+        var connecting = 0L
+        var libraryMs = 10L
+        var everywhereMs = 30L
+        var libraryHas = listOf("dalla libreria")
+        var everywhereHas = listOf("dalla libreria", "da un servizio")
+        var fails = false
+        var clock = 0L
+        val asked = mutableMapOf<String, Int>()
+        val quick = QuickSearches(
+            scope,
+            { clock },
+            library = { delay(connecting + libraryMs); libraryHas },
+            everywhere = { query ->
+                asked[query] = (asked[query] ?: 0) + 1
+                delay(connecting + everywhereMs)
+                if (fails) error("finto: Music Assistant non risponde")
+                everywhereHas
+            },
+        )
+
+        suspend fun timed(query: String, within: Long = 200): Triple<QuickSearches.Answer<String>, Long, Int> {
+            val begun = System.nanoTime()
+            val answer = quick.answer(query, within)
+            return Triple(answer, (System.nanoTime() - begun) / 1_000_000, asked[query] ?: 0)
+        }
+    }
+
+    fun quickCheck(block: suspend Server.() -> Unit) = runBlocking {
+        // Come il MainScope del servizio: un thread solo, e una ricerca che va male non ferma le altre.
+        val scope = CoroutineScope(coroutineContext + SupervisorJob(coroutineContext[Job]))
+        Server(scope).block()
+        scope.cancel()
+    }
+
+    quickCheck {
+        val (first, ms, searched) = timed("faro")
+        check("Tutti i servizi in tempo: la risposta intera", first.from == From.EVERYWHERE && first.items == everywhereHas && searched == 1, "${first.from} in $ms ms")
+        val (again, againMs, searchedAgain) = timed("faro")
+        check("La stessa domanda rifatta: già pronta, subito, senza cercare di nuovo", again.from == From.KEPT && again.items == everywhereHas && againMs < 50 && searchedAgain == 1, "${again.from} in $againMs ms, ricerche $searchedAgain")
+    }
+
+    quickCheck {
+        everywhereMs = 800
+        val (first, ms, _) = timed("faro")
+        check("Un servizio lento: allo scadere la libreria", first.from == From.LIBRARY && first.items == libraryHas && ms in 150..600, "${first.from} in $ms ms")
+        delay(800)
+        val (later, laterMs, searched) = timed("faro")
+        check("... e il resto, pronto alla domanda dopo, senza cercare di nuovo", later.from == From.KEPT && later.items == everywhereHas && laterMs < 50 && searched == 1, "${later.from} in $laterMs ms, ricerche $searched")
+    }
+
+    quickCheck {
+        everywhereMs = 800
+        libraryHas = emptyList()
+        val one = scope.async { timed("vento") }
+        val other = scope.async { timed("vento") }
+        val (a, msA, _) = one.await()
+        val (b, msB, searched) = other.await()
+        check("Niente in libreria: si aspetta tutto, oltre lo scadere", a.from == From.EVERYWHERE && a.items == everywhereHas && msA >= 700, "${a.from} in $msA ms")
+        check("La stessa domanda due volte mentre cerca: una ricerca sola, la stessa risposta a tutte e due", b.items == everywhereHas && msB >= 700 && searched == 1, "ricerche $searched")
+    }
+
+    quickCheck {
+        // Xonos che si collega (all'avvio, il server sul telefono che riparte): myGlass smette di aspettare prima.
+        connecting = 600
+        val gaveUp = withTimeoutOrNull(300) { quick.answer("sale", 200) }
+        check("Ancora da collegare: niente da dire in tempo, nemmeno «non c'è niente»", gaveUp == null)
+        delay(500)
+        val (later, laterMs, searched) = timed("sale")
+        check("... la prima domanda non si perde: la dopo ha subito i brani", later.from == From.KEPT && later.items == everywhereHas && laterMs < 50 && searched == 1, "${later.from} in $laterMs ms, ricerche $searched")
+        clock += QuickSearches.KEEP_MS + 1
+        connecting = 0
+        val (stale, _, searchedStale) = timed("sale")
+        check("Passato il tempo in cui restano: si cerca di nuovo", stale.from == From.EVERYWHERE && searchedStale == 2, "${stale.from}, ricerche $searchedStale")
+    }
+
+    quickCheck {
+        for (word in listOf("a", "b", "c", "d", "e", "f")) timed(word)
+        check("Mai più di ${QuickSearches.MAX} domande tenute", quick.size == QuickSearches.MAX, "${quick.size}")
+        val (oldest, _, searched) = timed("a")
+        check("... la più vecchia ha lasciato il posto: si cerca di nuovo", oldest.from == From.EVERYWHERE && searched == 2, "${oldest.from}, ricerche $searched")
+    }
+
+    quickCheck {
+        fails = true
+        val (first, _, _) = timed("maree")
+        check("Tutti i servizi in errore: la libreria, se ha qualcosa", first.from == From.LIBRARY && first.items == libraryHas, "${first.from}")
+        fails = false
+        val (again, _, searched) = timed("maree")
+        check("... e la ricerca non riuscita non resta: rifatta", again.from == From.EVERYWHERE && searched == 2, "${again.from}, ricerche $searched")
+        fails = true
+        libraryHas = emptyList()
+        val failed = runCatching { timed("carta") }
+        check("In errore e niente in libreria: l'errore a chi chiede (Xonos risponde senza brani, come prima)", failed.isFailure)
     }
 
     println(if (failures == 0) "Tutto bene" else "Qualcosa non va: $failures")

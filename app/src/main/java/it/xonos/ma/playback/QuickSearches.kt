@@ -202,7 +202,7 @@ class QuickSearches<Item>(
 
     /**
      * Una ricerca nuova per [words]. Il tempo per i servizi che si caricano ([servicesMs]) è di chi la fa partire: chi chiede
-     * dopo le stesse parole mentre cerca aspetta quella, col suo tempo. Basta così: se è il tempo corto e i servizi non ci
+     * le stesse parole mentre cerca aspetta questa ricerca così com'è. Basta così: se è il tempo corto e i servizi non ci
      * stanno, la risposta è [From.LOADING], che non si tiene, e la domanda dopo ne fa una nuova col tempo suo.
      */
     @OptIn(ExperimentalCoroutinesApi::class)
@@ -259,10 +259,12 @@ class QuickSearches<Item>(
          * Lo stesso per chi chiede come la 0.9.0 ([Ask.AGAIN], poi [Ask.ALL]), che ha più tempo: col server sul telefono appena
          * partito Spotify può metterci più dei 3,4-4,4 s misurati sul banco, e scaduto il tempo `ALL` resta senza. La 0.9.0
          * aspetta `ALL` altri 15 s dalla prima risposta (`Seek` in `PlayerLink.kt` di myGlass), e la prima, la libreria, arriva
-         * da collegati: `ALL` ha almeno 15 s dal collegamento, e 10 + una ricerca normale (1-3 s) ci stanno; se no restano i
-         * brani della libreria, già sullo schermo. Con la libreria vuota la prima risposta aspetta questa ricerca, nei suoi
-         * 15 s; se non ci sta, la 0.9.0 chiede di nuovo da sé (con un collegamento nuovo) e la domanda trova la stessa ricerca,
-         * se il servizio è ancora vivo, o ne fa una sua. Un servizio che non si carica mai fa arrivare gli altri dopo 10 s.
+         * da collegati: `ALL` ha almeno 15 s dal collegamento, e 10 + una ricerca normale (1-3 s) ci stanno. Non ci sta una
+         * ricerca lenta: 10 + gli 8 s che Music Assistant dà a un servizio (`SEARCH_PROVIDER_SOFT_TIMEOUT`) passano i 15, e
+         * allora a myGlass restano i brani della libreria, già sullo schermo, come quando i 10 s scadono. Con la libreria vuota
+         * la prima risposta aspetta questa ricerca, nei suoi 15 s; se non ci sta, la 0.9.0 chiede di nuovo da sé (con un
+         * collegamento nuovo) e la domanda trova la stessa ricerca, se il servizio è ancora vivo, o ne fa una sua. Un servizio
+         * che non si carica mai fa arrivare gli altri dopo 10 s.
          */
         const val LOADING_AGAIN_MS = 10_000L
 

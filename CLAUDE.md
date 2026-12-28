@@ -1461,23 +1461,25 @@ diario.
     Spotify ci può mettere più dei 3,4-4,4 s del banco (lì non è misurato), e con 5 s `ALL` restava senza. Il conto, in
     `Seek` di `search/PlayerLink.kt` di myGlass (`try/v0.9.0-both`): la 0.9.0 aspetta la prima risposta 15 s (`ANSWERS`) e
     `ALL` altri 15 da quella; la prima, con la libreria che ha qualcosa, arriva da collegati (a 2 s se lo era già), quindi
-    `ALL` ha almeno 15 s dal collegamento, e 10 più una ricerca normale (1-3 s) ci stanno; se no restano i brani della
-    libreria, come prima. Con la libreria vuota la prima domanda aspetta questa ricerca nei suoi 15 s; se non ci sta, la
-    0.9.0 chiede di nuovo da sé, una volta, **con un collegamento nuovo** (`seek` in `search/MusicApps.kt`, con `askAgain`:
-    un `Seek` nuovo, dopo che il primo si è scollegato; non la stessa connessione), e la domanda trova la stessa ricerca
-    (`current`) se il servizio di Xonos è ancora vivo, se no ne fa una sua, che aspetta da capo al più 10 s. La 0.8.1 ha una
-    risposta sola in 15 s, e la ricerca ne può prendere fino a 8 (`SEARCH_PROVIDER_SOFT_TIMEOUT`): per lei 5. Un servizio
-    che non si carica (la rete, un accesso che non va) non deve far perdere tutto: con la 0.9.0 gli altri arrivano dopo 10 s
-    invece di 5, con quelli della libreria già sullo schermo. La ricerca è una sola per parole, e il tempo lo decide chi la
-    fa partire: chi chiede le stesse parole mentre cerca aspetta quella; se è partita col tempo corto la risposta è
-    `From.LOADING`, che non si tiene, e la domanda dopo ne fa una nuova col tempo suo. La libreria non aspetta: con `AGAIN`
-    i suoi brani a 2 s segnati `MORE`, poi `ALL` ha anche quelli di Spotify, sotto; la 0.8.1 (fino a 9 s) e la 0.8.0 (2 s)
-    come prima, coi loro tempi. Scaduto il tempo si cerca con quelli che ci sono, ma la risposta è `From.LOADING`, non
-    «tutti i servizi»: non si tiene (la domanda dopo cerca di nuovo, e aspetta di nuovo), con `AGAIN` porta `MORE` (`ALL` è
-    allora una ricerca nuova, che può avere quelli che mancavano), e senza brani non si risponde (`Answer.quiet`, poi
-    `Silences`, come `From.NOWHERE`): nessuno può dire «niente». Nel registro, solo numeri e parole fisse: «myGlass: Music
-    Assistant ha caricato i servizi, aspettato N ms prima di cercare in tutti», «myGlass: Music Assistant caricava ancora i
-    servizi dopo N ms: si cerca in quelli che ci sono» e «myGlass: N brani in M ms (i servizi si caricavano ancora; …)».
+    `ALL` ha almeno 15 s dal collegamento, e 10 più una ricerca normale (1-3 s) ci stanno. Non ci sta una ricerca lenta: 10
+    più gli 8 s che Music Assistant dà a un servizio passano i 15, e allora a myGlass restano i brani della libreria, già
+    sullo schermo, come quando i 10 s scadono. Con la libreria vuota la prima domanda aspetta questa ricerca nei suoi 15 s;
+    se non ci sta, la 0.9.0 chiede di nuovo da sé, una volta, **con un collegamento nuovo** (`seek` in
+    `search/MusicApps.kt`, con `askAgain`: un `Seek` nuovo, dopo che il primo si è scollegato; non la stessa connessione), e
+    la domanda trova la stessa ricerca (`current`) se il servizio di Xonos è ancora vivo, se no ne fa una sua, che aspetta
+    da capo al più 10 s. La 0.8.1 ha una risposta sola in 15 s, e la ricerca ne può prendere fino a 8
+    (`SEARCH_PROVIDER_SOFT_TIMEOUT`): per lei 5. Un servizio che non si carica (la rete, un accesso che non va) non deve far
+    perdere tutto: con la 0.9.0 gli altri arrivano dopo 10 s invece di 5, con quelli della libreria già sullo schermo. La
+    ricerca è una sola per parole, e il tempo lo decide chi la fa partire: chi chiede le stesse parole mentre cerca aspetta
+    quella; se è partita col tempo corto la risposta è `From.LOADING`, che non si tiene, e la domanda dopo ne fa una nuova
+    col tempo suo. La libreria non aspetta: con `AGAIN` i suoi brani a 2 s segnati `MORE`, poi `ALL` ha anche quelli di
+    Spotify, sotto; la 0.8.1 (fino a 9 s) e la 0.8.0 (2 s) come prima, coi loro tempi. Scaduto il tempo si cerca con quelli
+    che ci sono, ma la risposta è `From.LOADING`, non «tutti i servizi»: non si tiene (la domanda dopo cerca di nuovo, e
+    aspetta di nuovo), con `AGAIN` porta `MORE` (`ALL` è allora una ricerca nuova, che può avere quelli che mancavano), e
+    senza brani non si risponde (`Answer.quiet`, poi `Silences`, come `From.NOWHERE`): nessuno può dire «niente». Nel
+    registro, solo numeri e parole fisse: «myGlass: Music Assistant ha caricato i servizi, aspettato N ms prima di cercare
+    in tutti», «myGlass: Music Assistant caricava ancora i servizi dopo N ms: si cerca in quelli che ci sono» e «myGlass: N
+    brani in M ms (i servizi si caricavano ancora; …)».
   - Per un'auto, per myCar e per il telefono non cambia niente, né i tempi né gli elenchi: `starting` lo legge solo la
     ricerca di myGlass, e `info` si chiede solo a un Music Assistant che ha detto "starting". **Da decidere con l'utente**:
     la stessa attesa servirebbe anche alla ricerca dell'auto (`Menu.search` dopo `awaitConnected(Need.CAR)`) e a quella del

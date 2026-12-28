@@ -133,7 +133,7 @@ prima di cominciare: le cose scritte qui sono già state verificate, non vanno r
 | File | Cosa fa |
 |---|---|
 | `data/MaClient.kt` | WebSocket `/ws` di MA: accesso con token, comandi con risultati a pezzi, eventi. Ogni errore è un `MaException` con un `Problem` |
-| `data/MaRepository.kt` | Prova l'indirizzo di casa poi quello remoto, si ricollega, smista gli eventi |
+| `data/MaRepository.kt` | Prova l'indirizzo di casa poi quello remoto, si ricollega, smista gli eventi; dice se Music Assistant carica ancora i servizi (`starting`) |
 | `data/Library.kt` | I comandi di libreria e coda. Elenchi interi a pagine di 500; ricerca divisa per tipo |
 | `data/Model.kt` | `MaItem`, `QueueItem`, `QueueState`, `Connection`, `Problem` |
 | `data/Settings.kt` | Preferenze: indirizzi, token, nome e id del lettore, volume, lingua |
@@ -1312,7 +1312,7 @@ riconoscerla passava per un'auto: server sul telefono acceso finché era collega
   si cerca aspetta quella ricerca; sono le stesse parole anche con spazi in fondo o in testa, che `Menu.songs` toglie. Solo
   brani, al massimo 12, ognuno `play|uri` (suona da solo). Nel registro «myGlass: N brani in M ms (già pronti | tutti i
   servizi | la libreria, gli altri servizi cercano ancora | la libreria, gli altri servizi non sono riusciti | nessuno ci è
-  riuscito, non si risponde; come ha chiesto[, segnati MORE])». L'auto non cambia.
+  riuscito, non si risponde | i servizi si caricavano ancora; come ha chiesto[, segnati MORE])». L'auto non cambia.
   Provato su GitHub coi rami `ci/try-music*` di myGlass (`.github/try_music.py` e `music_server.py` lì): myGlass 0.8.0
   pubblicata con la sua firma, Music Assistant 2.10.8 ufficiale in Docker con 8 brani fatti con ffmpeg e un servizio finto
   che risponde a ogni ricerca dopo 6 s, Android 15 e 17, Xonos collegato dalla sua schermata. Music Assistant: in tutti i
@@ -1391,6 +1391,42 @@ riconoscerla passava per un'auto: server sul telefono acceso finché era collega
     sul telefono, col server sul telefono che si ferma.
   - **Non provato**: con una myGlass 0.9.0 vera (la build di prova di myGlass è `.dev`, che Xonos non riconosce), sul
     telefono, con Spotify vero, col server sul telefono.
+- **I servizi che si caricano ancora** (ramo `claude/myglass-servizi`, sempre nella 0.1.60). Music Assistant 2.10.8 apre il server
+  web, e quindi la connessione di Xonos, prima dei servizi (`mass.py`, `start`: `_load_providers` li carica otto per volta, e
+  solo quando hanno finito, bene o male, `CoreState.RUNNING`); intanto `music/search` cerca solo in quelli già caricati e non
+  dice che ne mancano (`controllers/music/controller.py`, `search`). Col server sul telefono spento da qualche minuto, il caso
+  di tutti i giorni, la prima ricerca di myGlass arrivava prima di Spotify: i soli brani della libreria, o «Niente», senza
+  `MORE` perché detti «tutti i servizi», e tenuti 5 minuti (corsa 52308231236 di myGlass, «signed branch others6 on 35», stato
+  `server-starting`: Xonos collegato alle 14:12:20.633, la ricerca finita alle 14:12:21.104 con 1 brano, il servizio lento
+  caricato alle 14:12:22.711; su Android 17 lo stesso caso ne dava 3).
+  - Lo stato: `ServerInfo.status` (dalla 2.8; `starting` solo con "starting": un server che non lo dice, o ne dice uno che non
+    si conosce, è pronto). `MaRepository.starting` lo prende dal primo messaggio, poi dall'evento `core_state_updated` (coi
+    dati di `info`; Music Assistant lo manda solo a chi ha fatto l'accesso, `websocket_client.py`), e se il primo messaggio
+    diceva "starting" chiede `info` subito dopo l'accesso: l'evento passato fra il primo messaggio e l'accesso non arriva a
+    nessuno, e senza si resterebbe «starting» per tutta la connessione. Da pronto non si torna indietro (una risposta di `info`
+    partita prima dell'evento non conta); ogni connessione ricomincia dal suo stato, e senza connessione non c'è niente da
+    aspettare. Un `info` che non c'è lascia aspettare l'evento (nel registro solo «Stato di Music Assistant non letto: REFUSED 12»).
+  - La regola (`QuickSearches`: `loaded`, `LOADING_MS`, `From.LOADING`): solo la ricerca in tutti i servizi aspetta, da
+    collegati (il tempo per collegarsi non conta), che Music Assistant li abbia caricati, al più 5 s: myGlass aspetta ogni
+    risposta 15 s (`ANSWERS`) e la ricerca ne può prendere fino a 8 (`SEARCH_PROVIDER_SOFT_TIMEOUT`), e un servizio che non
+    si carica (la rete, un accesso che non va) non deve far perdere tutto. La libreria non aspetta: con `AGAIN` i suoi brani a
+    2 s segnati `MORE`, poi `ALL` ha anche quelli di Spotify, sotto; la 0.8.1 (fino a 9 s) e la 0.8.0 (2 s) come prima, coi
+    loro tempi. Scaduto il tempo si cerca con quelli che ci sono, ma la risposta è `From.LOADING`, non «tutti i servizi»: non
+    si tiene (la domanda dopo cerca di nuovo, e aspetta di nuovo), con `AGAIN` porta `MORE` (`ALL` è allora una ricerca nuova,
+    che può avere quelli che mancavano), e senza brani non si risponde (`Answer.quiet`, poi `Silences`, come `From.NOWHERE`):
+    nessuno può dire «niente». Nel registro, solo numeri e parole fisse: «myGlass: Music Assistant ha caricato i servizi,
+    aspettato N ms prima di cercare in tutti», «myGlass: Music Assistant caricava ancora i servizi dopo N ms: si cerca in
+    quelli che ci sono» e «myGlass: N brani in M ms (i servizi si caricavano ancora; …)».
+  - Per un'auto, per myCar e per il telefono non cambia niente, né i tempi né gli elenchi: `starting` lo legge solo la
+    ricerca di myGlass, e `info` si chiede solo a un Music Assistant che ha detto "starting". **Da decidere con l'utente**:
+    la stessa attesa servirebbe anche alla ricerca dell'auto (`Menu.search` dopo `awaitConnected(Need.CAR)`) e a quella del
+    telefono, che col server appena partito hanno lo stesso guasto (i soli servizi caricati, senza dirlo).
+  - Provato: `MyGlassCheckKt` (19 prove nuove: lo stato letto, i servizi caricati in tempo, `AGAIN` e poi `ALL`, la 0.8.1 e la
+    0.8.0, l'attesa contata da collegati, i servizi che non si caricano, `From.LOADING` non tenuta e vuota senza risposta, la
+    ricerca che fallisce) e `StartingCheckKt` col finto `tools/harness/starting_ma.py` (lo stato del primo messaggio, l'evento,
+    l'evento perso letto con `info`, nessuno stato, uno sconosciuto, `info` che non c'è, la connessione nuova). La prova vera è
+    sotto, «Provato su GitHub». **Non provato**: sul telefono, con Spotify vero, col server sul telefono vero (quanto ci mette
+    Spotify a caricarsi lì non è misurato).
 - Da portare in myCar: solo `Searches` (il suo `PlaybackService` ha la stessa mappa; non è esportato, e viaggi e
   `ServerKeeper` lì non ci sono). `QuickSearches`, `Silences` e `Menu.songs` servono solo a myGlass, che myCar non lo fa
   cercare.

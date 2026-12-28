@@ -1453,7 +1453,8 @@ diario.
     diceva "starting" chiede `info` subito dopo l'accesso: l'evento passato fra il primo messaggio e l'accesso non arriva a
     nessuno, e senza si resterebbe «starting» per tutta la connessione. Music Assistant tratta i comandi di una connessione uno
     alla volta e si iscrive agli eventi prima di passare al comando dopo l'accesso: quello che cambia prima lo dice `info`.
-    Da pronto non si torna indietro (una risposta di `info` partita prima dell'evento non conta). Lo stato è della sua
+    Da pronto non si torna indietro (una risposta di `info` partita prima dell'evento non conta: `indietro` in
+    `starting_ma.py`, e senza la regola `StartingCheckKt` lo dice). Lo stato è della sua
     connessione (`Core` in `MaRepository`: la connessione e il suo stato insieme): un evento o un `info` di una connessione
     che non è più quella di adesso (una vecchia che si chiude mentre la nuova c'è già) non conta.
   - **La connessione che cade mentre si aspetta** (il server che si chiude e riparte, un cambio di rete col server di casa
@@ -1466,7 +1467,7 @@ diario.
     `StartingCheckKt` lo prova col finto (`cade`, `rientra`, `riparte` in `starting_ma.py`: la prima connessione chiusa 0,8 s
     dopo l'accesso, quella dopo «starting», «running», o «starting» e poi l'evento), anche con la `QuickSearches` vera: «i
     servizi si caricavano ancora», e la stessa domanda dopo cerca di nuovo. Le stesse prove fermano il codice di prima (5 su
-    19) e la chiusura che non rimette lo stato (1). Resta scoperto solo l'attimo fra «caricati» e l'invio della ricerca, nello
+    20) e la chiusura che non rimette lo stato (1). Resta scoperto solo l'attimo fra «caricati» e l'invio della ricerca, nello
     stesso giro del thread principale. Fra due connessioni `starting` è falso, e chi chiede quando non c'è nessuna
     connessione (l'attesa del collegamento è già andata a vuoto, e la ricerca non riesce comunque) non ha niente da
     aspettare. Un `info` che non c'è lascia aspettare l'evento (nel registro solo «Stato di Music Assistant non letto: REFUSED 12»).

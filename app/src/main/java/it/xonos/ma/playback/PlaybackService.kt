@@ -14,6 +14,7 @@ import android.net.ConnectivityManager
 import android.net.Network
 import android.net.wifi.WifiManager
 import android.os.Build
+import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.os.PowerManager
@@ -22,6 +23,7 @@ import android.os.SystemClock
 import android.util.Log
 import androidx.annotation.OptIn
 import androidx.core.content.ContextCompat
+import androidx.core.content.pm.PackageInfoCompat
 import androidx.media3.common.C
 import androidx.media3.common.HeartRating
 import androidx.media3.common.MediaItem
@@ -98,9 +100,13 @@ class PlaybackService : MediaLibraryService() {
 
     private val scope = MainScope()
     private val main = Handler(Looper.getMainLooper())
-    private val searches = Searches<MediaSession.ControllerInfo, MediaItem>()
+    /** Le ricerche da ritirare; di myGlass anche come ha chiesto (vedi [Searches]), per gli altri null. */
+    private val searches = Searches<MediaSession.ControllerInfo, QuickSearches.Ask?, MediaItem>()
 
-    /** Le ricerche di myGlass: subito quello che c'è, il resto pronto per la prossima volta (vedi [QuickSearches]). */
+    /**
+     * Le ricerche di myGlass: subito quello che c'è, il resto a chi lo chiede e pronto per la prossima volta (vedi
+     * [QuickSearches]).
+     */
     private val quick = QuickSearches<MediaItem>(
         scope,
         SystemClock::elapsedRealtime,
@@ -441,12 +447,40 @@ class PlaybackService : MediaLibraryService() {
         }
     }
 
-    /** I brani per myGlass, con nel log solo quanti, in quanto tempo e da dove. */
-    private suspend fun songsForMyGlass(query: String): List<MediaItem> {
+    /**
+     * Come chiede myGlass (vedi [QuickSearches.ask]): dalla 0.9.0 coi segni negli extras della domanda, che Media3 passa da
+     * un browser di prima così come sono, a onSearch e a onGetSearchResult (`LibraryParams.extras`); senza, conta la versione
+     * installata. Un extra che non si legge è un segno che non c'è.
+     */
+    private fun askOf(params: LibraryParams?): QuickSearches.Ask {
+        val extras = params?.extras
+        fun said(key: String) = runCatching { extras?.getBoolean(key) == true }.getOrDefault(false)
+        return QuickSearches.ask(again = said(MyGlass.AGAIN), all = said(MyGlass.ALL)) { myGlassVersion() }
+    }
+
+    /** La versione di myGlass installata (la 0.8.1 è 801); null se Android non la dice. Chi chiama è già riconosciuto. */
+    @Suppress("DEPRECATION")
+    private fun myGlassVersion(): Long? = runCatching {
+        PackageInfoCompat.getLongVersionCode(packageManager.getPackageInfo(MyGlass.PACKAGE, 0))
+    }.getOrNull()
+
+    /** I brani per myGlass, come li chiede ([ask]), con nel log solo quanti, in quanto tempo, da dove e come ha chiesto. */
+    private suspend fun songsForMyGlass(query: String, ask: QuickSearches.Ask): List<MediaItem> {
         val asked = SystemClock.elapsedRealtime()
-        val answer = quick.answer(query)
-        Log.i(TAG, "myGlass: ${answer.items.size} brani in ${SystemClock.elapsedRealtime() - asked} ms (${answer.from.label})")
-        return answer.items
+        val answer = quick.reply(query, ask)
+        val marked = if (answer.more) ", segnati MORE" else ""
+        Log.i(TAG, "myGlass: ${answer.items.size} brani in ${SystemClock.elapsedRealtime() - asked} ms (${answer.from.label}; ${ask.label}$marked)")
+        return if (answer.more) answer.items.map(::withMore) else answer.items
+    }
+
+    /**
+     * [item] col segno [MyGlass.MORE] negli extras dei metadati: Media3 li passa a un browser di prima nella descrizione del
+     * brano (`description.extras`). Quelli tenuti in [quick] restano senza: la stessa domanda dopo può avere tutto.
+     */
+    private fun withMore(item: MediaItem): MediaItem {
+        val extras = Bundle(item.mediaMetadata.extras ?: Bundle.EMPTY).apply { putBoolean(MyGlass.MORE, true) }
+        val metadata = item.mediaMetadata.buildUpon().setExtras(extras).build()
+        return item.buildUpon().setMediaMetadata(metadata).build()
     }
 
     /** Come ci presentiamo a Music Assistant, deciso a ogni connessione (la rete può essere cambiata). */
@@ -798,17 +832,22 @@ class PlaybackService : MediaLibraryService() {
             query: String,
             params: LibraryParams?,
         ): ListenableFuture<LibraryResult<Void>> = answer(browser) { need ->
-            // myGlass non aspetta il collegamento né tutti i servizi, e vuole solo brani: vedi QuickSearches.
-            if (need != Need.MYGLASS) awaitConnected(need)
+            // myGlass non aspetta il collegamento né tutti i servizi, e vuole solo brani, come li chiede: vedi QuickSearches.
+            val ask = if (need == Need.MYGLASS) askOf(params) else null
+            if (ask == null) awaitConnected(need)
             val results = try {
-                if (need == Need.MYGLASS) songsForMyGlass(query) else tree.search(query)
+                if (ask != null) songsForMyGlass(query, ask) else tree.search(query)
             } catch (e: Exception) {
                 Log.w(TAG, "Ricerca non riuscita: ${Logged.error(e)}")
                 emptyList()
             }
             // Chi intanto si è scollegato non li ritirerà.
-            if (browser in session.connectedControllers) searches.put(browser, query, results)
+            if (browser in session.connectedControllers) searches.put(browser, query, ask, results)
             session.notifySearchResultChanged(browser, query, results.size, params)
+            // A un browser di prima Media3 ha già servito qui ogni domanda con queste parole che aspettava (vedi Searches.drained).
+            if (ask != null && browser.controllerVersion == MediaSession.ControllerInfo.LEGACY_CONTROLLER_VERSION) {
+                searches.drained(browser, query)
+            }
             LibraryResult.ofVoid()
         }
 
@@ -821,18 +860,20 @@ class PlaybackService : MediaLibraryService() {
             params: LibraryParams?,
         ): ListenableFuture<LibraryResult<ImmutableList<MediaItem>>> {
             // onSearch ha già aspettato e messo i risultati. Si guardano subito, non nella coroutine: di un browser di prima
-            // Media3 serve insieme tutte le ricerche uguali, e la prima servita toglie la voce.
-            val ready = searches[browser, query]
+            // Media3 serve insieme tutte le ricerche con le stesse parole, e la prima servita toglie la voce. Ognuna coi suoi
+            // extras: di myGlass conta anche come ha chiesto, e a chi chiede tutto non va la sola libreria data a un altro.
+            val ask = if (isMyGlass(browser)) askOf(params) else null
+            val ready = searches[browser, query, ask]
             if (ready != null) {
                 return scope.future {
-                    searches.served(browser, query, page, pageSize)
+                    searches.served(browser, query, ask, page, pageSize)
                     LibraryResult.ofItemList(ready.page(page, pageSize), params)
                 }
             }
             return answer(browser) { need ->
                 if (need != Need.MYGLASS) awaitConnected(need)
                 try {
-                    val results = if (need == Need.MYGLASS) songsForMyGlass(query) else tree.search(query)
+                    val results = if (ask != null && need == Need.MYGLASS) songsForMyGlass(query, ask) else tree.search(query)
                     LibraryResult.ofItemList(results.page(page, pageSize), params)
                 } catch (e: Exception) {
                     LibraryResult.ofError(SessionError.ERROR_IO)

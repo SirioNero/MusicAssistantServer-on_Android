@@ -1376,9 +1376,19 @@ riconoscerla passava per un'auto: server sul telefono acceso finché era collega
     una è in corso non si chiude niente, la chiusura conta dall'ultima, e una domanda nuova con quelle parole la annulla
     (ricomincia da capo, e il vuoto della vecchia non la serve). Mentre si tace il server sul telefono non resta acceso per
     quello: `Need.MYGLASS` si lascia alla fine della ricerca, col suo minuto. Nel registro «myGlass: 0 brani in M ms
-    (nessuno ci è riuscito, non si risponde; …)» e poi «myGlass: chiusa senza brani una domanda senza risposta, 16 s
-    dopo». Le regole (quando si tace, fino a quando, cosa lo annulla) sono in `Silences`, senza Android, e le prova
-    `MyGlassCheckKt`. Per un'auto non cambia niente: i suoi tempi, e l'elenco vuoto se la ricerca fallisce.
+    (nessuno ci è riuscito, non si risponde; …)» e poi «myGlass: chiusa senza brani una domanda senza risposta, N ms
+    dopo l'ultima richiesta». Le regole (quando si tace, fino a quando, cosa lo annulla) sono in `Silences`, senza
+    Android, e le prova `MyGlassCheckKt`. Per un'auto non cambia niente: i suoi tempi, e l'elenco vuoto se la ricerca
+    fallisce.
+    Provato su GitHub (corsa 52289896574 di myGlass, `ci/try-music-patto`, `CASES=quiet` in `try_patto.py`: la sonda come
+    myGlass, Android 17, servizio lento 6 s, Xonos chiusa prima di ogni domanda, codice di d3c0b81). Server fermo: con
+    `AGAIN` e senza segni (801) niente per 20,0 s, poi l'elenco vuoto (Xonos: «0 brani in 20006 ms (nessuno ci è riuscito,
+    non si risponde; …)» e la chiusura), mai un errore; server in pausa (c'è e non risponde) lo stesso, 20,0 s. Una
+    myGlass che aspetta 15 s ha già smesso: dice «Xonos non ha risposto in tempo». Server ripartito, le stesse parole: i
+    brani (la libreria in 2,0 s con `MORE`, poi `ALL`), non il vuoto di prima. Da chiusa col servizio lento: `AGAIN` in
+    2,0 s con `MORE`, `ALL` dopo altri 4,5 s; le stesse parole 10 s dopo, con Xonos chiusa nel frattempo, in 0,46 s da una
+    ricerca nuova («tutti i servizi», non «già pronti»: la cache di Music Assistant). **Non provato** con myGlass vera,
+    sul telefono, col server sul telefono che si ferma.
   - **Non provato**: con una myGlass 0.9.0 vera (la build di prova di myGlass è `.dev`, che Xonos non riconosce), sul
     telefono, con Spotify vero, col server sul telefono.
 - Da portare in myCar: solo `Searches` (il suo `PlaybackService` ha la stessa mappa; non è esportato, e viaggi e

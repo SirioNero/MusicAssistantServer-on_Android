@@ -549,7 +549,9 @@ class PlaybackService : MediaLibraryService() {
             if (browser in session.connectedControllers) kinds.forEach { searches.put(browser, query, it, emptyList()) }
             session.notifySearchResultChanged(browser, query, 0, null)
             if (browser.controllerVersion == MediaSession.ControllerInfo.LEGACY_CONTROLLER_VERSION) searches.drained(browser, query)
-            Log.i(TAG, "myGlass: chiusa senza brani una domanda senza risposta, ${Silences.QUIET_MS / 1000} s dopo")
+            // Dall'ultima richiesta con queste parole: QUIET_MS, o di più se la ricerca si è arresa dopo.
+            val since = SystemClock.uptimeMillis() - (close.at - Silences.QUIET_MS)
+            Log.i(TAG, "myGlass: chiusa senza brani una domanda senza risposta, $since ms dopo l'ultima richiesta")
         }
     }
 

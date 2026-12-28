@@ -1,0 +1,71 @@
+2026-12-28 17:26:22,501.501 INFO (music-assistant) [xonos] Gruppi (cgroup) di Python: 4:memory:/ | 3:cpuset:/top-app | 2:cpu:/top-app | 1:blkio:/ | 0::/uid_10193/pid_7715; dell'app (pid 7715): non leggibile (FileNotFoundError) (uguali, dal gruppo di Python); processori: 0-3
+2026-12-28 17:26:25,344.344 INFO (music-assistant) [music_assistant] Starting Music Assistant Server (48c660f2bf0a4a5cb759e51d011e2ce9) version 0.0.0 - HA add-on: False - Safe mode: False
+2026-12-28 17:26:25,395.395 INFO (music-assistant) [music_assistant.cache] Initializing cache controller...
+2026-12-28 17:26:25,432.432 INFO (music-assistant) [ffmpeg] Detected ffmpeg version 7.1.5 
+2026-12-28 17:26:25,436.436 WARNING (music-assistant) [music_assistant.streams] 
+
+################################################################################
+Started streamserver on 127.0.0.1:8097
+This is the IP address that is communicated to players.
+If this is incorrect, audio will not play!
+See the documentation for how to configure the publish IP for the Streamserver
+in Settings --> System --> Streams
+################################################################################
+
+2026-12-28 17:26:25,561.561 INFO (music-assistant) [music_assistant.auth] Generated new JWT secret key
+2026-12-28 17:26:25,562.562 INFO (music-assistant) [music_assistant.auth] Authentication manager initialized (providers=1)
+2026-12-28 17:26:25,565.565 WARNING (music-assistant) [music_assistant.webserver] 
+
+################################################################################
+###                           SETUP REQUIRED                                 ###
+################################################################################
+
+Music Assistant is running in setup mode.
+Please complete the setup by visiting:
+
+    http://127.0.0.1:8095/setup
+
+################################################################################
+
+2026-12-28 17:26:25,591.591 INFO (music-assistant) [music_assistant] Loaded metadata provider Cover Art Archive
+2026-12-28 17:26:25,626.626 INFO (music-assistant) [music_assistant] Loaded music provider Music Assistant
+2026-12-28 17:26:25,634.634 INFO (music-assistant) [music_assistant] Loaded metadata provider iTunes Artwork
+2026-12-28 17:26:25,637.637 INFO (music-assistant) [music_assistant] Loaded metadata provider LRCLIB
+2026-12-28 17:26:25,642.642 INFO (music-assistant) [music_assistant] Loaded audio_analysis provider Loudness Analysis
+2026-12-28 17:26:25,721.721 INFO (music-assistant) [music_assistant] Loaded metadata provider MusicBrainz
+2026-12-28 17:26:25,721.721 INFO (music-assistant) [music_assistant.musicbrainz] MusicBrainz recommendations: scanning 3 days before/after today
+2026-12-28 17:26:25,741.741 INFO (music-assistant) [music_assistant] Loaded metadata provider Playlist Metadata
+2026-12-28 17:26:25,748.748 INFO (music-assistant) [music_assistant] Loaded plugin provider Endless Mix Playlists
+2026-12-28 17:26:25,749.749 INFO (music-assistant) [music_assistant] Loaded plugin provider Library Recommendations
+2026-12-28 17:26:25,753.753 INFO (music-assistant) [music_assistant] Loaded metadata provider Wikipedia
+2026-12-28 17:26:25,754.754 INFO (music-assistant) [music_assistant] Loaded player provider Sync Group Player
+2026-12-28 17:26:25,754.754 INFO (music-assistant) [music_assistant] Loaded player provider Universal Player
+2026-12-28 17:26:27,403.403 INFO (music-assistant) [music_assistant] Loaded player provider Sendspin
+2026-12-28 17:26:27,422.422 INFO (music-assistant) [music_assistant] Loaded music provider Ambient Sounds
+2026-12-28 17:26:27,424.424 INFO (music-assistant) [xonos] Music Assistant pronto sul telefono
+2026-12-28 17:26:27,424.424 INFO (music-assistant) [xonos] proot: seccomp lo aiuta (ptrace acceleration (seccomp mode 2, new syscall order) enabled)
+2026-12-28 17:26:27,609.609 INFO (music-assistant) [music_assistant.auth] Migrated existing playlog entries to first user: 5Jzt2VLPq6lZ178aBpeGsDh-PGDjbIGFkf9M3mlzeck
+2026-12-28 17:26:27,677.677 INFO (music-assistant) [music_assistant.webserver] First admin user created: xonos
+2026-12-28 17:26:27,690.690 INFO (music-assistant) [music_assistant.webserver] WebSocket client authenticated as xonos
+2026-12-28 17:26:27,693.693 INFO (music-assistant) [music_assistant.auth] Created long-lived token 'Xonos (sdk_gphone64_x86_64)' for user 'xonos'
+2026-12-28 17:26:27,695.695 WARNING (music-assistant) [music_assistant.webserver] Disconnecting WebSocket client due to token revocation: xonos
+2026-12-28 17:26:27,695.695 INFO (music-assistant) [music_assistant.auth] User 'xonos' logged out
+2026-12-28 17:26:27,705.705 INFO (music-assistant) [music_assistant.webserver] WebSocket client authenticated as xonos
+2026-12-28 17:26:27,707.707 INFO (music-assistant) [music_assistant.webserver] WebSocket client authenticated as xonos
+2026-12-28 17:26:27,742.742 WARNING (music-assistant) [aiosendspin.server.connection.unknown-127.0.0.1] non-compliant client Xonos (Google Mobile Application, software Xonos 0.1.60): connected unencrypted (transition mode)
+2026-12-28 17:26:27,853.853 INFO (music-assistant) [music_assistant.players] Player (type player) registered: xonos-e8008b260106/Xonos
+2026-12-28 17:26:33,431.431 INFO (music-assistant) [music_assistant.webserver] WebSocket client authenticated as xonos
+2026-12-28 17:26:33,437.437 INFO (music-assistant) [music_assistant.controllers.config.controller] Onboarding completed
+2026-12-28 17:26:33,676.676 INFO (music-assistant) [music_assistant] Loaded music provider Filesystem (local disk)
+2026-12-28 17:26:33,847.847 INFO (music-assistant) [music_assistant.Filesystem (local disk)] Found 2 changed/new items to process for Filesystem (local disk)
+2026-12-28 17:26:34,166.166 INFO (music-assistant) [music_assistant.Filesystem (local disk)] Found 0 changed/new items to process for Filesystem (local disk)
+2026-12-28 17:26:34,279.279 INFO (music-assistant) [music_assistant.music.genre] Genre mapping scan completed: 0 items mapped (0.1s)
+2026-12-28 17:26:35,843.843 INFO (music-assistant) [music_assistant.player_queues] User xonos requested playback.
+2026-12-28 17:26:35,849.849 INFO (music-assistant) [music_assistant.player_queues] Xonos tempi: play_index 0 ricevuto
+2026-12-28 17:26:35,894.894 INFO (music-assistant) [music_assistant.player_queues] Xonos tempi: brano pronto in 0.04 s
+2026-12-28 17:26:35,895.895 INFO (music-assistant) [music_assistant.Sendspin.xonos-e8008b260106] Setting active output protocol on Xonos to Native
+2026-12-28 17:26:35,921.921 INFO (music-assistant) [music_assistant.streams.audio] Start Queue Flow stream for Queue Xonos - crossfade: disabled 
+2026-12-28 17:26:35,923.923 INFO (music-assistant) [music_assistant.player_queues] Xonos tempi: comando al lettore dato 0.07 s dopo play_index (non è ancora audio)
+2026-12-28 17:26:36,154.154 INFO (music-assistant) [music_assistant.Sendspin.xonos-e8008b260106] Xonos tempi: primo audio al lettore 0.26 s dopo l'inizio del flusso, da suonare fra 298 ms
+2026-12-28 17:26:37,985.985 INFO (music-assistant) [music_assistant.streams.audio] Finished Queue Flow stream for Queue Xonos
+2026-12-28 17:26:51,064.064 INFO (music-assistant) [music_assistant.Sendspin.xonos-e8008b260106] Clearing active output protocol on Xonos

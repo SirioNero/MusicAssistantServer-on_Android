@@ -1,0 +1,9 @@
+127.0.0.1 - - [28/Dec/2026 17:21:59] "HEAD /xonos-server-x86_64.zip HTTP/1.1" 200 -
+127.0.0.1 - - [28/Dec/2026 17:21:59] "GET /xonos-server-x86_64.zip.sig HTTP/1.1" 200 -
+127.0.0.1 - - [28/Dec/2026 17:21:59] "GET /xonos-server-x86_64.zip HTTP/1.1" 200 -
+127.0.0.1 - - [28/Dec/2026 17:25:13] "HEAD /xonos-server-x86_64.zip HTTP/1.1" 200 -
+127.0.0.1 - - [28/Dec/2026 17:25:14] "GET /xonos-server-x86_64.zip.sig HTTP/1.1" 200 -
+127.0.0.1 - - [28/Dec/2026 17:25:14] "GET /xonos-server-x86_64.zip HTTP/1.1" 200 -
+127.0.0.1 - - [28/Dec/2026 17:25:59] "HEAD /xonos-server-x86_64.zip HTTP/1.1" 200 -
+127.0.0.1 - - [28/Dec/2026 17:26:05] "GET /xonos-server-x86_64.zip.sig HTTP/1.1" 200 -
+127.0.0.1 - - [28/Dec/2026 17:26:05] "GET /xonos-server-x86_64.zip HTTP/1.1" 200 -

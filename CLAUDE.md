@@ -1404,28 +1404,31 @@ diario.
       veloce, 6,0 s col servizio lento, 3,7-7,3 s col server che riparte. Il tocco su un brano suona in 0,9-4,5 s, con
       myGlass davanti.
     - Server in pausa, tre tocchi: mai «Niente», sempre «Xonos non ha risposto in tempo». Con la 0.8.1 a 16,4-17,2 s dal
-      tocco: Xonos «0 brani in 15260/9568/0 ms (nessuno ci è riuscito, non si risponde; …)», poi la chiusura 16001-16002 ms
-      dopo la domanda, o 20005 ms quando la ricerca aspetta il collegamento 20 s. **Con la 0.9.0 a 31,2-33,0 s** (31,5-32,9
-      con una 0.9.0 costruita e firmata nel banco, corsa 52297035971). Perché: Xonos tace; a 15 s la 0.9.0 smette e chiede
-      di nuovo da sé, una volta, con un collegamento nuovo (`askAgain` dopo `Heard.Late`, in `search/Players.kt` di
-      myGlass: pensato per un Xonos che si sta svegliando e tiene la domanda); Xonos tace ancora (di solito sa già di non
-      poter cercare, «0 brani in 0-1 ms»; al primo tocco a volte aspetta di nuovo il collegamento 20 s); altri 15 s e la
-      0.9.0 dice «non ha risposto in tempo» (a schermo un paio di secondi dopo: il banco guarda ogni 2 s). Per Media3 i due
-      collegamenti sono lo stesso browser (`BrowserLegacyCb.equals`: stesso pacchetto, pid e uid): la seconda domanda
-      annulla la chiusura della prima, e ce n'è una sola, a 31,1-31,2 s dal tocco (16 s dopo la seconda), o a 35,1-35,4 s
-      quando la seconda ricerca aspetta il collegamento.
-    - Accorciare i 30 s della 0.9.0 Xonos da solo non può: l'elenco vuoto lei lo dice «Niente con queste parole» (falso),
-      un errore «non si lascia cercare» (`onError` → `Refused`), e un segno nuovo non lo legge: un elemento non
-      riproducibile lo scarta (`songsIn` tiene solo quelli `isPlayable`) e resta l'elenco vuoto, cioè «Niente». Un segno «non
-      raggiungo il server» (Xonos lo sa in 0 ms dopo un'attesa andata a vuoto) può servire solo a una myGlass dopo la 0.9.0
-      che lo chieda nella domanda, come `AGAIN`; l'altra strada è di myGlass: non chiedere di nuovo quando Xonos l'ha fatta
+      tocco. Xonos scrive «0 brani in … ms (nessuno ci è riuscito, non si risponde; …)»: dopo 9,6-15,3 s al primo tocco,
+      dopo 20,0 s quando la ricerca aspetta il collegamento, in 0 ms al terzo; e chiude la domanda 16001-16002 ms dopo, o
+      20005 ms dopo quando ha aspettato il collegamento. **Con la 0.9.0 a 31,2-33,0 s** (31,5-32,9 con una 0.9.0 costruita
+      e firmata nel banco, corsa 52297035971). Perché: Xonos tace; a 15 s la 0.9.0 smette e chiede di nuovo da sé, una
+      volta, con un collegamento nuovo (`askAgain` dopo `Heard.Late`, in `search/Players.kt` di myGlass: pensato per un
+      Xonos che si sta svegliando e tiene la domanda); Xonos tace ancora (dal secondo tocco sa già di non poter cercare,
+      «0 brani in 0-1 ms»; al primo aspetta di nuovo il collegamento, 20 s); altri 15 s e la 0.9.0 dice «non ha risposto
+      in tempo» (a schermo un paio di secondi dopo: il banco guarda ogni 2 s). Per Media3 i due collegamenti sono lo stesso
+      browser (`BrowserLegacyCb.equals`: stesso pacchetto, pid e uid): la seconda domanda annulla la chiusura della prima,
+      e ce n'è una sola, a 31,1-31,2 s dal tocco (16 s dopo la seconda), o a 35,1-35,4 s quando la seconda ricerca aspetta
+      il collegamento.
+    - Accorciare i 30 s della 0.9.0 Xonos da solo non può. L'elenco vuoto lei lo dice «Niente con queste parole» (falso).
+      Un errore, «Xonos: non si lascia cercare» (`onError` → `Refused`), e per le parole dopo la riga di Xonos sparisce
+      finché myGlass non riparte (`Manner.Refuses`). Un segno nuovo non lo legge: un elemento non riproducibile lo scarta
+      (`songsIn` tiene solo quelli `isPlayable`) e resta l'elenco vuoto, cioè «Niente». Un segno «non raggiungo il server»
+      (Xonos lo sa in 0 ms dopo un'attesa del collegamento andata a vuoto) può servire solo a una myGlass dopo la 0.9.0 che
+      lo chieda nella domanda, come `AGAIN`; l'altra strada è di myGlass: non chiedere di nuovo quando Xonos l'ha fatta
       entrare e ha taciuto. Da decidere con myGlass; intanto la riga dice «Chiedo a Xonos…».
-    - **Con la 0.1.59 pubblicata**, nelle stesse corse, il difetto dell'utente resta: col server in pausa la 0.9.0 dice
-      «Niente con queste parole» a tutti e tre i tocchi (18,3, 22,4 e 2,4 s; col servizio lento 14,2, 22,1 e 2,4 s: al
-      secondo perché la sua seconda domanda trova la 0.1.59 che risponde subito vuoto), la 0.8.1 «Niente in Xonos per
-      “maree”» al primo e al terzo; e tra le canzoni l'album, l'artista e la cartella «Tracks · N results», che la 0.1.59
-      segna riproducibili. La 0.9.0 non può distinguere un elenco vuoto vero da uno falso: lo toglie solo la 0.1.60, da
-      pubblicare prima della 0.9.0 o insieme.
+    - **Con la 0.1.59 pubblicata**, nelle stesse corse, il difetto dell'utente resta. Col server in pausa la 0.9.0 dice
+      «Niente con queste parole» a tutti e tre i tocchi (18,3, 22,4 e 2,4 s; col servizio lento 14,2, 22,1 e 2,4 s), anche
+      quando l'elenco vuoto della 0.1.59 arriva dopo i suoi 15 s: lo riceve la domanda che rifà da sé. La 0.8.1, che non la
+      rifà, dice «Niente in Xonos per “maree”» al primo tocco e al terzo, e al secondo «non ha risposto in tempo». E tra le
+      canzoni ci sono l'album, l'artista e la cartella «Tracks · N results», che la 0.1.59 segna riproducibili. La 0.9.0
+      non può distinguere un elenco vuoto vero da uno falso: lo toglie solo la 0.1.60, da pubblicare prima della 0.9.0 o
+      insieme.
     - Il ▶ in fondo alla riga della 0.9.0 non c'è mai: vedi «Proposto, non fatto» qui sotto.
   - **Non provato**: sul telefono, col server sul telefono che si ferma (sul banco Music Assistant è sul runner, messo in
     pausa o fermato), con Spotify vero.

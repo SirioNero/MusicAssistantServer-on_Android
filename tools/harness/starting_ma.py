@@ -8,6 +8,9 @@
 #   ignoto  uno stato che non si conosce
 #   noinfo  "starting", `info` che non c'è (errore 12), l'evento 0,6 s dopo l'accesso
 #   nuova   la prima connessione "starting", l'evento "running" dopo 0,3 s e la chiusura dopo 0,8 s; le altre "starting" per sempre
+#   cade    la prima connessione "starting" e chiusa 0,8 s dopo l'accesso, senza mai dire "running"; le altre "starting" per sempre
+#   rientra come cade, ma le altre dicono "running" già nel primo messaggio (intanto ha caricato i servizi)
+#   riparte come cade, ma le altre dicono "starting" e poi, 0,4 s dopo l'accesso, l'evento "running"
 import asyncio, json, sys
 import websockets
 
@@ -30,6 +33,8 @@ async def handler(ws):
     connections[named] = connections.get(named, 0) + 1
     first = connections[named] == 1
     state = {"senza": None, "ignoto": "warming"}.get(case, "starting")
+    if case == "rientra" and not first:
+        state = "running"
     await ws.send(json.dumps(info(state)))
     if case == "perso":
         state = "running"  # prima dell'accesso: a questa connessione nessuno lo dice
@@ -55,6 +60,10 @@ async def handler(ws):
             elif case == "nuova" and first:
                 asyncio.create_task(later(0.3, running))
                 asyncio.create_task(later(0.8, ws.close))
+            elif case in ("cade", "rientra", "riparte") and first:
+                asyncio.create_task(later(0.8, ws.close))
+            elif case == "riparte":
+                asyncio.create_task(later(0.4, running))
         elif cmd == "info" and case != "noinfo":
             await ws.send(json.dumps({"message_id": mid, "result": info(state)}))
         else:

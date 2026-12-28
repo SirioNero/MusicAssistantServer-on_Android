@@ -158,7 +158,7 @@ prima di cominciare: le cose scritte qui sono già state verificate, non vanno r
 | `data/AccountProvider.kt` | L'account (indirizzi, token, nome utente) per myCar, che ha Xonos dentro di sé: `content://it.xonos.ma.account`, metodo `account`; risponde solo a `io.github.sirionero.mycar` (e `.dev`) firmati col certificato di myCar (SHA-256 `e477a479…cccc31`), a nessun altro |
 | `data/MyCarBridge.kt` | Il ponte per myCar lasciata fuori da Tailscale (dalla 0.1.40): myCar si lega al servizio (azione `io.github.sirionero.mycar.BRIDGE`) e gli chiede una connessione verso Music Assistant; Xonos la apre e le passa l'altro capo di un socket locale. Solo a myCar firmata col suo certificato (la build di prova anche a myCar `.dev`), solo verso gli indirizzi scritti qui. Risposte: OK 1, NOT_MYCAR 2, NOT_OURS 3, NO_ANSWER 4, OTHER 0 |
 | `phone/MainActivity.kt` | L'app sul telefono: Compose, lingua, MediaController verso il servizio finché è in vista |
-| `playback/MyGlass.kt`, `playback/Searches.kt` | Chi è myGlass, che cerca da fuori ma non è un'auto; i risultati delle ricerche da fuori finché non vengono ritirati, mai più di quattro (`MyGlassCheckKt`) |
+| `playback/MyGlass.kt`, `playback/Searches.kt`, `playback/QuickSearches.kt` | Chi è myGlass, che cerca da fuori ma non è un'auto; i risultati delle ricerche da fuori finché non vengono ritirati, mai più di quattro; le risposte a myGlass, che non aspetta: subito quello che c'è, il resto pronto per la domanda dopo (`MyGlassCheckKt`) |
 | `phone/model/ServerKeeper.kt` | Quando il server sul telefono serve (schermo, musica, auto, myCar, account, una domanda di myGlass): lo avvia e lo ferma dopo un'attesa (dalla 0.1.55, `KeeperCheckKt`) |
 | `data/Logged.kt` | Cosa può finire nel logcat: tipi d'errore e forme degli id, mai titoli, nomi, indirizzi (`LoggedCheckKt`) |
 | `server/ServerLines.kt` | Le righe del server verso il logcat: solo `XONOS_LOG`, stati e uscita grezza, mai i record di Music Assistant (`ServerLinesCheckKt`) |
@@ -1278,8 +1278,9 @@ riconoscerla passava per un'auto: server sul telefono acceso finché era collega
 - **Cosa cambia per lei**: niente viaggio e niente `Need.CAR`. Ogni domanda (`answer`: un elenco, una ricerca) tiene
   `Need.MYGLASS` finché dura e per un minuto, per il tocco su un risultato. Non riceve niente più di un estraneo. Nel
   registro «myGlass collegata: non conta come auto»; con «Comanda da fuori: io.github.sirionero.myglass» non è stata
-  riconosciuta. Col server fermo la prima ricerca lo fa partire ma myGlass non l'aspetta: risponde a quella dopo. Per questo
-  in `onDestroy` il minuto resta (con CAR, lì a 0, il server si fermava mentre partiva e non rispondeva mai).
+  riconosciuta. Col server fermo la prima ricerca lo fa partire ma myGlass non l'aspetta: i brani di quella restano pronti per
+  la dopo (vedi sotto, «Le risposte»). Per questo in `onDestroy` il minuto resta (con CAR, lì a 0, il server si fermava
+  mentre partiva e non rispondeva mai).
 - **Il minuto di solito non finisce**: scollegata myGlass niente tiene sveglio Xonos, e da Android 14 dopo 10 s viene
   congelato (dopo 10 minuti in 12 e 13; da `CachedAppOptimizer`), col server, che resta in memoria senza usare il processore
   finché qualcosa sveglia Xonos o Android lo chiude. Al risveglio il timer scaduto si muove prima di chi lo ha svegliato:
@@ -1292,8 +1293,30 @@ riconoscerla passava per un'auto: server sul telefono acceso finché era collega
   pagina o quando chi l'ha chiesta si scollega. `onGetSearchResult` le guarda subito, fuori dalla coroutine: di un browser di
   prima Media3 serve insieme le richieste uguali, e la prima toglie la voce. Le ultime 16 di `Menu.searches` restano:
   servono ad aprire le cartelle dei risultati.
+- **Le risposte** (`QuickSearches`, `Menu.songs`, `PlaybackService.songsForMyGlass`): myGlass aspetta 2 s per entrare e 3
+  per la risposta, poi scrive «Xonos non ha risposto in tempo». `music/search` aspetta ogni servizio fino a 8 s, e per lei
+  Xonos rifaceva ogni volta la ricerca in tutti i servizi, come per l'auto: con un servizio lento il primo tocco per parole
+  nuove (cioè quasi sempre) finiva così, e il secondo riusciva solo perché Music Assistant tiene le risposte dei servizi.
+  In più riceveva il menu dell'auto: album, artisti e la cartella «Brani» li mostrava come canzoni. Ora, solo per lei: entro
+  2 s (`WITHIN_MS`) i brani di tutti i servizi se hanno già risposto, se no quelli della sola libreria (`library_only`) se ce
+  ne sono, se no la risposta quando c'è (a chi c'è ancora). La ricerca in tutti i servizi va avanti col suo `Need.MYGLASS`
+  anche quando myGlass non aspetta più, e i brani restano pronti 5 minuti (`KEEP_MS`; al massimo 4 domande, solo in
+  memoria; una ricerca non riuscita non resta): la stessa domanda li ha subito, anche quella fatta mentre Xonos si
+  collegava. La stessa domanda mentre si cerca aspetta quella ricerca. Solo brani, al massimo 12, ognuno `play|uri` (suona
+  da solo). Nel registro «myGlass: N brani in M ms (già pronti | tutti i servizi | la libreria, il resto alla prossima)».
+  L'auto non cambia.
+  Provato su GitHub coi rami `ci/try-music*` di myGlass (`.github/try_music.py` e `music_server.py` lì): myGlass 0.8.0
+  pubblicata con la sua firma, Music Assistant 2.10.8 ufficiale in Docker con 8 brani fatti con ffmpeg e un servizio finto
+  che risponde a ogni ricerca dopo 6 s, Android 15 e 17, Xonos collegato dalla sua schermata. Music Assistant: in tutti i
+  servizi 6,0 s la prima volta, 1 ms la seconda; la sola libreria 3 ms. Con la 0.1.59 il primo tocco per parole nuove dava
+  «Xonos non ha risposto in tempo» in tutti gli stati (mai aperta, appena aperta, congelata da Android dopo 10 minuti, server
+  tornato, server che riparte), i brani solo al secondo; col server irraggiungibile, su Android 15, anche «Niente in Xonos
+  per …». Con questo ramo i brani al primo tocco: in 2,0 s («la libreria») col servizio lento, in 32-270 ms («tutti i
+  servizi») senza, in 1,0-1,1 s da congelata (si ricollega); col server che riparte il primo tocco non fa in tempo e il
+  secondo li ha in 0 ms («già pronti»). Il tocco su un brano suona in 0,8-3,3 s (prima 0,9-2,9), con myGlass davanti.
+  `MyGlassCheckKt` per `QuickSearches`. **Non provato**: col server sul telefono, con Spotify vero, su un telefono vero.
 - Da portare in myCar: solo `Searches` (il suo `PlaybackService` ha la stessa mappa; non è esportato, e viaggi e
-  `ServerKeeper` lì non ci sono).
+  `ServerKeeper` lì non ci sono). `QuickSearches` e `Menu.songs` servono solo a myGlass, che myCar non lo fa cercare.
 - Provato: `MyGlassCheckKt`, `KeeperCheckKt`; e il testo vero delle funzioni toccate, prima e dopo, con Media3, Android e
   tempo finti (fuori dal repository): 3000 giornate a caso di Gearslip, myCar, Android Auto, Bluetooth, un browser di Media3
   e una finta myGlass, identiche, e altre 4000 in cui Android congela Xonos, identiche. Un'auto che sveglia Xonos congelato

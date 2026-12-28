@@ -453,17 +453,25 @@ class PlaybackService : MediaLibraryService() {
 
     /**
      * Da collegati: aspetta al più [ms] che Music Assistant finisca di caricare i servizi (vedi [QuickSearches]). Nel log solo
-     * quanto si è aspettato, e se li stava ancora caricando.
+     * quanto si è aspettato, se li stava ancora caricando e se intanto il collegamento è cambiato: lo stato che conta è quello
+     * del collegamento di adesso (vedi `MaRepository.servicesLoaded`).
      */
     private suspend fun servicesLoaded(ms: Long): Boolean {
-        if (!app.repo.starting.value) return true
+        if (!app.repo.starting) return true
+        val before = app.repo.connection.value
         val since = SystemClock.elapsedRealtime()
         val loaded = app.repo.servicesLoaded(ms)
         val waited = SystemClock.elapsedRealtime() - since
+        val now = app.repo.connection.value
+        val link = when {
+            now === before -> ""
+            now is Connection.Connected -> " (con un collegamento nuovo)"
+            else -> " (senza collegamento)"
+        }
         if (loaded) {
-            Log.i(TAG, "myGlass: Music Assistant ha caricato i servizi, aspettato $waited ms prima di cercare in tutti")
+            Log.i(TAG, "myGlass: Music Assistant ha caricato i servizi$link, aspettato $waited ms prima di cercare in tutti")
         } else {
-            Log.i(TAG, "myGlass: Music Assistant caricava ancora i servizi dopo $waited ms: si cerca in quelli che ci sono")
+            Log.i(TAG, "myGlass: Music Assistant caricava ancora i servizi dopo $waited ms$link: si cerca in quelli che ci sono")
         }
         return loaded
     }

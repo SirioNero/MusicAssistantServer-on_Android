@@ -43,7 +43,8 @@ class QuickSearches<Item>(
     /**
      * Music Assistant ha finito di caricare i servizi? Si chiama subito prima di cercare in tutti i servizi e aspetta da
      * collegati (il tempo per collegarsi non conta), al più i ms che gli si danno: true se li ha caricati, se non dice come
-     * sta o se non è collegato; false se li stava ancora caricando.
+     * sta o se non è collegato; false se li stava ancora caricando, o se intanto il collegamento è caduto e quello dopo non
+     * ha detto in tempo di averli caricati (una caduta non vuol dire «caricati»).
      */
     private val loaded: suspend (Long) -> Boolean = { true },
     private val quickMs: Long = WITHIN_MS,

@@ -1370,7 +1370,8 @@ riconoscerla passava per un'auto: server sul telefono acceso finché era collega
     appesa: di un browser di prima Media3 la tiene in `BrowserLegacyCb.searchRequests` finché non si annunciano quelle
     parole, e quel browser non se ne va finché vive il servizio. Si chiude con l'elenco vuoto `Silences.QUIET_MS` (16 s)
     dopo che è arrivata, quando myGlass ha già smesso di aspettarla (15 s da quando chiede, dalla 0.8.1: `ANSWERS` in
-    `PlayerLink.kt`); ogni domanda rimasta trova in `Searches` il suo elenco vuoto, e `onGetSearchResult` non cerca di
+    `PlayerLink.kt`), o appena la ricerca si arrende, se è più tardi (col server fermo Xonos aspetta il collegamento 20 s,
+    `BROWSE_WAIT_MS`); ogni domanda rimasta trova in `Searches` il suo elenco vuoto, e `onGetSearchResult` non cerca di
     nuovo. Media3 serve insieme tutte le domande dello stesso browser con le stesse parole (esatte, spazi compresi): finché
     una è in corso non si chiude niente, la chiusura conta dall'ultima, e una domanda nuova con quelle parole la annulla
     (ricomincia da capo, e il vuoto della vecchia non la serve). Mentre si tace il server sul telefono non resta acceso per

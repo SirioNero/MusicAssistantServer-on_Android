@@ -1,9 +1,9 @@
 package it.xonos.ma.playback
 
-import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.async
+import kotlinx.coroutines.selects.select
 import kotlinx.coroutines.withTimeoutOrNull
 
 /**
@@ -11,16 +11,22 @@ import kotlinx.coroutines.withTimeoutOrNull
  * 8 s), e mentre Xonos si collega (all'avvio, col server sul telefono che riparte) non si cerca proprio. Qui:
  *
  * - si risponde con quello che c'è entro un tempo che dipende da chi chiede ([Ask], vedi [ask]): tutti i servizi, se hanno
- *   già risposto; se no la sola libreria ([library], risponde subito), se ha qualcosa; se no si aspetta tutto, e la risposta
- *   arriva a chi c'è ancora;
- * - la ricerca in tutti i servizi ([everywhere]) va avanti anche dopo la risposta, e anche se chi ha chiesto se n'è
- *   andato: i suoi brani restano pronti per [KEEP_MS], e la stessa domanda rifatta li ha subito, senza cercare di nuovo;
+ *   già risposto; se no la sola libreria ([library], risponde subito), se ha qualcosa; se no la prima che arriva fra tutti i
+ *   servizi e una libreria che ha qualcosa (vedi [first]), e la risposta va a chi c'è ancora;
+ * - se la libreria e tutti i servizi non ci sono riusciti non c'è niente da dire ([From.NOWHERE]): nemmeno «niente», che
+ *   sarebbe falso (vedi [Silences]);
+ * - la ricerca in tutti i servizi ([everywhere]) va avanti dopo la risposta, e i suoi brani restano pronti per [KEEP_MS]: la
+ *   stessa domanda rifatta li ha subito, senza cercare di nuovo. Solo finché vive il servizio: lo tengono la musica che suona
+ *   (o in pausa da poco), un'auto o un'altra app legata, la connessione di myGlass che chiede `AGAIN` e poi `ALL`. Con Xonos
+ *   chiusa il servizio se ne va quando myGlass si scollega, e con lui la ricerca e i brani: la domanda dopo è veloce solo se
+ *   Music Assistant ricorda le risposte dei servizi;
  * - la stessa domanda mentre la ricerca è in corso aspetta quella, non ne fa partire un'altra: anche quella che chiede tutto
- *   ([Ask.ALL]) dopo aver avuto la sola libreria.
+ *   ([Ask.ALL]) dopo aver avuto la sola libreria. Sono le stesse parole senza gli spazi in fondo e in testa, che non cambiano
+ *   la ricerca (vedi [Menu.songs]).
  *
- * Solo in memoria, mai più di [MAX] domande (la più vecchia lascia il posto); una ricerca non riuscita non resta.
- * Senza Android: il banco di prova (MyGlassCheck) la prova. Da un thread solo, quello principale. [quickMs] e [patientMs]
- * cambiano solo nelle prove.
+ * Solo in memoria, mai più di [MAX] domande: la più vecchia lascia il posto, e se cerca ancora si ferma. Una ricerca non
+ * riuscita non resta. Senza Android: il banco di prova (MyGlassCheck) la prova. Da un thread solo, quello principale.
+ * [quickMs] e [patientMs] cambiano solo nelle prove.
  */
 class QuickSearches<Item>(
     private val scope: CoroutineScope,
@@ -36,6 +42,12 @@ class QuickSearches<Item>(
         EVERYWHERE("tutti i servizi"),
         LIBRARY("la libreria, gli altri servizi cercano ancora"),
         LIBRARY_ALONE("la libreria, gli altri servizi non sono riusciti"),
+
+        /**
+         * La libreria e tutti i servizi non ci sono riusciti (il collegamento con Music Assistant caduto, il server che non
+         * risponde): nessuno ha guardato, e non c'è niente da dire, nemmeno «niente». Senza brani.
+         */
+        NOWHERE("nessuno ci è riuscito, non si risponde"),
     }
 
     /** Come chiede myGlass, e quindi quanto aspetta (vedi [ask]). */
@@ -62,6 +74,12 @@ class QuickSearches<Item>(
     private inner class Asked(val library: Deferred<List<Item>>, val everywhere: Deferred<List<Item>>) {
         /** Quando [everywhere] ha finito bene; null finché cerca (o se non è riuscita). */
         var doneAt: Long? = null
+
+        /** Non serve più (ha lasciato il posto a una più nuova): quello che cerca ancora si ferma. */
+        fun stop() {
+            library.cancel()
+            everywhere.cancel()
+        }
     }
 
     private val asked = LinkedHashMap<String, Asked>()
@@ -77,60 +95,85 @@ class QuickSearches<Item>(
         Ask.AGAIN -> answer(query, quickMs).let { if (it.from == From.LIBRARY) Answer(it.items, it.from, more = true) else it }
     }
 
-    /** La risposta a [query]: mai oltre [withinMs], se c'è qualcosa da dire; se no quando c'è. */
+    /**
+     * La risposta a [query]: tutti i servizi, se rispondono entro [withinMs]; se no, allo scadere, la libreria se ha qualcosa;
+     * se no la prima che arriva fra le due ([first]).
+     */
     suspend fun answer(query: String, withinMs: Long = quickMs): Answer<Item> {
-        val one = current(query)
+        val one = current(words(query))
         if (one.doneAt != null) return Answer(one.everywhere.await(), From.KEPT)
-        val done = one.everywhere.within(withinMs)
-        done?.getOrNull()?.let { return Answer(it, From.EVERYWHERE) }
-        // Tutti i servizi non hanno risposto in tempo (done è null), o non ci sono riusciti: la libreria, se ha qualcosa.
-        one.library.within(0)?.getOrNull()?.takeIf { it.isNotEmpty() }?.let {
-            return Answer(it, if (done == null) From.LIBRARY else From.LIBRARY_ALONE)
-        }
-        // Niente da dire in tempo: chi ha chiesto forse se ne va, i brani restano per la prossima volta.
-        return Answer(one.everywhere.await(), From.EVERYWHERE)
+        one.everywhere.within(withinMs)?.getOrNull()?.let { return Answer(it, From.EVERYWHERE) }
+        return first(one)
     }
 
     /**
      * Tutti i servizi per [query], quando hanno risposto: quelli già pronti, o la ricerca in corso; una nuova solo se non ce
-     * n'è nessuna (mai cercata, scaduta, o non riuscita). Se non riesce, la libreria se ha qualcosa: chi chiede ne ha già i
+     * n'è nessuna (mai cercata, scaduta, o non riuscita). Se non riesce, la libreria come in [first]: chi chiede ne ha già i
      * brani, e non cambia niente.
      */
     suspend fun all(query: String): Answer<Item> {
-        val one = current(query)
+        val one = current(words(query))
         if (one.doneAt != null) return Answer(one.everywhere.await(), From.KEPT)
-        val failed = try {
-            return Answer(one.everywhere.await(), From.EVERYWHERE)
-        } catch (e: CancellationException) {
-            throw e
-        } catch (e: Exception) {
-            e
-        }
-        one.library.within(0)?.getOrNull()?.takeIf { it.isNotEmpty() }?.let { return Answer(it, From.LIBRARY_ALONE) }
-        throw failed
+        one.everywhere.join()
+        return first(one)
     }
 
-    /** La domanda [query] com'è adesso: quella in corso o pronta, se no una nuova. Le pronte scadute se ne vanno prima. */
-    private fun current(query: String): Asked {
+    /**
+     * La prima risposta di [one] che arriva: tutti i servizi, o la libreria se ha qualcosa (una libreria vuota non è una
+     * risposta finché i servizi cercano). Se tutti i servizi non ci riescono, la libreria: con i suoi brani, o senza (ha
+     * risposto davvero: è «niente»). Se non ci riesce nemmeno lei, nessuno ha guardato: [From.NOWHERE].
+     */
+    private suspend fun first(one: Asked): Answer<Item> {
+        while (true) {
+            val everywhere = one.everywhere.within(0)
+            everywhere?.getOrNull()?.let { return Answer(it, From.EVERYWHERE) }
+            val library = one.library.within(0)
+            library?.getOrNull()?.takeIf { it.isNotEmpty() }?.let {
+                return Answer(it, if (everywhere == null) From.LIBRARY else From.LIBRARY_ALONE)
+            }
+            if (everywhere != null && library != null) {
+                return Answer(emptyList(), if (library.isSuccess) From.LIBRARY_ALONE else From.NOWHERE)
+            }
+            // Si aspetta quella che manca, o la prima delle due.
+            select<Unit> {
+                if (everywhere == null) one.everywhere.onJoin {}
+                if (library == null) one.library.onJoin {}
+            }
+        }
+    }
+
+    /** Le parole di [query] che contano: senza gli spazi in fondo e in testa, come le cerca [Menu.songs]. */
+    private fun words(query: String) = query.trim()
+
+    /** La domanda [words] com'è adesso: quella in corso o pronta, se no una nuova. Le pronte scadute se ne vanno prima. */
+    private fun current(words: String): Asked {
         val now = clock()
         asked.entries.removeAll { (_, one) -> one.doneAt.let { it != null && now - it > KEEP_MS } }
-        return asked[query] ?: start(query)
+        return asked[words] ?: start(words)
     }
 
-    private fun start(query: String): Asked {
-        if (asked.size >= MAX) asked.remove(asked.keys.first())
-        val one = Asked(scope.async { library(query) }, scope.async { everywhere(query) })
-        asked[query] = one
+    private fun start(words: String): Asked {
+        if (asked.size >= MAX) asked.remove(asked.keys.first())?.stop()
+        val one = Asked(scope.async { library(words) }, scope.async { everywhere(words) })
+        asked[words] = one
         one.everywhere.invokeOnCompletion { failed ->
-            if (failed == null) one.doneAt = clock() else if (asked[query] === one) asked.remove(query)
+            if (failed == null) one.doneAt = clock() else if (asked[words] === one) asked.remove(words)
         }
         return one
     }
 
-    /** Com'è andata, se finisce entro [ms]; null se no. */
+    /**
+     * Com'è andata, se finisce entro [ms]; null se no. Una ricerca fermata ([Asked.stop]) non è riuscita: l'eccezione è la
+     * sua, non di chi aspetta (await di una ricerca già finita non guarda se chi chiede è stato cancellato).
+     */
     private suspend fun Deferred<List<Item>>.within(ms: Long): Result<List<Item>>? {
         if (ms > 0) withTimeoutOrNull(ms) { join() }
-        return if (isCompleted) runCatching { await() } else null
+        if (!isCompleted) return null
+        return try {
+            Result.success(await())
+        } catch (e: Exception) {
+            Result.failure(e)
+        }
     }
 
     companion object {
@@ -140,7 +183,7 @@ class QuickSearches<Item>(
         /** Lo stesso per la 0.8.1, che aspetta la risposta 15 s: Music Assistant aspetta ogni servizio fino a circa 8. */
         const val PATIENT_MS = 9_000L
 
-        /** Quanto restano pronti i brani di una ricerca finita. */
+        /** Quanto restano pronti i brani di una ricerca finita (finché vive il servizio). */
         const val KEEP_MS = 5 * 60_000L
 
         /** Quante domande si tengono, al massimo. */

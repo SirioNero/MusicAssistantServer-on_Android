@@ -5,10 +5,13 @@ import it.xonos.ma.playback.QuickSearches
 import it.xonos.ma.playback.QuickSearches.Ask
 import it.xonos.ma.playback.QuickSearches.From
 import it.xonos.ma.playback.Searches
+import it.xonos.ma.playback.Silences
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.runBlocking
@@ -24,7 +27,8 @@ private fun <B, I> Searches<B, Ask?, I>.served(browser: B, query: String, page: 
 /**
  * myGlass che cerca in Xonos, senza Android: chi è myGlass ([MyGlass]), la mappa delle ricerche da fuori che si svuota
  * ([Searches]) e le sue risposte che non aspettano ([QuickSearches], con tempi veri ma corti), anche col patto della 0.9.0
- * (AGAIN, ALL, MORE) e per le myGlass di prima secondo la versione. Il server acceso solo per la sua domanda, e per un minuto
+ * (AGAIN, ALL, MORE) e per le myGlass di prima secondo la versione: la prima risposta che arriva dopo il tempo, e quando
+ * nessuno ci riesce il silenzio e la chiusura dopo ([Silences]). Il server acceso solo per la sua domanda, e per un minuto
  * dopo, lo prova KeeperCheck.
  */
 fun main() {
@@ -239,15 +243,31 @@ fun main() {
         var libraryHas = listOf("dalla libreria")
         var everywhereHas = listOf("dalla libreria", "da un servizio")
         var fails = false
+        var libraryFails = false
         var clock = 0L
         val asked = mutableMapOf<String, Int>()
+
+        /** Le ricerche fermate a metà (libreria o tutti i servizi). */
+        var stopped = 0
+
+        private suspend fun waits(ms: Long) = try {
+            delay(ms)
+        } catch (e: CancellationException) {
+            stopped++
+            throw e
+        }
+
         val quick = QuickSearches(
             scope,
             { clock },
-            library = { delay(connecting + libraryMs); libraryHas },
+            library = {
+                waits(connecting + libraryMs)
+                if (libraryFails) error("finto: la libreria non risponde")
+                libraryHas
+            },
             everywhere = { query ->
                 asked[query] = (asked[query] ?: 0) + 1
-                delay(connecting + everywhereMs)
+                waits(connecting + everywhereMs)
                 if (fails) error("finto: Music Assistant non risponde")
                 everywhereHas
             },
@@ -329,6 +349,35 @@ fun main() {
     }
 
     quickCheck {
+        everywhereMs = 800
+        // La quinta domanda mentre la prima cerca ancora in tutti i servizi, e c'è chi la aspetta.
+        val waiting = scope.async { asks("a", Ask.ALL) }
+        delay(50)
+        val others = listOf("b", "c", "d", "e").map { word -> scope.async { asks(word, Ask.AGAIN) } }
+        val (left, leftMs, searched) = waiting.await()
+        others.awaitAll()
+        check("La quinta domanda mentre la prima cerca: la prima lascia il posto e si ferma", stopped == 1 && quick.size == QuickSearches.MAX && searched == 1, "fermate $stopped, tenute ${quick.size}")
+        check("... e chi la aspettava ha subito la libreria che c'era, senza MORE", left.from == From.LIBRARY_ALONE && !left.more && left.items == libraryHas && leftMs < 300, said(left, leftMs, searched))
+    }
+
+    quickCheck {
+        val (first, _, _) = asks("faro", Ask.AGAIN)
+        val (spaced, spacedMs, _) = asks("faro ", Ask.AGAIN)
+        val (both, bothMs, _) = asks("  faro ", Ask.ALL)
+        check(
+            "Le stesse parole con uno spazio in fondo o in testa: la stessa domanda, già pronta, senza cercare di nuovo",
+            first.from == From.EVERYWHERE && spaced.from == From.KEPT && both.from == From.KEPT && spacedMs < 50 && bothMs < 50 && asked == mapOf("faro" to 1),
+            "${spaced.from}, ${both.from}, ricerche $asked",
+        )
+        everywhereMs = 800
+        val one = scope.async { asks("vento ", Ask.AGAIN) }
+        val other = scope.async { asks("vento", Ask.ALL) }
+        val (a, _, _) = one.await()
+        val (b, _, _) = other.await()
+        check("... anche mentre cerca: una ricerca sola, per le parole senza spazi", a.from == From.LIBRARY && a.more && b.from == From.EVERYWHERE && asked["vento"] == 1 && "vento " !in asked, "${a.from}, ${b.from}, ricerche $asked")
+    }
+
+    quickCheck {
         fails = true
         val (first, _, _) = timed("maree")
         check("Tutti i servizi in errore: la libreria, se ha qualcosa", first.from == From.LIBRARY_ALONE && first.items == libraryHas, "${first.from}")
@@ -337,8 +386,8 @@ fun main() {
         check("... e la ricerca non riuscita non resta: rifatta", again.from == From.EVERYWHERE && searched == 2, "${again.from}, ricerche $searched")
         fails = true
         libraryHas = emptyList()
-        val failed = runCatching { timed("carta") }
-        check("In errore e niente in libreria: l'errore a chi chiede (Xonos risponde senza brani, come prima)", failed.isFailure)
+        val (empty, _, _) = timed("carta")
+        check("In errore, e la libreria che risponde senza niente: elenco vuoto («Niente»)", empty.from == From.LIBRARY_ALONE && empty.items.isEmpty(), "${empty.from}")
     }
 
     // ---------- Il patto della 0.9.0: AGAIN, poi ALL ----------
@@ -396,8 +445,8 @@ fun main() {
         check("... non riuscita non resta: ALL dopo ne fa una nuova, e ha tutto", retry.from == From.EVERYWHERE && retry.items == everywhereHas && searchedRetry == 2, said(retry, retryMs, searchedRetry))
         fails = true
         libraryHas = emptyList()
-        val failed = runCatching { asks("zinco", Ask.ALL) }
-        check("In errore e niente in libreria, con ALL: l'errore a chi chiede (Xonos risponde senza brani)", failed.isFailure)
+        val (empty, emptyMs, emptySearched) = asks("zinco", Ask.ALL)
+        check("In errore e niente in libreria, con ALL: la libreria ha risposto, elenco vuoto", empty.from == From.LIBRARY_ALONE && empty.items.isEmpty() && !empty.more, said(empty, emptyMs, emptySearched))
     }
 
     quickCheck {
@@ -424,6 +473,237 @@ fun main() {
         everywhereMs = 900
         val (late, lateMs, _) = asks("isola", Ask.PATIENT)
         check("... e uno più lento del tempo lungo: la libreria, senza MORE", late.from == From.LIBRARY && !late.more && late.items == libraryHas && lateMs in 550..880, said(late, lateMs, 1))
+    }
+
+    // ---------- La prima che arriva, dopo il tempo (qui un decimo: 2 s sono 200 ms) ----------
+
+    quickCheck {
+        libraryMs = 250
+        everywhereMs = 600
+        val (again, ms, _) = asks("faro", Ask.AGAIN)
+        check("Libreria a 2,5 s e servizi a 6: i brani della libreria a 2,5 s, con MORE per chi dice AGAIN", again.from == From.LIBRARY && again.more && again.items == libraryHas && ms in 230..450, said(again, ms, 1))
+        val (hasty, hastyMs, _) = asks("vento", Ask.HASTY)
+        check("... lo stesso senza segni, prima della 0.8.1: a 2,5 s, senza MORE", hasty.from == From.LIBRARY && !hasty.more && hasty.items == libraryHas && hastyMs in 230..450, said(hasty, hastyMs, 1))
+        val (all, allMs, searched) = asks("faro", Ask.ALL)
+        check("... e ALL dopo ha tutto a 6 s, con la stessa ricerca", all.from == From.EVERYWHERE && !all.more && ms + hastyMs + allMs in 560..900 && searched == 1, said(all, ms + hastyMs + allMs, searched))
+    }
+
+    quickCheck {
+        // La 0.8.1 aspetta tutti i servizi fino a 600 ms (come 9 s): qui la libreria arriva dopo, e i servizi dopo ancora.
+        libraryMs = 700
+        everywhereMs = 1_100
+        val (patient, ms, _) = asks("faro", Ask.PATIENT)
+        check("... e per la 0.8.1, passato il tempo lungo: la libreria appena arriva", patient.from == From.LIBRARY && !patient.more && patient.items == libraryHas && ms in 680..1_000, said(patient, ms, 1))
+    }
+
+    quickCheck {
+        libraryMs = 250
+        everywhereMs = 230
+        val (again, ms, _) = asks("faro", Ask.AGAIN)
+        check("Servizi a 2,3 s e libreria a 2,5: tutto a 2,3 s, senza MORE", again.from == From.EVERYWHERE && !again.more && again.items == everywhereHas && ms in 210..420, said(again, ms, 1))
+    }
+
+    quickCheck {
+        libraryMs = 250
+        everywhereMs = 600
+        libraryHas = emptyList()
+        val (again, ms, _) = asks("faro", Ask.AGAIN)
+        check("Libreria vuota a 2,5 s: non è una risposta, tutto a 6 s", again.from == From.EVERYWHERE && !again.more && again.items == everywhereHas && ms in 580..900, said(again, ms, 1))
+    }
+
+    quickCheck {
+        libraryMs = 250
+        everywhereMs = 600
+        libraryFails = true
+        val (again, ms, _) = asks("faro", Ask.AGAIN)
+        check("La libreria che fallisce: tutti i servizi, quando rispondono", again.from == From.EVERYWHERE && !again.more && again.items == everywhereHas && ms in 580..900, said(again, ms, 1))
+    }
+
+    quickCheck {
+        libraryMs = 250
+        everywhereMs = 230
+        fails = true
+        val (again, ms, _) = asks("faro", Ask.AGAIN)
+        check("I servizi che falliscono prima e la libreria dopo: la libreria, senza MORE", again.from == From.LIBRARY_ALONE && !again.more && again.items == libraryHas && ms in 230..450, said(again, ms, 1))
+    }
+
+    // ---------- Quando fallisce tutto ----------
+
+    quickCheck {
+        fails = true
+        libraryFails = true
+        val answers = Ask.entries.map { ask -> asks("maree", ask).first }
+        check(
+            "Tutto fallisce (la libreria e tutti i servizi): nessuna risposta, comunque si chieda",
+            answers.all { it.from == From.NOWHERE && it.items.isEmpty() && !it.more },
+            answers.map { it.from }.toString(),
+        )
+        everywhereMs = 800
+        val (late, lateMs, _) = asks("sale", Ask.AGAIN)
+        check("... anche quando i servizi falliscono dopo lo scadere: si aspettano, poi nessuna risposta", late.from == From.NOWHERE && lateMs in 750..1_100, said(late, lateMs, 1))
+        fails = false
+        libraryFails = false
+        everywhereMs = 30
+        val (back, _, searched) = asks("maree", Ask.AGAIN)
+        check("... e non resta niente: la stessa domanda dopo cerca di nuovo, e ha tutto", back.from == From.EVERYWHERE && back.items == everywhereHas && searched == Ask.entries.size + 1, said(back, 0, searched))
+    }
+
+    quickCheck {
+        fails = true
+        libraryHas = emptyList()
+        val (empty, ms, _) = asks("carta", Ask.AGAIN)
+        check("Uno risponde vuoto (la libreria, coi servizi in errore): elenco vuoto, «Niente»", empty.from == From.LIBRARY_ALONE && empty.items.isEmpty() && !empty.more, said(empty, ms, 1))
+        fails = false
+        libraryFails = true
+        everywhereHas = emptyList()
+        val (none, noneMs, _) = asks("zinco", Ask.AGAIN)
+        check("... o tutti i servizi, con la libreria in errore: elenco vuoto", none.from == From.EVERYWHERE && none.items.isEmpty(), said(none, noneMs, 1))
+    }
+
+    // ---------- Quando nessuno ha risposto: si tace, poi si chiude (Silences) ----------
+
+    val other = "un altro browser"
+
+    run {
+        val quiet = Silences.QUIET_MS
+        check("Si tace più a lungo di quanto myGlass aspetti (15 s da quando chiede), ma non troppo", quiet in 15_001..20_000, "$quiet")
+        val silences = Silences<String, Ask>()
+        silences.begun(glass, "maree")
+        val close = silences.unanswered(glass, "maree", Ask.AGAIN, askedAt = 1_000)
+        check("Nessuna risposta: una chiusura, quando myGlass non aspetta più", close != null && close.at == 1_000 + quiet, "${close?.at}")
+        check("... e a quell'ora si chiude la domanda com'era stata chiesta, e non resta niente", close != null && silences.due(glass, "maree", close) == setOf(Ask.AGAIN) && silences.size == 0)
+        check("... una volta sola", close != null && silences.due(glass, "maree", close) == null)
+    }
+
+    run {
+        val silences = Silences<String, Ask>()
+        silences.begun(glass, "maree")
+        val old = silences.unanswered(glass, "maree", Ask.HASTY, askedAt = 0)!!
+        silences.begun(glass, "maree")
+        check("La stessa domanda torna prima della chiusura: quella vecchia non c'è più, ricomincia da capo", silences.due(glass, "maree", old) == null)
+        silences.answered(glass, "maree")
+        check("... e ha la sua risposta, che serve anche la vecchia: niente da chiudere", silences.size == 0)
+    }
+
+    run {
+        val silences = Silences<String, Ask>()
+        silences.begun(glass, "maree")
+        val old = silences.unanswered(glass, "maree", Ask.HASTY, askedAt = 0)!!
+        silences.begun(glass, "maree")
+        val new = silences.unanswered(glass, "maree", Ask.AGAIN, askedAt = 5_000)
+        check("Torna, e nemmeno lei ha risposta: una chiusura sola, dall'ultima che ha chiesto", new != null && new.at == 5_000 + Silences.QUIET_MS && silences.due(glass, "maree", old) == null, "${new?.at}")
+        check("... per tutte e due, ognuna com'era stata chiesta", new != null && silences.due(glass, "maree", new) == setOf(Ask.HASTY, Ask.AGAIN) && silences.size == 0)
+    }
+
+    run {
+        val silences = Silences<String, Ask>()
+        silences.begun(glass, "maree")
+        silences.begun(glass, "maree")
+        val first = silences.unanswered(glass, "maree", Ask.AGAIN, askedAt = 0)
+        check("Due domande uguali in corso, una finisce senza risposta: niente si chiude mentre l'altra cerca", first == null)
+        silences.answered(glass, "maree")
+        check("... l'altra risponde: le serve tutte e due, niente da chiudere", silences.size == 0)
+        silences.begun(glass, "maree")
+        silences.begun(glass, "maree")
+        silences.answered(glass, "maree")
+        val after = silences.unanswered(glass, "maree", Ask.ALL, askedAt = 2_000)
+        check("Una risponde, l'altra dopo no: si chiude solo quella", after != null && silences.due(glass, "maree", after) == setOf(Ask.ALL))
+    }
+
+    run {
+        val silences = Silences<String, Ask>()
+        silences.begun(glass, "maree")
+        silences.begun(other, "maree")
+        silences.begun(glass, "sale")
+        val close = silences.unanswered(glass, "maree", Ask.AGAIN, askedAt = 0)!!
+        silences.begun(glass, "maree ")
+        check("Altre parole, o le stesse con uno spazio (per Media3 sono altre), o un altro browser: non c'entrano", silences.due(glass, "maree", close) == setOf(Ask.AGAIN) && silences.size == 3)
+        silences.begun(glass, "vento")
+        val gone = silences.unanswered(glass, "vento", Ask.AGAIN, askedAt = 0)!!
+        silences.forget { it == glass }
+        check("Chi Media3 ha tolto non ha niente da chiudere", silences.due(glass, "vento", gone) == null && silences.size == 1)
+    }
+
+    /**
+     * Come [LegacyBrowser], con le domande a cui nessuno ha risposto: quello che fa PlaybackService quando ha i brani
+     * ([found]), quando nessuno ci è riuscito ([nowhere]) e alla chiusura ([closes]), e come Media3 serve le domande che
+     * aspettano quando si annunciano delle parole.
+     */
+    class QuietBrowser {
+        val searches = Searches<String, Ask?, String>()
+        val silences = Silences<String, Ask>()
+        val waiting = mutableListOf<Pair<String, Ask>>()
+
+        /** Quello che ha avuto ogni domanda servita: null, nessuna voce pronta (la cerca da sé). */
+        val got = mutableListOf<Triple<String, Ask, List<String>?>>()
+
+        fun asks(words: String, kind: Ask) {
+            waiting += words to kind
+            silences.begun(glass, words)
+        }
+
+        private fun announce(words: String) {
+            val served = waiting.filter { it.first == words }
+            waiting.removeAll(served)
+            for ((w, kind) in served) got += Triple(w, kind, searches[glass, w, kind])
+            searches.drained(glass, words)
+        }
+
+        fun found(words: String, kind: Ask, results: List<String>) {
+            searches.put(glass, words, kind, results)
+            announce(words)
+            silences.answered(glass, words)
+        }
+
+        fun nowhere(words: String, kind: Ask, askedAt: Long) = silences.unanswered(glass, words, kind, askedAt)
+
+        fun closes(words: String, close: Silences.Close) {
+            val kinds = silences.due(glass, words, close) ?: return
+            kinds.forEach { searches.put(glass, words, it, emptyList()) }
+            announce(words)
+        }
+    }
+
+    run {
+        val legacy = QuietBrowser()
+        legacy.asks("maree", Ask.AGAIN)
+        val close = legacy.nowhere("maree", Ask.AGAIN, askedAt = 0)!!
+        check("Tutto fallisce: a myGlass non arriva niente, né elenco vuoto né errore", legacy.got.isEmpty() && legacy.waiting.size == 1)
+        legacy.closes("maree", close)
+        check(
+            "... e quando non aspetta più si chiude con l'elenco vuoto: Media3 non la tiene più",
+            legacy.got == listOf(Triple("maree", Ask.AGAIN, emptyList<String>())) && legacy.waiting.isEmpty() && legacy.searches.size == 0 && legacy.silences.size == 0,
+        )
+    }
+
+    run {
+        val legacy = QuietBrowser()
+        legacy.asks("maree", Ask.HASTY)
+        val close = legacy.nowhere("maree", Ask.HASTY, askedAt = 0)!!
+        legacy.asks("maree", Ask.AGAIN)
+        legacy.closes("maree", close)
+        check("La stessa domanda rifatta prima della chiusura: il vuoto di quella vecchia non la serve", legacy.got.isEmpty() && legacy.waiting.size == 2)
+        legacy.found("maree", Ask.AGAIN, songs(3))
+        check(
+            "... la sua risposta serve tutte e due (quella chiesta in un altro modo cerca da sé), e non resta niente",
+            legacy.got.size == 2 && legacy.got.any { it.second == Ask.AGAIN && it.third == songs(3) } && legacy.got.any { it.second == Ask.HASTY && it.third == null } &&
+                legacy.silences.size == 0 && legacy.searches.size == 0,
+        )
+    }
+
+    run {
+        val legacy = QuietBrowser()
+        legacy.asks("maree", Ask.HASTY)
+        val old = legacy.nowhere("maree", Ask.HASTY, askedAt = 0)!!
+        legacy.asks("maree", Ask.AGAIN)
+        val new = legacy.nowhere("maree", Ask.AGAIN, askedAt = 5_000)!!
+        legacy.closes("maree", old)
+        check("Rifatta e senza risposta anche lei: alla prima chiusura niente, myGlass aspetta la seconda", legacy.got.isEmpty())
+        legacy.closes("maree", new)
+        check(
+            "... alla seconda si chiudono tutte e due, ognuna col suo elenco vuoto",
+            legacy.got.size == 2 && legacy.got.all { it.third == emptyList<String>() } && legacy.waiting.isEmpty() && legacy.searches.size == 0,
+        )
     }
 
     println(if (failures == 0) "Tutto bene" else "Qualcosa non va: $failures")

@@ -793,6 +793,12 @@ di Xonos suona dal server sul telefono; la release ridotta con R8, da capo come 
   In fondo le donazioni in bitcoin (`DONATION_ADDRESS` in `SettingsScreen.kt`, lo stesso indirizzo del
   README e del campo `Bitcoin` della ricetta di F-Droid): "Copia" e "Apri nel portafoglio" (`bitcoin:`;
   senza un portafoglio installato copia). La copia negli appunti è in `Platform.kt` (`rememberCopy`).
+  Nel README la sezione è «Pour Binks a sake» (nelle 6 lingue col nome che le dà myCar: «Invita a Binks a un sake»,
+  «Offri un liquore a Binks»…) e dal 26 dicembre 2026 ha anche un'offerta Lightning riutilizzabile (BOLT12, 392
+  caratteri) e il biglietto coi due QR `docs/pour-binks-a-sake.svg`, fatto da `docs/readme/make_binks.py` di myCar
+  (richiesta dell'utente: la stessa parte, con le stesse parole, in Xonos, myCar, myGlass e Plancia). Nell'app Lightning
+  arriva con una prossima versione. L'offerta si copia sempre da un file, mai a mano, e si confronta byte per byte;
+  dopo ogni modifica al biglietto i due QR si decodificano (es. `zxing-cpp`) e si confrontano con le stringhe.
   I servizi di MA solo per gli admin (Impostazioni, e la Home vuota).
 - "Suona su": `PhoneModel.remote` è il lettore di MA comandato dallo schermo (null: il telefono); "suona"
   va lì. In auto non cambia niente: il menu suona sempre sulla coda del telefono. Se il telefono comincia

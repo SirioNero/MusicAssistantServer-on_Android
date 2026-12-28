@@ -1439,7 +1439,7 @@ diario.
   le parole (`SearchManager.QUERY`), le passa alla sessione e si chiude, senza portare Xonos davanti. È una cosa nuova, non
   un difetto: da decidere con l'utente, e da provare sul banco col ▶ della 0.9.0, perché la musica deve partire dopo che
   l'attività si è chiusa (da Android 12 un servizio in primo piano parte da dietro solo in certi casi).
-- **I servizi che si caricano ancora** (ramo `claude/myglass-servizi`, sempre nella 0.1.60). Music Assistant 2.10.8 apre il server
+- **I servizi che si caricano ancora** (rami `claude/myglass-servizi` e `claude/myglass-attesa`, sempre nella 0.1.60). Music Assistant 2.10.8 apre il server
   web, e quindi la connessione di Xonos, prima dei servizi (`mass.py`, `start`: `_load_providers` li carica otto per volta, e
   solo quando hanno finito, bene o male, `CoreState.RUNNING`); intanto `music/search` cerca solo in quelli già caricati e non
   dice che ne mancano (`controllers/music/controller.py`, `search`). Col server sul telefono spento da qualche minuto, il caso
@@ -1454,12 +1454,24 @@ diario.
     nessuno, e senza si resterebbe «starting» per tutta la connessione. Da pronto non si torna indietro (una risposta di `info`
     partita prima dell'evento non conta); ogni connessione ricomincia dal suo stato, e senza connessione non c'è niente da
     aspettare. Un `info` che non c'è lascia aspettare l'evento (nel registro solo «Stato di Music Assistant non letto: REFUSED 12»).
-  - La regola (`QuickSearches`: `loaded`, `LOADING_MS`, `From.LOADING`): solo la ricerca in tutti i servizi aspetta, da
-    collegati (il tempo per collegarsi non conta), che Music Assistant li abbia caricati, al più 5 s: myGlass aspetta ogni
-    risposta 15 s (`ANSWERS`) e la ricerca ne può prendere fino a 8 (`SEARCH_PROVIDER_SOFT_TIMEOUT`), e un servizio che non
-    si carica (la rete, un accesso che non va) non deve far perdere tutto. La libreria non aspetta: con `AGAIN` i suoi brani a
-    2 s segnati `MORE`, poi `ALL` ha anche quelli di Spotify, sotto; la 0.8.1 (fino a 9 s) e la 0.8.0 (2 s) come prima, coi
-    loro tempi. Scaduto il tempo si cerca con quelli che ci sono, ma la risposta è `From.LOADING`, non «tutti i servizi»: non
+  - La regola (`QuickSearches`: `loaded`, `LOADING_AGAIN_MS`, `LOADING_MS`, `From.LOADING`): solo la ricerca in tutti i
+    servizi aspetta, da collegati (il tempo per collegarsi non conta), che Music Assistant li abbia caricati: al più 10 s per
+    chi chiede come la 0.9.0 (`AGAIN` e `ALL`), 5 per la 0.8.1 e la 0.8.0. Col server sul telefono appena partito Spotify ci
+    può mettere più dei 3,4-4,4 s del banco (lì non è misurato), e con 5 s `ALL` restava senza. Il conto, in `Seek` di
+    `search/PlayerLink.kt` di myGlass (`try/v0.9.0-both`): la 0.9.0 aspetta la prima risposta 15 s (`ANSWERS`) e `ALL` altri
+    15 da quella; la prima, con la libreria che ha qualcosa, arriva da collegati (a 2 s se lo era già), quindi `ALL` ha almeno
+    15 s dal collegamento, e 10 più una ricerca normale (1-3 s) ci stanno; se no restano i brani della libreria, come prima.
+    Con la libreria vuota la prima domanda aspetta questa ricerca nei suoi 15 s; se non ci sta, la 0.9.0 chiede di nuovo da
+    sé, una volta, **con un collegamento nuovo** (`seek` in `search/MusicApps.kt`, con `askAgain`: un `Seek` nuovo, dopo che il primo si è
+    scollegato; non la stessa connessione), e la domanda trova la stessa ricerca (`current`) se il servizio di Xonos è ancora
+    vivo, se no ne fa una sua, che aspetta da capo al più 10 s. La 0.8.1 ha una risposta sola in 15 s, e la ricerca ne può
+    prendere fino a 8 (`SEARCH_PROVIDER_SOFT_TIMEOUT`): per lei 5. Un servizio che non si carica (la rete, un accesso che non
+    va) non deve far perdere tutto: con la 0.9.0 gli altri arrivano dopo 10 s invece di 5, con quelli della libreria già
+    sullo schermo. La ricerca è una sola per parole, e il tempo lo decide chi la fa partire: chi chiede le stesse parole
+    mentre cerca aspetta quella; se è partita col tempo corto la risposta è `From.LOADING`, che non si tiene, e la domanda dopo
+    ne fa una nuova col tempo suo. La libreria non aspetta: con `AGAIN` i suoi brani a 2 s segnati `MORE`, poi `ALL` ha anche
+    quelli di Spotify, sotto; la 0.8.1 (fino a 9 s) e la 0.8.0 (2 s) come prima, coi loro tempi. Scaduto il tempo si cerca
+    con quelli che ci sono, ma la risposta è `From.LOADING`, non «tutti i servizi»: non
     si tiene (la domanda dopo cerca di nuovo, e aspetta di nuovo), con `AGAIN` porta `MORE` (`ALL` è allora una ricerca nuova,
     che può avere quelli che mancavano), e senza brani non si risponde (`Answer.quiet`, poi `Silences`, come `From.NOWHERE`):
     nessuno può dire «niente». Nel registro, solo numeri e parole fisse: «myGlass: Music Assistant ha caricato i servizi,
@@ -1471,7 +1483,10 @@ diario.
     telefono, che col server appena partito hanno lo stesso guasto (i soli servizi caricati, senza dirlo).
   - Provato: `MyGlassCheckKt` (19 prove nuove: lo stato letto, i servizi caricati in tempo, `AGAIN` e poi `ALL`, la 0.8.1 e la
     0.8.0, l'attesa contata da collegati, i servizi che non si caricano, `From.LOADING` non tenuta e vuota senza risposta, la
-    ricerca che fallisce) e `StartingCheckKt` col finto `tools/harness/starting_ma.py` (lo stato del primo messaggio, l'evento,
+    ricerca che fallisce; coi 10 s altre 12, 146 in tutto: i servizi caricati in 7 s, con `AGAIN` la libreria a 2 s con `MORE`
+    e poi `ALL` con tutti, con la libreria vuota tutti alla prima domanda, la 0.8.1 e la 0.8.0 ancora a 5 s, i servizi che non
+    si caricano mai con `AGAIN` e poi `ALL` (dopo 10 s quelli che ci sono, non tenuti), la ricerca fatta partire dalla 0.8.1 e
+    chiesta dalla 0.9.0; con 5 s anche per la 0.9.0 ne falliscono 11, con 10 per tutti 4) e `StartingCheckKt` col finto `tools/harness/starting_ma.py` (lo stato del primo messaggio, l'evento,
     l'evento perso letto con `info`, nessuno stato, uno sconosciuto, `info` che non c'è, la connessione nuova).
   - Provato su GitHub con myGlass vera (corsa 52322059024 di myGlass, banco `ci/try-music-servizi`, risultati in
     `ci/preview-ci-try-music-servizi`, `STATES="server-starting back"` in `try_music.py`; la 0.9.0 firmata della Release a

@@ -14,10 +14,12 @@ import kotlinx.coroutines.withTimeoutOrNull
  * - si risponde con quello che c'è entro un tempo che dipende da chi chiede ([Ask], vedi [ask]): tutti i servizi, se hanno
  *   già risposto; se no la sola libreria ([library], risponde subito), se ha qualcosa; se no la prima che arriva fra tutti i
  *   servizi e una libreria che ha qualcosa (vedi [first]), e la risposta va a chi c'è ancora;
- * - la ricerca in tutti i servizi aspetta che Music Assistant li abbia caricati ([loaded]), al massimo [loadingMs]: appena
- *   partito risponde già, ma cerca solo in quelli caricati e non dice che ne mancano (Spotify, il caso di tutti i giorni col
- *   server sul telefono). Scaduto il tempo si cerca con quelli che ci sono, ma non è «tutti i servizi» ([From.LOADING]): non
- *   si tiene, e vuota non è «niente». La libreria non aspetta;
+ * - la ricerca in tutti i servizi aspetta che Music Assistant li abbia caricati ([loaded]): appena partito risponde già, ma
+ *   cerca solo in quelli caricati e non dice che ne mancano (Spotify, il caso di tutti i giorni col server sul telefono). Al
+ *   massimo [LOADING_AGAIN_MS] per chi chiede come la 0.9.0 ([Ask.AGAIN] e [Ask.ALL]), [LOADING_MS] per la 0.8.1 e la 0.8.0:
+ *   la ricerca è una sola per parole, e il tempo lo decide chi la fa partire. Scaduto il tempo si cerca con quelli che ci
+ *   sono, ma non è «tutti i servizi» ([From.LOADING]): non si tiene (la domanda dopo ne fa una nuova, col suo tempo), e vuota
+ *   non è «niente». La libreria non aspetta;
  * - se la libreria e tutti i servizi non ci sono riusciti non c'è niente da dire ([From.NOWHERE]): nemmeno «niente», che
  *   sarebbe falso (vedi [Silences]);
  * - la ricerca in tutti i servizi ([everywhere]) va avanti dopo la risposta, e i suoi brani restano pronti per [KEEP_MS]: la
@@ -31,7 +33,7 @@ import kotlinx.coroutines.withTimeoutOrNull
  *
  * Solo in memoria, mai più di [MAX] domande: la più vecchia lascia il posto, e se cerca ancora si ferma. Una ricerca non
  * riuscita non resta. Senza Android: il banco di prova (MyGlassCheck) la prova. Da un thread solo, quello principale.
- * [quickMs] e [patientMs] cambiano solo nelle prove.
+ * [quickMs], [patientMs], [loadingMs] e [againLoadingMs] cambiano solo nelle prove.
  */
 class QuickSearches<Item>(
     private val scope: CoroutineScope,
@@ -47,6 +49,7 @@ class QuickSearches<Item>(
     private val quickMs: Long = WITHIN_MS,
     private val patientMs: Long = PATIENT_MS,
     private val loadingMs: Long = LOADING_MS,
+    private val againLoadingMs: Long = LOADING_AGAIN_MS,
 ) {
     /** Da dove viene una risposta: con i numeri, è tutto quello che ne va nel log. */
     enum class From(val label: String) {
@@ -62,24 +65,34 @@ class QuickSearches<Item>(
         NOWHERE("nessuno ci è riuscito, non si risponde"),
 
         /**
-         * Cercato quando Music Assistant caricava ancora i servizi, passato [LOADING_MS]: i brani di quelli che c'erano, non
-         * di tutti. Non si tiene per la domanda dopo; senza brani non si risponde, come [NOWHERE]: nessuno può dire «niente».
+         * Cercato quando Music Assistant caricava ancora i servizi, passato il tempo di chi ha fatto partire la ricerca
+         * ([LOADING_AGAIN_MS] o [LOADING_MS]): i brani di quelli che c'erano, non di tutti. Non si tiene per la domanda dopo;
+         * senza brani non si risponde, come [NOWHERE]: nessuno può dire «niente».
          */
         LOADING("i servizi si caricavano ancora"),
     }
 
     /** Come chiede myGlass, e quindi quanto aspetta (vedi [ask]). */
     enum class Ask(val label: String) {
-        /** Dalla 0.9.0, con `AGAIN`: entro [WITHIN_MS] quello che c'è; se è la sola libreria, coi brani segnati `MORE`. */
+        /**
+         * Dalla 0.9.0, con `AGAIN`: entro [WITHIN_MS] quello che c'è; se è la sola libreria, coi brani segnati `MORE`. I
+         * servizi che si caricano si aspettano fino a [LOADING_AGAIN_MS].
+         */
         AGAIN("con AGAIN"),
 
-        /** Dalla 0.9.0, con `ALL`: quando hanno risposto tutti i servizi, con la ricerca che è già in corso. */
+        /**
+         * Dalla 0.9.0, con `ALL`: quando hanno risposto tutti i servizi, con la ricerca che è già in corso. I servizi che si
+         * caricano si aspettano fino a [LOADING_AGAIN_MS].
+         */
         ALL("con ALL"),
 
-        /** La 0.8.1 e quelle dopo senza segni, che aspettano 15 s: tutti i servizi fino a [PATIENT_MS], poi la libreria. */
+        /**
+         * La 0.8.1 e quelle dopo senza segni, che aspettano 15 s: tutti i servizi fino a [PATIENT_MS], poi la libreria. I
+         * servizi che si caricano fino a [LOADING_MS].
+         */
         PATIENT("senza segni, dalla 0.8.1"),
 
-        /** Prima della 0.8.1, che aspetta 3 s: entro [WITHIN_MS], come prima. */
+        /** Prima della 0.8.1, che aspetta 3 s: entro [WITHIN_MS], come prima; i servizi che si caricano fino a [LOADING_MS]. */
         HASTY("senza segni, prima della 0.8.1"),
     }
 
@@ -117,17 +130,17 @@ class QuickSearches<Item>(
         Ask.PATIENT -> answer(query, patientMs)
         Ask.HASTY -> answer(query, quickMs)
         // Coi servizi che si caricavano ancora, la stessa domanda con ALL è una ricerca nuova: può avere quelli che mancavano.
-        Ask.AGAIN -> answer(query, quickMs).let {
+        Ask.AGAIN -> answer(query, quickMs, againLoadingMs).let {
             if ((it.from == From.LIBRARY || it.from == From.LOADING) && it.items.isNotEmpty()) Answer(it.items, it.from, more = true) else it
         }
     }
 
     /**
      * La risposta a [query]: tutti i servizi, se rispondono entro [withinMs]; se no, allo scadere, la libreria se ha qualcosa;
-     * se no la prima che arriva fra le due ([first]).
+     * se no la prima che arriva fra le due ([first]). Una ricerca nuova aspetta i servizi che si caricano al più [servicesMs].
      */
-    suspend fun answer(query: String, withinMs: Long = quickMs): Answer<Item> {
-        val one = current(words(query))
+    suspend fun answer(query: String, withinMs: Long = quickMs, servicesMs: Long = loadingMs): Answer<Item> {
+        val one = current(words(query), servicesMs)
         if (one.doneAt != null) return Answer(one.everywhere.await().items, From.KEPT)
         one.everywhere.within(withinMs)?.getOrNull()?.takeIf { it.all }?.let { return Answer(it.items, From.EVERYWHERE) }
         return first(one)
@@ -135,11 +148,11 @@ class QuickSearches<Item>(
 
     /**
      * Tutti i servizi per [query], quando hanno risposto: quelli già pronti, o la ricerca in corso; una nuova solo se non ce
-     * n'è nessuna (mai cercata, scaduta, o non riuscita). Se non riesce, la libreria come in [first]: chi chiede ne ha già i
-     * brani, e non cambia niente.
+     * n'è nessuna (mai cercata, scaduta, o non riuscita), che aspetta i servizi che si caricano fino a [againLoadingMs]. Se
+     * non riesce, la libreria come in [first]: chi chiede ne ha già i brani, e non cambia niente.
      */
     suspend fun all(query: String): Answer<Item> {
-        val one = current(words(query))
+        val one = current(words(query), againLoadingMs)
         if (one.doneAt != null) return Answer(one.everywhere.await().items, From.KEPT)
         one.everywhere.join()
         return first(one)
@@ -177,18 +190,26 @@ class QuickSearches<Item>(
     /** Le parole di [query] che contano: senza gli spazi in fondo e in testa, come le cerca [Menu.songs]. */
     private fun words(query: String) = query.trim()
 
-    /** La domanda [words] com'è adesso: quella in corso o pronta, se no una nuova. Le pronte scadute se ne vanno prima. */
-    private fun current(words: String): Asked {
+    /**
+     * La domanda [words] com'è adesso: quella in corso o pronta, se no una nuova, che aspetta i servizi che si caricano al
+     * più [servicesMs]. Le pronte scadute se ne vanno prima.
+     */
+    private fun current(words: String, servicesMs: Long): Asked {
         val now = clock()
         asked.entries.removeAll { (_, one) -> one.doneAt.let { it != null && now - it > KEEP_MS } }
-        return asked[words] ?: start(words)
+        return asked[words] ?: start(words, servicesMs)
     }
 
+    /**
+     * Una ricerca nuova per [words]. Il tempo per i servizi che si caricano ([servicesMs]) è di chi la fa partire: chi chiede
+     * dopo le stesse parole mentre cerca aspetta quella, col suo tempo. Basta così: se è il tempo corto e i servizi non ci
+     * stanno, la risposta è [From.LOADING], che non si tiene, e la domanda dopo ne fa una nuova col tempo suo.
+     */
     @OptIn(ExperimentalCoroutinesApi::class)
-    private fun start(words: String): Asked {
+    private fun start(words: String, servicesMs: Long): Asked {
         if (asked.size >= MAX) asked.remove(asked.keys.first())?.stop()
         val everywhere = scope.async {
-            val all = loaded(loadingMs)
+            val all = loaded(servicesMs)
             Found(everywhere(words), all)
         }
         val one = Asked(scope.async { library(words) }, everywhere)
@@ -226,12 +247,24 @@ class QuickSearches<Item>(
         const val PATIENT_MS = 9_000L
 
         /**
-         * Quanto si aspetta, da collegati, che Music Assistant finisca di caricare i servizi prima di cercare in tutti: myGlass
-         * aspetta ogni risposta 15 s (`ANSWERS`), e la ricerca ne può prendere fino a 8 (`SEARCH_PROVIDER_SOFT_TIMEOUT` di
-         * Music Assistant 2.10.8): 5 + 8 lascia 2 s per il collegamento e il viaggio della risposta. Un servizio che non si
-         * carica (la rete che manca, un accesso che non va) non fa perdere tutto: dopo si cerca con quelli che ci sono.
+         * Quanto si aspetta, da collegati, che Music Assistant finisca di caricare i servizi prima di cercare in tutti, per la
+         * 0.8.1 e la 0.8.0 (senza segni): la 0.8.1 aspetta la sua sola risposta 15 s (`ANSWERS`), e la ricerca ne può prendere
+         * fino a 8 (`SEARCH_PROVIDER_SOFT_TIMEOUT` di Music Assistant 2.10.8): 5 + 8 lascia 2 s per il collegamento e il
+         * viaggio della risposta. Un servizio che non si carica (la rete che manca, un accesso che non va) non fa perdere
+         * tutto: dopo si cerca con quelli che ci sono.
          */
         const val LOADING_MS = 5_000L
+
+        /**
+         * Lo stesso per chi chiede come la 0.9.0 ([Ask.AGAIN], poi [Ask.ALL]), che ha più tempo: col server sul telefono appena
+         * partito Spotify può metterci più dei 3,4-4,4 s misurati sul banco, e scaduto il tempo `ALL` resta senza. La 0.9.0
+         * aspetta `ALL` altri 15 s dalla prima risposta (`Seek` in `PlayerLink.kt` di myGlass), e la prima, la libreria, arriva
+         * da collegati: `ALL` ha almeno 15 s dal collegamento, e 10 + una ricerca normale (1-3 s) ci stanno; se no restano i
+         * brani della libreria, già sullo schermo. Con la libreria vuota la prima risposta aspetta questa ricerca, nei suoi
+         * 15 s; se non ci sta, la 0.9.0 chiede di nuovo da sé (con un collegamento nuovo) e la domanda trova la stessa ricerca,
+         * se il servizio è ancora vivo, o ne fa una sua. Un servizio che non si carica mai fa arrivare gli altri dopo 10 s.
+         */
+        const val LOADING_AGAIN_MS = 10_000L
 
         /** Quanto restano pronti i brani di una ricerca finita (finché vive il servizio). */
         const val KEEP_MS = 5 * 60_000L

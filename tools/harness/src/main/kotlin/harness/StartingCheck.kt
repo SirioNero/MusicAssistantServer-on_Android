@@ -18,10 +18,10 @@ import kotlinx.coroutines.withTimeoutOrNull
 /**
  * Music Assistant appena partito, che carica ancora i servizi ([MaRepository.starting]), contro un finto Music Assistant
  * (tools/harness/starting_ma.py, STARTING_URL): lo stato del primo messaggio, l'evento `core_state_updated`, l'evento passato
- * prima dell'accesso che si legge con `info`, un server che non dice lo stato o ne dice uno che non si conosce, `info` che non
- * c'è, una connessione nuova che ricomincia dal suo stato, e quella che cade mentre si aspetta: non vuol dire «caricati», si
- * guarda la connessione dopo (anche con la ricerca di myGlass vera, `QuickSearches`). Le regole della ricerca le prova
- * MyGlassCheck.
+ * prima dell'accesso che si legge con `info`, da pronto non si torna indietro, un server che non dice lo stato o ne dice uno
+ * che non si conosce, `info` che non c'è, una connessione nuova che ricomincia dal suo stato, e quella che cade mentre si
+ * aspetta: non vuol dire «caricati», si guarda la connessione dopo (anche con la ricerca di myGlass vera, `QuickSearches`). Le
+ * regole della ricerca le prova MyGlassCheck.
  */
 fun main(): Unit = runBlocking {
     val base = System.getenv("STARTING_URL") ?: "http://127.0.0.1:18096"
@@ -60,6 +60,13 @@ fun main(): Unit = runBlocking {
     connected("perso").let { repo ->
         val ms = loadedIn(repo, 3_000)
         check("L'evento passato prima dell'accesso: lo dice «info», subito dopo", ms != null && ms < 400 && !repo.starting, "$ms ms")
+        repo.release()
+    }
+
+    connected("indietro").let { repo ->
+        val ms = loadedIn(repo, 3_000)
+        delay(600) // la risposta di «info» con "starting" arriva 0,3 s dopo l'evento
+        check("Da pronto non si torna indietro: «info» partito prima dell'evento non conta", ms != null && ms < 300 && !repo.starting, "$ms ms")
         repo.release()
     }
 

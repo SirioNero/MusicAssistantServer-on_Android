@@ -1,0 +1,1 @@
+librespot 0.8.0 59a21d4 (Built on 2026-12-25, Build ID: R6TTwdSM, Profile: release)

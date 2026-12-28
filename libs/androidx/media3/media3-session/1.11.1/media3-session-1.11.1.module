@@ -1,0 +1,159 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "androidx.media3",
+    "module": "media3-session",
+    "version": "1.11.1",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.1.0"
+    }
+  },
+  "variants": [
+    {
+      "name": "releaseVariantReleaseApiPublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "androidx.media3",
+          "module": "media3-common",
+          "version": {
+            "requires": "1.11.1"
+          }
+        },
+        {
+          "group": "androidx.lifecycle",
+          "module": "lifecycle-service",
+          "version": {
+            "requires": "2.8.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.2.10"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "media3-session-1.11.1.aar",
+          "url": "media3-session-1.11.1.aar",
+          "size": 954150,
+          "sha512": "e7f8f1161de220cb8cc833c8e3df6c72e7b4ba2b1d9bc4489a8a958fe7ef5b33ee7855547714b5f33f00d9bb2a29f60eaf683fc75d6b9ee0d728ba94390d35f2",
+          "sha256": "bc7a495f10fb9964ffc76c50b3aea7e65af249d1b667af6713945a8dc181577e",
+          "sha1": "fbf8c41ab8a5670ed042bd8f644df472ba0967fb",
+          "md5": "9a95975b23023e478fc2d1a70584b42c"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseRuntimePublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "androidx.media3",
+          "module": "media3-datasource",
+          "version": {
+            "requires": "1.11.1"
+          }
+        },
+        {
+          "group": "androidx.collection",
+          "module": "collection",
+          "version": {
+            "requires": "1.2.0"
+          }
+        },
+        {
+          "group": "androidx.concurrent",
+          "module": "concurrent-futures",
+          "version": {
+            "requires": "1.2.0"
+          }
+        },
+        {
+          "group": "androidx.media",
+          "module": "media",
+          "version": {
+            "requires": "1.7.0"
+          }
+        },
+        {
+          "group": "androidx.core",
+          "module": "core",
+          "version": {
+            "requires": "1.9.0"
+          }
+        },
+        {
+          "group": "androidx.media3",
+          "module": "media3-common",
+          "version": {
+            "requires": "1.11.1"
+          }
+        },
+        {
+          "group": "androidx.lifecycle",
+          "module": "lifecycle-service",
+          "version": {
+            "requires": "2.8.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.2.10"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "media3-session-1.11.1.aar",
+          "url": "media3-session-1.11.1.aar",
+          "size": 954150,
+          "sha512": "e7f8f1161de220cb8cc833c8e3df6c72e7b4ba2b1d9bc4489a8a958fe7ef5b33ee7855547714b5f33f00d9bb2a29f60eaf683fc75d6b9ee0d728ba94390d35f2",
+          "sha256": "bc7a495f10fb9964ffc76c50b3aea7e65af249d1b667af6713945a8dc181577e",
+          "sha1": "fbf8c41ab8a5670ed042bd8f644df472ba0967fb",
+          "md5": "9a95975b23023e478fc2d1a70584b42c"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseSourcePublication",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "media3-session-1.11.1-sources.jar",
+          "url": "media3-session-1.11.1-sources.jar",
+          "size": 439410,
+          "sha512": "052ca08bd3d237d6d387514d8d6a4a56cdbf983b879a765782542608efa9e91a50f7534d5277f6a2a57368d7237a068d27df7e7c74efe29cbd0b636be63a6e9c",
+          "sha256": "003f9b14862751616cedcea452e1fd7638a0d47d1b3ca2f2458c3ccb931f42ac",
+          "sha1": "563216dd57e23fb5491b65937e63e8965fc4ecee",
+          "md5": "780593bbc9ea9f5e0a9d3169dddb544c"
+        }
+      ]
+    }
+  ]
+}

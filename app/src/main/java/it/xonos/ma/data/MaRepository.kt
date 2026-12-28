@@ -13,7 +13,10 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withTimeoutOrNull
 import okhttp3.OkHttpClient
 import org.json.JSONObject
 
@@ -43,6 +46,23 @@ class MaRepository(private val settings: Settings) {
     val connection: StateFlow<Connection> = _connection.asStateFlow()
 
     private val listeners = CopyOnWriteArrayList<(String, String?, Any?) -> Unit>()
+
+    /**
+     * Come sta il Music Assistant della connessione [of] (null: nessuna connessione): [starting], carica ancora i servizi.
+     * Insieme perché uno stato vale solo per la sua connessione: quello di una che è caduta non dice niente della prossima.
+     */
+    private class Core(val of: MaClient?, val starting: Boolean)
+
+    private val core = MutableStateFlow(Core(null, false))
+
+    /**
+     * Il Music Assistant collegato sta ancora caricando i servizi ([ServerInfo.starting]): risponde già, ma cerca solo in
+     * quelli caricati. Lo dicono il primo messaggio, l'evento `core_state_updated` quando cambia e il comando `info` subito
+     * dopo l'accesso (l'evento che passa fra il primo messaggio e l'accesso non arriva a nessuno). Ogni connessione nuova
+     * ricomincia dal suo stato; una volta pronto resta pronto finché dura. Senza connessione è falso. Lo legge solo la
+     * ricerca di myGlass (vedi `QuickSearches`).
+     */
+    val starting: Boolean get() = core.value.starting
 
     @Volatile private var client: MaClient? = null
 
@@ -78,6 +98,7 @@ class MaRepository(private val settings: Settings) {
             loop = null
             client?.close()
             client = null
+            core.value = Core(null, false)
             // Non più "collegato": chi segue la connessione (la cassa di "Suona su") deve vedere il prossimo
             // collegamento come nuovo. Con lo stesso Connected di prima lo StateFlow non direbbe niente.
             _connection.value = Connection.Connecting("")
@@ -101,6 +122,17 @@ class MaRepository(private val settings: Settings) {
 
     /** L'indirizzo che sta rispondendo: lo usano anche l'audio e le copertine. */
     val baseUrl: String? get() = (connection.value as? Connection.Connected)?.url
+
+    /**
+     * Aspetta al più [ms] che il Music Assistant collegato finisca di caricare i servizi ([starting]). true: una connessione
+     * aperta dice di averli caricati, o non dice come sta; o quando si chiede non c'è nessuna connessione (non c'è niente da
+     * aspettare). false: allo scadere li caricava ancora, o non c'era una connessione a dire il contrario. Una connessione che
+     * cade mentre si aspetta non conta come «caricati»: si guarda quella dopo, che ricomincia dal suo stato, finché c'è tempo.
+     */
+    suspend fun servicesLoaded(ms: Long): Boolean {
+        if (core.value.of == null) return true
+        return withTimeoutOrNull(ms) { core.first { it.of != null && !it.starting } } != null
+    }
 
     /** Un comando all'API; fallisce subito se Music Assistant non è collegato. */
     suspend fun command(name: String, timeoutMs: Long = 30_000, fill: JSONObject.() -> Unit = {}): Any? {
@@ -161,7 +193,12 @@ class MaRepository(private val settings: Settings) {
 
             failures = 0
             val active: MaClient = session
-            active.onEvent = { event, objectId, data -> listeners.forEach { it(event, objectId, data) } }
+            // Lo stato del primo messaggio prima di ascoltare gli eventi: un evento arrivato subito dopo vale di più.
+            core.value = Core(active, server.starting)
+            active.onEvent = { event, objectId, data ->
+                if (event == CORE_STATE_UPDATED) stateUpdated(active, data)
+                listeners.forEach { it(event, objectId, data) }
+            }
             client = active
             try {
                 // Nelle build vere senza nome e indirizzo del server: solo da dove (casa, fuori, il telefono stesso).
@@ -172,6 +209,7 @@ class MaRepository(private val settings: Settings) {
                 }
                 Log.i(TAG, "Collegato a Music Assistant ${server.version} ($where)" + Logged.text(" ${server.name} su $usedUrl", ""))
                 _connection.value = Connection.Connected(usedUrl, server)
+                if (server.starting) scope.launch { askState(active) }
                 scope.launch { renewToken(active, config.token) }
                 val reason = active.closed.await()
                 _connection.value = Connection.Failed("Connessione persa ($reason), riprovo", Problem.LOST, reason)
@@ -185,11 +223,39 @@ class MaRepository(private val settings: Settings) {
                 )
             } finally {
                 if (client === active) client = null
+                // Lo stato è di questa connessione: se intanto ce n'è un'altra (reconnect) è suo, dopo release non c'è più.
+                core.update { if (it.of === active) Core(null, false) else it }
                 active.onEvent = null
                 active.close()
             }
             delay(1_000)
         }
+    }
+
+    /**
+     * Il Music Assistant di [active] dice com'è adesso (`core_state_updated`, coi dati di `info`): da pronto non si torna
+     * indietro, e vale solo se [active] è ancora la connessione di adesso (una vecchia può dire qualcosa mentre si chiude).
+     */
+    private fun stateUpdated(active: MaClient, data: Any?) {
+        val info = (data as? JSONObject)?.let(ServerInfo::from) ?: return
+        if (!info.starting) core.update { if (it.of === active && it.starting) Core(active, false) else it }
+    }
+
+    /**
+     * Lo stato chiesto dopo l'accesso (`info`), per [active] che nel primo messaggio diceva "starting": Music Assistant manda
+     * `core_state_updated` solo a chi ha già fatto l'accesso, e quello passato prima non arriva più. Senza, si resterebbe
+     * «starting» per tutta la connessione. Una risposta che non arriva, o un comando che non c'è, lasciano com'è.
+     */
+    private suspend fun askState(active: MaClient) {
+        val info = try {
+            active.command("info", 10_000) as? JSONObject
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            Log.w(TAG, "Stato di Music Assistant non letto: ${Logged.error(e)}")
+            null
+        } ?: return
+        stateUpdated(active, info)
     }
 
     /**
@@ -221,6 +287,9 @@ class MaRepository(private val settings: Settings) {
 
     companion object {
         private const val TAG = "Xonos"
+
+        /** L'evento di Music Assistant quando cambia il suo stato (`EventType.CORE_STATE_UPDATED`), coi dati di `info`. */
+        const val CORE_STATE_UPDATED = "core_state_updated"
 
         /** L'indirizzo di un Music Assistant sul telefono stesso (quello scaricato da Xonos). */
         private const val LOCAL_PREFIX = "http://127.0.0.1"

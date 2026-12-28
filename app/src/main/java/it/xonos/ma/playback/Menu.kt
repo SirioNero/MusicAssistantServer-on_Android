@@ -150,6 +150,17 @@ class Menu(
         return (nodes + folders).onEach { known.put(it.id, it) }
     }
 
+    /**
+     * Solo i brani che si trovano, per myGlass, che mostra canzoni (il menu di [search] è per l'auto): al massimo [SONGS],
+     * nell'ordine di Music Assistant, e ognuno si suona da solo. [libraryOnly]: la sola libreria, che risponde subito; se no
+     * tutti i servizi, come [search].
+     */
+    suspend fun songs(query: String, libraryOnly: Boolean): List<MenuNode> {
+        val text = query.trim()
+        val found = if (libraryOnly) library.search(text, SONGS, libraryOnly = true) else fresh(text)
+        return found["tracks"].orEmpty().take(SONGS).map { entry(it, "find|tracks|$text", -1) }.onEach { known.put(it.id, it) }
+    }
+
     private suspend fun lookup(text: String): Map<String, List<MaItem>> = searches.get(text) ?: fresh(text)
 
     private suspend fun fresh(text: String): Map<String, List<MaItem>> =
@@ -416,6 +427,9 @@ class Menu(
 
         /** Tra quanti primi risultati di un tipo si sceglie il migliore. */
         private const val PICK_FROM = 5
+
+        /** Quanti brani per myGlass, che ne mostra al massimo 12. */
+        const val SONGS = 12
 
         /** Quanti risultati del tipo chiesto ("podcast ...") vanno in cima. */
         private const val WANTED_FIRST = 3

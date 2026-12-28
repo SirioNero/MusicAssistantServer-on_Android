@@ -19,6 +19,8 @@ import kotlin.coroutines.resume
  * - ogni bisogno ha la sua scadenza (schermo lasciato con 3 minuti e musica con 0: si ferma dopo i 3 minuti);
  * - lasciare un bisogno mai tenuto non fa niente; dopo l'app tolta dai recenti l'attesa si accorcia;
  * - un bisogno che arriva mentre il server si ferma lo fa ripartire, anche se lo stato dice ancora "acceso";
+ * - una domanda di myGlass lo tiene acceso finché dura, e un minuto dopo;
+ * - se Android congela Xonos prima di quel minuto, chi lo sveglia (l'auto) trova il server acceso; se non serve, si ferma;
  * - se Xonos non usa il server sul telefono, non parte mai.
  */
 fun main() = runBlocking {
@@ -59,6 +61,13 @@ fun main() = runBlocking {
             }
             now = target
             settle()
+        }
+
+        /** Android congela Xonos per [ms]: l'ora va avanti, le attese no. Al risveglio le scadute sono le prime a muoversi. */
+        suspend fun freeze(ms: Long) {
+            settle()
+            now += ms
+            advance(0)
         }
     }
 
@@ -220,6 +229,74 @@ fun main() = runBlocking {
         b.time.advance(10 * minute)
         check("Un bisogno di un momento non lascia un bisogno tenuto", b.server.alive && b.server.stops == 1 && b.server.starts == 2)
         b.job.cancel()
+    }
+
+    run {
+        // myGlass cerca col server fermo, e la domanda dura più della sua attesa (il server che parte, un servizio lento).
+        val b = bench()
+        b.keeper.hold(Need.MYGLASS)
+        b.time.settle()
+        check("Una domanda di myGlass avvia il server", b.server.alive && b.server.starts == 1)
+        b.time.advance(5 * minute)
+        check("... che non si ferma finché dura", b.server.alive && b.server.stops == 0)
+        // Due ricerche insieme: myGlass non ha aspettato la prima e ha chiesto di nuovo.
+        b.keeper.hold(Need.MYGLASS)
+        b.keeper.release(Need.MYGLASS)
+        b.time.advance(5 * minute)
+        check("... nemmeno se una finisce e un'altra no", b.server.alive && b.server.stops == 0)
+        b.keeper.release(Need.MYGLASS)
+        b.time.advance(minute - 1_000)
+        check("Avuta la risposta, resta acceso un minuto", b.server.alive && b.server.stops == 0)
+        b.time.advance(2_000)
+        check("... poi si ferma: niente lo tiene come per un'auto", !b.server.alive && b.server.stops == 1 && !b.keeper.wanted, b.server.events.toString())
+        b.job.cancel()
+    }
+
+    run {
+        // Avuta la risposta myGlass si scollega, e dopo 10 s (da Android 14) Android congela Xonos, col server: il minuto
+        // finisce lì dentro. Al risveglio il timer si muove per primo; chi ha svegliato Xonos dice che il server gli serve
+        // subito dopo.
+        val freezer = 10_000L
+        suspend fun CoroutineScope.asleep(need: Need, ms: Long = 3 * 60 * minute): Bench {
+            val b = bench(stopMs = 5_000)
+            b.keeper.hold(need)
+            b.time.settle()
+            b.keeper.release(need)
+            b.time.advance(freezer)
+            b.time.freeze(ms)
+            return b
+        }
+
+        val wakers = listOf<Pair<String, (ServerKeeper) -> Unit>>(
+            "un'auto" to { it.hold(Need.CAR) },
+            "lo schermo di Xonos" to { it.hold(Need.SCREEN) },
+            "un'altra ricerca" to { it.hold(Need.MYGLASS) },
+            "il tocco su un risultato" to { it.touch(Need.PLAYING) },
+            "myCar che chiede l'account" to { it.touch(Need.ACCOUNT) },
+        )
+        for ((who, serves) in wakers) for (ms in listOf(minute, 3 * 60 * minute)) {
+            val b = asleep(Need.MYGLASS, ms)
+            b.time.advance(1_000)
+            serves(b.keeper)
+            b.time.advance(minute)
+            check(
+                "Xonos congelato dopo una ricerca di myGlass, dopo ${ms / minute} min lo sveglia $who: il server è acceso e resta acceso",
+                b.server.alive && b.server.starts == 1 && b.server.stops == 0, b.server.events.toString(),
+            )
+            b.job.cancel()
+        }
+
+        val b = asleep(Need.MYGLASS)
+        b.time.advance(ServerKeeper.WOKEN_MS - 1)
+        val waits = b.server.stops == 0
+        b.time.advance(1)
+        val stopped = b.server.stops == 1 && ServerKeeper.WOKEN_MS < freezer
+        check("... lo sveglia altro: dopo ${ServerKeeper.WOKEN_MS / 1000} s si ferma, prima di un altro congelamento", waits && stopped, b.server.events.toString())
+        b.job.cancel()
+
+        // Solo dopo myGlass: per tutti gli altri è come prima che ci fosse lei.
+        val late = (Need.entries - Need.MYGLASS).filter { need -> asleep(need).let { it.job.cancel(); it.server.stops != 1 } }
+        check("Gli altri bisogni scaduti mentre era congelato: si ferma appena si sveglia, come prima", late.isEmpty(), late.toString())
     }
 
     run {

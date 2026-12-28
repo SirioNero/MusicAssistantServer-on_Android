@@ -75,11 +75,25 @@ data class ServerInfo(
     val role: String? = null,
     /** L'identità del server (server_id): la stessa da casa e da fuori, diversa per ogni Music Assistant. */
     val id: String = "",
+    /**
+     * Come sta il server (`status`, dalla 2.8): "starting" finché carica i servizi, poi "running" (vedi [starting]). null se
+     * non lo dice.
+     */
+    val status: String? = null,
 ) {
     /** Solo gli amministratori gestiscono i servizi di Music Assistant. */
     val admin: Boolean get() = role == "admin"
 
+    /**
+     * Music Assistant sta ancora caricando i servizi: risponde già, ma cerca solo in quelli caricati, e non dice che ne
+     * mancano. Solo con "starting": un server che non dice lo stato, o ne dice uno che non si conosce, è pronto.
+     */
+    val starting: Boolean get() = status == STARTING
+
     companion object {
+        /** Lo stato di Music Assistant mentre carica i servizi (`CoreState.STARTING`). */
+        const val STARTING = "starting"
+
         fun from(info: JSONObject): ServerInfo? {
             if (info.str("server_id") == null) return null
             return ServerInfo(
@@ -87,6 +101,7 @@ data class ServerInfo(
                 name = info.str("name") ?: "Music Assistant",
                 version = info.str("server_version") ?: "?",
                 schemaVersion = info.optInt("schema_version"),
+                status = info.str("status"),
             )
         }
     }

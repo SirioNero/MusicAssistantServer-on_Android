@@ -5,6 +5,7 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
+import android.content.pm.PackageManager
 import android.media.AudioDeviceCallback
 import android.media.AudioDeviceInfo
 import android.media.AudioManager
@@ -13,13 +14,16 @@ import android.net.ConnectivityManager
 import android.net.Network
 import android.net.wifi.WifiManager
 import android.os.Build
+import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.os.PowerManager
 import android.os.Process
+import android.os.SystemClock
 import android.util.Log
 import androidx.annotation.OptIn
 import androidx.core.content.ContextCompat
+import androidx.core.content.pm.PackageInfoCompat
 import androidx.media3.common.C
 import androidx.media3.common.HeartRating
 import androidx.media3.common.MediaItem
@@ -96,7 +100,23 @@ class PlaybackService : MediaLibraryService() {
 
     private val scope = MainScope()
     private val main = Handler(Looper.getMainLooper())
-    private val searches = mutableMapOf<String, List<MediaItem>>()
+    /** Le ricerche da ritirare; di myGlass anche come ha chiesto (vedi [Searches]), per gli altri null. */
+    private val searches = Searches<MediaSession.ControllerInfo, QuickSearches.Ask?, MediaItem>()
+
+    /**
+     * Le ricerche di myGlass: subito quello che c'è, il resto a chi lo chiede, e pronto per la domanda dopo finché vive il
+     * servizio (vedi [QuickSearches]).
+     */
+    private val quick = QuickSearches<MediaItem>(
+        scope,
+        SystemClock::elapsedRealtime,
+        library = { query -> forMyGlass { tree.songs(query, libraryOnly = true) } },
+        everywhere = { query -> forMyGlass { tree.songs(query, libraryOnly = false) } },
+        loaded = { ms -> forMyGlass { servicesLoaded(ms) } },
+    )
+
+    /** Le domande di myGlass a cui nessuno ha saputo rispondere: si tace finché aspetta, poi si chiudono (vedi [Silences]). */
+    private val silences = Silences<MediaSession.ControllerInfo, QuickSearches.Ask>()
 
     private var wakeLock: PowerManager.WakeLock? = null
     private var wifiLock: WifiManager.WifiLock? = null
@@ -209,7 +229,7 @@ class PlaybackService : MediaLibraryService() {
 
     override fun onDestroy() {
         // Il servizio se ne va (fermo e senza nessuno legato): da qui l'app può essere congelata in pochi secondi. Musica e
-        // auto non tengono più il server sul telefono; lo schermo e myCar sì, con le loro attese.
+        // auto non tengono più il server sul telefono; lo schermo, myCar e la domanda di myGlass sì, con le loro attese.
         destroyed = true
         // Prima che il lettore si chiuda: dove era arrivato, e l'ascolto in corso nel diario.
         noteListening(force = true)
@@ -259,6 +279,7 @@ class PlaybackService : MediaLibraryService() {
         if (intent?.action == LEGACY_BROWSER) {
             outsideChanged { outside.removeAll { it.controllerVersion == MediaSession.ControllerInfo.LEGACY_CONTROLLER_VERSION } }
             tripsChanged { trips.removeAll { it.controllerVersion == MediaSession.ControllerInfo.LEGACY_CONTROLLER_VERSION } }
+            searches.forget { it.controllerVersion == MediaSession.ControllerInfo.LEGACY_CONTROLLER_VERSION }
         }
         super.onUnbind(intent)
         return true
@@ -359,7 +380,8 @@ class PlaybackService : MediaLibraryService() {
 
     /**
      * Chi comanda il lettore da fuori (Gearslip, l'autoradio col Bluetooth): finché c'è, il server sul telefono resta
-     * acceso. Non Xonos stesso (lo schermo, la notifica) né la ripresa dei media del sistema, che si lega anche lei.
+     * acceso. Non Xonos stesso (lo schermo, la notifica) né la ripresa dei media del sistema, che si lega anche lei. E
+     * nemmeno myGlass, che lo tiene solo finché aspetta una risposta e per un minuto dopo (vedi [answer]).
      */
     private val outside = mutableSetOf<MediaSession.ControllerInfo>()
 
@@ -376,7 +398,7 @@ class PlaybackService : MediaLibraryService() {
      * Chi sfoglia il menu da fuori (Gearslip, Android Auto): finché c'è, è un viaggio in auto, il luogo degli ascolti nel
      * diario (vedi [Listening.carTrip]). Non basta comandare: cuffie, orologi e app come KDE Connect arrivano coi tasti
      * (per Media3 restano collegati fino a 5 minuti dopo l'ultimo comando), e non sono l'auto. Nemmeno il Bluetooth, che
-     * all'accensione sfoglia tutte le app: un'autoradio solo Bluetooth conta come telefono.
+     * all'accensione sfoglia tutte le app: un'autoradio solo Bluetooth conta come telefono. Né myGlass, che cerca dalla Home.
      */
     private val trips = mutableSetOf<MediaSession.ControllerInfo>()
 
@@ -386,6 +408,187 @@ class PlaybackService : MediaLibraryService() {
         change()
         val after = trips.isNotEmpty()
         if (before != after) listening.carTrip(after)
+    }
+
+    /**
+     * [who] è myGlass (vedi [MyGlass]). Niente scorciatoie nella build di prova: senza la firma vera è uno come gli altri.
+     */
+    private fun isMyGlass(who: MediaSession.ControllerInfo): Boolean = MyGlass.matches(
+        who.packageName,
+        packages = { packageManager.getPackagesForUid(who.uid) },
+        signed = { pkg, sha256 ->
+            Build.VERSION.SDK_INT >= Build.VERSION_CODES.P &&
+                packageManager.hasSigningCertificate(pkg, sha256, PackageManager.CERT_INPUT_SHA256)
+        },
+    )
+
+    /**
+     * Risponde a una domanda da fuori: un elenco, una ricerca. Il server sul telefono per un'auto resta acceso finché è
+     * collegata ([outside]); per myGlass finché dura la domanda e per un minuto dopo. A [reply] va il bisogno di chi
+     * chiede.
+     */
+    private fun <T> answer(who: MediaSession.ControllerInfo, reply: suspend (Need) -> T): ListenableFuture<T> = scope.future {
+        if (!isMyGlass(who)) return@future reply(Need.CAR)
+        app.keeper.hold(Need.MYGLASS)
+        try {
+            reply(Need.MYGLASS)
+        } finally {
+            app.keeper.release(Need.MYGLASS)
+        }
+    }
+
+    /**
+     * [work] per myGlass, appena Xonos è collegato: il server sul telefono resta acceso finché serve, anche se myGlass non
+     * aspetta più la risposta (vedi [QuickSearches]), ma non oltre la vita del servizio, che si porta via [scope].
+     */
+    private suspend fun <T> forMyGlass(work: suspend () -> T): T {
+        app.keeper.hold(Need.MYGLASS)
+        try {
+            awaitConnected(Need.MYGLASS)
+            return work()
+        } finally {
+            app.keeper.release(Need.MYGLASS)
+        }
+    }
+
+    /**
+     * Da collegati: aspetta al più [ms] che Music Assistant finisca di caricare i servizi (vedi [QuickSearches]). Nel log solo
+     * quanto si è aspettato, se li stava ancora caricando e se intanto il collegamento è cambiato: lo stato che conta è quello
+     * del collegamento di adesso (vedi `MaRepository.servicesLoaded`).
+     */
+    private suspend fun servicesLoaded(ms: Long): Boolean {
+        if (!app.repo.starting) return true
+        val before = app.repo.connection.value
+        val since = SystemClock.elapsedRealtime()
+        val loaded = app.repo.servicesLoaded(ms)
+        val waited = SystemClock.elapsedRealtime() - since
+        val now = app.repo.connection.value
+        val link = when {
+            now === before -> ""
+            now is Connection.Connected -> " (con un collegamento nuovo)"
+            else -> " (senza collegamento)"
+        }
+        if (loaded) {
+            Log.i(TAG, "myGlass: Music Assistant ha caricato i servizi$link, aspettato $waited ms prima di cercare in tutti")
+        } else {
+            Log.i(TAG, "myGlass: Music Assistant caricava ancora i servizi dopo $waited ms$link: si cerca in quelli che ci sono")
+        }
+        return loaded
+    }
+
+    /**
+     * Come chiede myGlass (vedi [QuickSearches.ask]): dalla 0.9.0 coi segni negli extras della domanda, che Media3 passa da
+     * un browser di prima così come sono, a onSearch e a onGetSearchResult (`LibraryParams.extras`); senza, conta la versione
+     * installata. Un extra che non si legge è un segno che non c'è.
+     */
+    private fun askOf(params: LibraryParams?): QuickSearches.Ask {
+        val extras = params?.extras
+        fun said(key: String) = runCatching { extras?.getBoolean(key) == true }.getOrDefault(false)
+        return QuickSearches.ask(again = said(MyGlass.AGAIN), all = said(MyGlass.ALL)) { myGlassVersion() }
+    }
+
+    /** La versione di myGlass installata (la 0.8.1 è 801); null se Android non la dice. Chi chiama è già riconosciuto. */
+    @Suppress("DEPRECATION")
+    private fun myGlassVersion(): Long? = runCatching {
+        PackageInfoCompat.getLongVersionCode(packageManager.getPackageInfo(MyGlass.PACKAGE, 0))
+    }.getOrNull()
+
+    /**
+     * I brani per myGlass, come li chiede ([ask]), con nel log solo quanti, in quanto tempo, da dove e come ha chiesto. null:
+     * la libreria e tutti i servizi non ci sono riusciti, e non c'è niente da dire (vedi [Silences]).
+     */
+    private suspend fun songsForMyGlass(query: String, ask: QuickSearches.Ask): List<MediaItem>? {
+        val asked = SystemClock.elapsedRealtime()
+        val answer = quick.reply(query, ask)
+        val marked = if (answer.more) ", segnati MORE" else ""
+        Log.i(TAG, "myGlass: ${answer.items.size} brani in ${SystemClock.elapsedRealtime() - asked} ms (${answer.from.label}; ${ask.label}$marked)")
+        if (answer.quiet) return null
+        return if (answer.more) answer.items.map(::withMore) else answer.items
+    }
+
+    /**
+     * Una ricerca di myGlass. Media3 l'ha appena messa nella sua lista: [silences] lo sa subito, prima di cercare. Poi i brani
+     * come li chiede, annunciati; se nessuno ci è riuscito non si annuncia niente, e la domanda si chiude più tardi
+     * ([closeLater]). Il server sul telefono resta acceso per la ricerca e per il suo minuto, non mentre si tace.
+     */
+    private fun searchForMyGlass(
+        browser: MediaSession.ControllerInfo,
+        query: String,
+        params: LibraryParams?,
+    ): ListenableFuture<LibraryResult<Void>> {
+        val ask = askOf(params)
+        val askedAt = SystemClock.uptimeMillis()
+        silences.begun(browser, query)
+        return scope.future {
+            app.keeper.hold(Need.MYGLASS)
+            var told = false
+            try {
+                val results = try {
+                    songsForMyGlass(query, ask)
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (e: Exception) {
+                    // Niente di trovato da nessuna parte: come se nessuno ci fosse riuscito.
+                    Log.w(TAG, "Ricerca non riuscita: ${Logged.error(e)}")
+                    null
+                }
+                if (results != null) {
+                    tell(browser, query, ask, results, params)
+                    told = true
+                }
+            } finally {
+                app.keeper.release(Need.MYGLASS)
+                if (told) {
+                    silences.answered(browser, query)
+                } else {
+                    silences.unanswered(browser, query, ask, askedAt)?.let { closeLater(browser, query, it) }
+                }
+            }
+            LibraryResult.ofVoid()
+        }
+    }
+
+    /** I brani di [query] per [browser], chiesti come [ask], pronti da ritirare e annunciati. */
+    private fun tell(
+        browser: MediaSession.ControllerInfo,
+        query: String,
+        ask: QuickSearches.Ask,
+        results: List<MediaItem>,
+        params: LibraryParams?,
+    ) {
+        // Chi intanto si è scollegato non li ritirerà.
+        if (browser in session.connectedControllers) searches.put(browser, query, ask, results)
+        session.notifySearchResultChanged(browser, query, results.size, params)
+        // A un browser di prima Media3 ha già servito qui ogni domanda con queste parole che aspettava (vedi Searches.drained).
+        if (browser.controllerVersion == MediaSession.ControllerInfo.LEGACY_CONTROLLER_VERSION) searches.drained(browser, query)
+    }
+
+    /**
+     * A [close], le domande di [query] di [browser] rimaste senza risposta si chiudono con l'elenco vuoto, se intanto non ne è
+     * arrivata una nuova con quelle parole (vedi [Silences]): myGlass non le aspetta più, e Media3 le toglie dalla sua lista.
+     * Ognuna trova il suo elenco vuoto in [searches], così onGetSearchResult non cerca di nuovo.
+     */
+    private fun closeLater(browser: MediaSession.ControllerInfo, query: String, close: Silences.Close) {
+        scope.launch {
+            delay(close.at - SystemClock.uptimeMillis())
+            val kinds = silences.due(browser, query, close) ?: return@launch
+            if (browser in session.connectedControllers) kinds.forEach { searches.put(browser, query, it, emptyList()) }
+            session.notifySearchResultChanged(browser, query, 0, null)
+            if (browser.controllerVersion == MediaSession.ControllerInfo.LEGACY_CONTROLLER_VERSION) searches.drained(browser, query)
+            // Dall'ultima richiesta con queste parole: QUIET_MS, o di più se la ricerca si è arresa dopo.
+            val since = SystemClock.uptimeMillis() - (close.at - Silences.QUIET_MS)
+            Log.i(TAG, "myGlass: chiusa senza brani una domanda senza risposta, $since ms dopo l'ultima richiesta")
+        }
+    }
+
+    /**
+     * [item] col segno [MyGlass.MORE] negli extras dei metadati: Media3 li passa a un browser di prima nella descrizione del
+     * brano (`description.extras`). Quelli tenuti in [quick] restano senza: la stessa domanda dopo può avere tutto.
+     */
+    private fun withMore(item: MediaItem): MediaItem {
+        val extras = Bundle(item.mediaMetadata.extras ?: Bundle.EMPTY).apply { putBoolean(MyGlass.MORE, true) }
+        val metadata = item.mediaMetadata.buildUpon().setExtras(extras).build()
+        return item.buildUpon().setMediaMetadata(metadata).build()
     }
 
     /** Come ci presentiamo a Music Assistant, deciso a ogni connessione (la rete può essere cambiata). */
@@ -468,9 +671,9 @@ class PlaybackService : MediaLibraryService() {
     /**
      * Gearslip e myCar chiedono il menu appena si collegano, spesso prima che Xonos sia collegato a Music Assistant
      * (all'avvio, o col server sul telefono che parte): si aspetta il collegamento, al massimo [BROWSE_WAIT_MS],
-     * invece di rispondere con cartelle in errore e voci vuote che l'auto poi non richiede.
+     * invece di rispondere con cartelle in errore e voci vuote che l'auto poi non richiede. [need] è di chi chiede.
      */
-    private suspend fun awaitConnected() {
+    private suspend fun awaitConnected(need: Need) {
         val now = app.repo.connection.value
         // Niente da aspettare: senza un Music Assistant scelto, con un problema che non passa da solo (token, versione,
         // indirizzo), col server sul telefono da aggiornare o che Xonos non prova più ad avviare, o dopo un'attesa già
@@ -481,7 +684,7 @@ class PlaybackService : MediaLibraryService() {
         val ok = if (server != null) {
             if (!server.installed) return
             // Fermo perché nessuno lo usava (o chiuso da Android): l'auto lo risveglia, e il menu aspetta che riparta.
-            app.keeper.touch(Need.CAR)
+            app.keeper.touch(need)
             withTimeoutOrNull(PHONE_BROWSE_WAIT_MS) {
                 while (app.repo.connection.value !is Connection.Connected) {
                     if (server.state == PhoneServerControl.State.FAILED && app.phoneServerGivenUp) return@withTimeoutOrNull false
@@ -675,7 +878,9 @@ class PlaybackService : MediaLibraryService() {
             controller: MediaSession.ControllerInfo,
         ): ListenableFuture<MediaSession.ConnectionResult> {
             val pkg = controller.packageName
-            if (pkg != this@PlaybackService.packageName && pkg != SYSTEM_UI) {
+            if (isMyGlass(controller)) {
+                Log.i(TAG, "myGlass collegata: non conta come auto")
+            } else if (pkg != this@PlaybackService.packageName && pkg != SYSTEM_UI) {
                 outsideChanged {
                     if (outside.add(controller)) Log.i(TAG, "Comanda da fuori: $pkg")
                 }
@@ -686,6 +891,8 @@ class PlaybackService : MediaLibraryService() {
         override fun onDisconnected(session: MediaSession, controller: MediaSession.ControllerInfo) {
             outsideChanged { outside.remove(controller) }
             tripsChanged { trips.remove(controller) }
+            searches.forget { it == controller }
+            silences.forget { it == controller }
         }
 
         override fun onGetLibraryRoot(
@@ -694,7 +901,7 @@ class PlaybackService : MediaLibraryService() {
             params: LibraryParams?,
         ): ListenableFuture<LibraryResult<MediaItem>> {
             val pkg = browser.packageName
-            if (pkg != this@PlaybackService.packageName && pkg != SYSTEM_UI && pkg !in BLUETOOTH) {
+            if (pkg != this@PlaybackService.packageName && pkg != SYSTEM_UI && pkg !in BLUETOOTH && !isMyGlass(browser)) {
                 tripsChanged { trips.add(browser) }
             }
             return Futures.immediateFuture(LibraryResult.ofItem(tree.root(), params))
@@ -718,8 +925,8 @@ class PlaybackService : MediaLibraryService() {
             page: Int,
             pageSize: Int,
             params: LibraryParams?,
-        ): ListenableFuture<LibraryResult<ImmutableList<MediaItem>>> = scope.future {
-            awaitConnected()
+        ): ListenableFuture<LibraryResult<ImmutableList<MediaItem>>> = answer(browser) { need ->
+            awaitConnected(need)
             try {
                 LibraryResult.ofItemList(tree.children(parentId).page(page, pageSize), params)
             } catch (e: Exception) {
@@ -733,17 +940,22 @@ class PlaybackService : MediaLibraryService() {
             browser: MediaSession.ControllerInfo,
             query: String,
             params: LibraryParams?,
-        ): ListenableFuture<LibraryResult<Void>> = scope.future {
-            awaitConnected()
-            val results = try {
-                tree.search(query)
-            } catch (e: Exception) {
-                Log.w(TAG, "Ricerca non riuscita: ${Logged.error(e)}")
-                emptyList()
+        ): ListenableFuture<LibraryResult<Void>> {
+            // myGlass non aspetta il collegamento né tutti i servizi, e vuole solo brani, come li chiede: vedi QuickSearches.
+            if (isMyGlass(browser)) return searchForMyGlass(browser, query, params)
+            return scope.future {
+                awaitConnected(Need.CAR)
+                val results = try {
+                    tree.search(query)
+                } catch (e: Exception) {
+                    Log.w(TAG, "Ricerca non riuscita: ${Logged.error(e)}")
+                    emptyList()
+                }
+                // Chi intanto si è scollegato non li ritirerà.
+                if (browser in session.connectedControllers) searches.put(browser, query, null, results)
+                session.notifySearchResultChanged(browser, query, results.size, params)
+                LibraryResult.ofVoid()
             }
-            searches[query] = results
-            session.notifySearchResultChanged(browser, query, results.size, params)
-            LibraryResult.ofVoid()
         }
 
         override fun onGetSearchResult(
@@ -753,14 +965,28 @@ class PlaybackService : MediaLibraryService() {
             page: Int,
             pageSize: Int,
             params: LibraryParams?,
-        ): ListenableFuture<LibraryResult<ImmutableList<MediaItem>>> = scope.future {
-            // onSearch ha già aspettato e messo i risultati.
-            if (searches[query] == null) awaitConnected()
-            try {
-                val results = searches[query] ?: tree.search(query)
-                LibraryResult.ofItemList(results.page(page, pageSize), params)
-            } catch (e: Exception) {
-                LibraryResult.ofError(SessionError.ERROR_IO)
+        ): ListenableFuture<LibraryResult<ImmutableList<MediaItem>>> {
+            // onSearch ha già aspettato e messo i risultati. Si guardano subito, non nella coroutine: di un browser di prima
+            // Media3 serve insieme tutte le ricerche con le stesse parole, e la prima servita toglie la voce. Ognuna coi suoi
+            // extras: di myGlass conta anche come ha chiesto, e a chi chiede tutto non va la sola libreria data a un altro.
+            val ask = if (isMyGlass(browser)) askOf(params) else null
+            val ready = searches[browser, query, ask]
+            if (ready != null) {
+                return scope.future {
+                    searches.served(browser, query, ask, page, pageSize)
+                    LibraryResult.ofItemList(ready.page(page, pageSize), params)
+                }
+            }
+            return answer(browser) { need ->
+                if (need != Need.MYGLASS) awaitConnected(need)
+                try {
+                    // Una domanda servita insieme a un'altra con le stesse parole (vedi Silences): se nessuno ci è riuscito,
+                    // la si chiude senza brani.
+                    val results = if (ask != null && need == Need.MYGLASS) songsForMyGlass(query, ask).orEmpty() else tree.search(query)
+                    LibraryResult.ofItemList(results.page(page, pageSize), params)
+                } catch (e: Exception) {
+                    LibraryResult.ofError(SessionError.ERROR_IO)
+                }
             }
         }
 

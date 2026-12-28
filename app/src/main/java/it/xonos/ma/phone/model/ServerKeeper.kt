@@ -20,10 +20,10 @@ private const val MINUTE = 60_000L
  * cpu"): prima restava acceso dall'apertura dell'app fino a quando Android chiudeva tutto.
  *
  * I bisogni ([Need]): lo schermo di Xonos, la musica che suona o sta per suonare, chi comanda da fuori (Gearslip,
- * l'autoradio col Bluetooth), il ponte di myCar, l'account chiesto da myCar. [hold] tiene un bisogno e fa partire il
- * server, se Xonos lo usa; [release] lo lascia, ma il server resta acceso ancora per l'attesa del bisogno (tornando
- * subito non si aspetta l'avvio); [touch] è un bisogno di un momento. Quando tutti i bisogni sono scaduti il server si
- * ferma, e il primo che arriva dopo lo fa ripartire. Avvio e arresto vanno uno alla volta.
+ * l'autoradio col Bluetooth), il ponte di myCar, l'account chiesto da myCar, una domanda di myGlass. [hold] tiene un
+ * bisogno e fa partire il server, se Xonos lo usa; [release] lo lascia, ma il server resta acceso ancora per l'attesa
+ * del bisogno (tornando subito non si aspetta l'avvio); [touch] è un bisogno di un momento. Quando tutti i bisogni sono
+ * scaduti il server si ferma, e il primo che arriva dopo lo fa ripartire. Avvio e arresto vanno uno alla volta.
  *
  * Un bisogno si può tenere più volte (due schermate aperte insieme): conta quante, e si lascia quando l'ultima lo lascia.
  *
@@ -66,6 +66,12 @@ class ServerKeeper(
 
         /** myCar ha chiesto l'account. */
         ACCOUNT(2 * MINUTE),
+
+        /**
+         * myGlass aspetta la risposta a una ricerca. Si scollega appena l'ha, o dopo pochi secondi: il minuto è per il tocco
+         * su un risultato, e per riprovare quando il server era fermo e stava ancora partendo.
+         */
+        MYGLASS(1 * MINUTE),
     }
 
     private class Hold {
@@ -167,6 +173,7 @@ class ServerKeeper(
         if (holds.values.any { it.count > 0 }) return
         val last = holds.values.maxOf { it.until }
         if (last == Long.MIN_VALUE) return
+        val glassLast = holds.getValue(Need.MYGLASS).until == last
         timer = scope.launch {
             // A passi: se il telefono dorme, l'attesa di Android si allunga, l'orologio no.
             while (true) {
@@ -174,6 +181,10 @@ class ServerKeeper(
                 if (left <= 0) break
                 sleep(min(left, STEP_MS))
             }
+            // Dopo myGlass niente tiene sveglio Xonos: Android lo congela, col server, prima che il minuto finisca, e si arriva
+            // qui al risveglio, anche ore dopo. Se a svegliarlo è chi ha bisogno del server (un'auto, un'altra ricerca) lo
+            // dice un attimo dopo, e annulla questo timer: lo trova acceso, invece di aspettare che si fermi e riparta.
+            if (glassLast && clock() - last > LATE_MS) sleep(WOKEN_MS)
             turn.withLock {
                 if (wanted) return@withLock
                 note("Server sul telefono: non serve più")
@@ -195,5 +206,14 @@ class ServerKeeper(
 
         /** Ogni quanto il timer guarda l'orologio. */
         const val STEP_MS = 30_000L
+
+        /** Il timer arrivato più tardi di così non è solo lento: Xonos era congelato, o il telefono dormiva. */
+        const val LATE_MS = 1_000L
+
+        /**
+         * Quanto ha, allora, chi ha svegliato Xonos per dire che il server gli serve. Molto meno dei 10 s dopo cui Android
+         * congela di nuovo: l'arresto deve cominciare prima.
+         */
+        const val WOKEN_MS = 3_000L
     }
 }

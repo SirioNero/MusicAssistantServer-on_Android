@@ -91,6 +91,7 @@ class MaRepository(private val settings: Settings) {
             loop = null
             client?.close()
             client = null
+            _starting.value = false
             // Non più "collegato": chi segue la connessione (la cassa di "Suona su") deve vedere il prossimo
             // collegamento come nuovo. Con lo stesso Connected di prima lo StateFlow non direbbe niente.
             _connection.value = Connection.Connecting("")
@@ -209,9 +210,12 @@ class MaRepository(private val settings: Settings) {
                     (e as? MaException)?.detail ?: e.message,
                 )
             } finally {
-                if (client === active) client = null
+                // Lo stato è di questa connessione: se ce n'è già un'altra (reconnect, release) è suo.
+                if (client === active) {
+                    client = null
+                    _starting.value = false
+                }
                 active.onEvent = null
-                _starting.value = false
                 active.close()
             }
             delay(1_000)

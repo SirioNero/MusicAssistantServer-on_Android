@@ -1332,8 +1332,29 @@ riconoscerla passava per un'auto: server sul telefono acceso finché era collega
     ognuna coi suoi extras (`BrowserLegacyCb.onSearchResultChanged`, sullo stesso thread): `AGAIN` e `ALL` insieme sulla
     stessa connessione hanno ognuna la sua risposta, e senza il modo nella chiave chi chiede tutto avrebbe avuto la sola
     libreria. Dopo l'annuncio non resta niente di quelle parole (`drained`): le ha già servite tutte.
-  - `MyGlassCheckKt` prova le regole senza Android; la prova vera è `.github/try_patto.py` sul ramo `ci/try-music-patto` di
-    myGlass (sotto).
+  - Provato: `MyGlassCheckKt` (le regole, senza Android) e su GitHub col ramo `ci/try-music-patto` di myGlass (corsa
+    52263766700, risultati in `ci/preview-ci-try-music-patto`). Una sonda del banco (`.github/probe`: `MediaBrowserCompat`
+    1.7.1 come myGlass, col nome di myGlass, versionCode 801 e poi 800, una chiave fatta lì) chiede come la 0.9.0, e
+    `.github/try_patto.py` scrive cosa torna e dopo quanto. Xonos la prende per myGlass perché il Xonos di quel job è questo
+    ramo col certificato della sonda al posto di quello di myGlass: solo nel banco, mai qui. Con un servizio che risponde
+    dopo 6 s, Android 15 e 17: con `AGAIN` la libreria in 2,0 s, ogni brano con `MORE` (di là in `description.extras`),
+    poi `ALL` sulla stessa connessione dopo altri 4,1-4,5 s, tutti i servizi, senza `MORE`; `AGAIN` e `ALL` insieme: 2,0 s
+    la prima con `MORE`, 6,0-6,3 s la seconda senza (non la risposta dell'altra: nel registro due righe «con ALL», quella
+    servita da Media3 all'annuncio di `AGAIN` e quella della sua ricerca, una sola risposta); senza segni, 801: tutti i
+    servizi in 6,0-6,2 s; 800: la libreria in 2,0 s, senza `MORE`; chi se ne va con `ALL` prima della risposta: la stessa
+    domanda dopo ha tutto in 0,2-0,3 s; da congelata come da spenta. Con un servizio lento che ha due brani suoi per parola
+    (un OpenSubsonic finto del banco), su Android 17: `ALL` porta 3 brani dove `AGAIN` ne aveva 1, e 6 dove 4 (su
+    Android 15 quella prova si era fermata prima, alla schermata di Xonos, e si rifà a parte). Server veloce: tutto in
+    0,1-0,5 s, mai `MORE`. myGlass 0.8.0 pubblicata, con la sua firma, con questo Xonos (Android 15 e 17, server veloce e
+    lento): come prima, brani al primo tocco, in 2,0 s col servizio lento («la libreria, gli altri servizi cercano
+    ancora; senza segni, prima della 0.8.1»), e il tocco su un brano suona in 0,1-2,0 s.
+  - Visto nella stessa corsa, e c'era già: col server che smette di rispondere, quando il collegamento con Music Assistant
+    cade (`SocketTimeoutException`, circa 12 s dopo) mentre myGlass sta chiedendo, la ricerca fallisce, Xonos risponde
+    senza brani e myGlass scrive «Niente in Xonos per …» invece di «non ha risposto in tempo» (3 volte su 4, al secondo
+    tocco; nelle corse di prima 0 su 6, e una volta con la 0.1.59). Per myGlass si potrebbe non rispondere affatto, e
+    lasciarle dire che Xonos non ha risposto: da decidere, e da provare.
+  - **Non provato**: con una myGlass 0.9.0 vera (la build di prova di myGlass è `.dev`, che Xonos non riconosce), sul
+    telefono, con Spotify vero, col server sul telefono.
 - Da portare in myCar: solo `Searches` (il suo `PlaybackService` ha la stessa mappa; non è esportato, e viaggi e
   `ServerKeeper` lì non ci sono). `QuickSearches` e `Menu.songs` servono solo a myGlass, che myCar non lo fa cercare.
 - Provato: `MyGlassCheckKt`, `KeeperCheckKt`; e il testo vero delle funzioni toccate, prima e dopo, con Media3, Android e

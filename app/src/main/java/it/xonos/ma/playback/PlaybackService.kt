@@ -18,6 +18,7 @@ import android.os.Handler
 import android.os.Looper
 import android.os.PowerManager
 import android.os.Process
+import android.os.SystemClock
 import android.util.Log
 import androidx.annotation.OptIn
 import androidx.core.content.ContextCompat
@@ -98,6 +99,14 @@ class PlaybackService : MediaLibraryService() {
     private val scope = MainScope()
     private val main = Handler(Looper.getMainLooper())
     private val searches = Searches<MediaSession.ControllerInfo, MediaItem>()
+
+    /** Le ricerche di myGlass: subito quello che c'è, il resto pronto per la prossima volta (vedi [QuickSearches]). */
+    private val quick = QuickSearches<MediaItem>(
+        scope,
+        SystemClock::elapsedRealtime,
+        library = { query -> forMyGlass { tree.songs(query, libraryOnly = true) } },
+        everywhere = { query -> forMyGlass { tree.songs(query, libraryOnly = false) } },
+    )
 
     private var wakeLock: PowerManager.WakeLock? = null
     private var wifiLock: WifiManager.WifiLock? = null
@@ -416,6 +425,28 @@ class PlaybackService : MediaLibraryService() {
         } finally {
             app.keeper.release(Need.MYGLASS)
         }
+    }
+
+    /**
+     * [work] per myGlass, appena Xonos è collegato: il server sul telefono resta acceso finché serve, anche se myGlass non
+     * aspetta più la risposta (vedi [QuickSearches]).
+     */
+    private suspend fun <T> forMyGlass(work: suspend () -> T): T {
+        app.keeper.hold(Need.MYGLASS)
+        try {
+            awaitConnected(Need.MYGLASS)
+            return work()
+        } finally {
+            app.keeper.release(Need.MYGLASS)
+        }
+    }
+
+    /** I brani per myGlass, con nel log solo quanti, in quanto tempo e da dove. */
+    private suspend fun songsForMyGlass(query: String): List<MediaItem> {
+        val asked = SystemClock.elapsedRealtime()
+        val answer = quick.answer(query)
+        Log.i(TAG, "myGlass: ${answer.items.size} brani in ${SystemClock.elapsedRealtime() - asked} ms (${answer.from.label})")
+        return answer.items
     }
 
     /** Come ci presentiamo a Music Assistant, deciso a ogni connessione (la rete può essere cambiata). */
@@ -767,9 +798,10 @@ class PlaybackService : MediaLibraryService() {
             query: String,
             params: LibraryParams?,
         ): ListenableFuture<LibraryResult<Void>> = answer(browser) { need ->
-            awaitConnected(need)
+            // myGlass non aspetta il collegamento né tutti i servizi, e vuole solo brani: vedi QuickSearches.
+            if (need != Need.MYGLASS) awaitConnected(need)
             val results = try {
-                tree.search(query)
+                if (need == Need.MYGLASS) songsForMyGlass(query) else tree.search(query)
             } catch (e: Exception) {
                 Log.w(TAG, "Ricerca non riuscita: ${Logged.error(e)}")
                 emptyList()
@@ -798,9 +830,10 @@ class PlaybackService : MediaLibraryService() {
                 }
             }
             return answer(browser) { need ->
-                awaitConnected(need)
+                if (need != Need.MYGLASS) awaitConnected(need)
                 try {
-                    LibraryResult.ofItemList(tree.search(query).page(page, pageSize), params)
+                    val results = if (need == Need.MYGLASS) songsForMyGlass(query) else tree.search(query)
+                    LibraryResult.ofItemList(results.page(page, pageSize), params)
                 } catch (e: Exception) {
                     LibraryResult.ofError(SessionError.ERROR_IO)
                 }

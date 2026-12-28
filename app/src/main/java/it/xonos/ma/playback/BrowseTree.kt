@@ -23,6 +23,9 @@ class BrowseTree(
 
     suspend fun search(query: String): List<MediaItem> = menu.search(query).map(::mediaItem)
 
+    /** Solo i brani, per myGlass (vedi [Menu.songs]). */
+    suspend fun songs(query: String, libraryOnly: Boolean): List<MediaItem> = menu.songs(query, libraryOnly).map(::mediaItem)
+
     /** Suona ciò che l'auto ha scelto: un elemento del menu, una ricerca a voce o la ripresa. */
     suspend fun play(item: MediaItem) = menu.play(item.mediaId, item.requestMetadata.searchQuery)
 

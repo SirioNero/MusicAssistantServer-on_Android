@@ -1,0 +1,729 @@
+2026-12-28 17:22:46,934.934 INFO (music-assistant) [xonos] Gruppi (cgroup) di Python: 4:memory:/ | 3:cpuset:/top-app | 2:cpu:/top-app | 1:blkio:/ | 0::/uid_10192/pid_3900; dell'app (pid 3900): 4:memory:/ | 3:cpuset:/top-app | 2:cpu:/top-app | 1:blkio:/ | 0::/uid_10192/pid_3900 (uguali); processori: 0-3
+2026-12-28 17:22:53,064.064 INFO (music-assistant) [music_assistant] Starting Music Assistant Server (c7da88e95ffc436fb14e4cf37b0794f2) version 0.0.0 - HA add-on: False - Safe mode: False
+2026-12-28 17:22:53,186.186 INFO (music-assistant) [music_assistant.cache] Initializing cache controller...
+2026-12-28 17:22:53,302.302 INFO (music-assistant) [ffmpeg] Detected ffmpeg version 7.1.5 
+2026-12-28 17:22:53,308.308 WARNING (music-assistant) [music_assistant.streams] 
+
+################################################################################
+Started streamserver on 127.0.0.1:8097
+This is the IP address that is communicated to players.
+If this is incorrect, audio will not play!
+See the documentation for how to configure the publish IP for the Streamserver
+in Settings --> System --> Streams
+################################################################################
+
+2026-12-28 17:22:53,498.498 INFO (music-assistant) [music_assistant.auth] Generated new JWT secret key
+2026-12-28 17:22:53,499.499 INFO (music-assistant) [music_assistant.auth] Authentication manager initialized (providers=1)
+2026-12-28 17:22:53,501.501 WARNING (music-assistant) [music_assistant.webserver] 
+
+################################################################################
+###                           SETUP REQUIRED                                 ###
+################################################################################
+
+Music Assistant is running in setup mode.
+Please complete the setup by visiting:
+
+    http://127.0.0.1:8095/setup
+
+################################################################################
+
+2026-12-28 17:22:53,539.539 INFO (music-assistant) [music_assistant] Loaded metadata provider Cover Art Archive
+2026-12-28 17:22:53,549.549 INFO (music-assistant) [music_assistant] Loaded metadata provider iTunes Artwork
+2026-12-28 17:22:53,621.621 INFO (music-assistant) [music_assistant] Loaded music provider Music Assistant
+2026-12-28 17:22:53,627.627 INFO (music-assistant) [music_assistant] Loaded metadata provider LRCLIB
+2026-12-28 17:22:53,638.638 INFO (music-assistant) [music_assistant] Loaded audio_analysis provider Loudness Analysis
+2026-12-28 17:22:53,794.794 INFO (music-assistant) [music_assistant] Loaded metadata provider MusicBrainz
+2026-12-28 17:22:53,794.794 INFO (music-assistant) [music_assistant.musicbrainz] MusicBrainz recommendations: scanning 3 days before/after today
+2026-12-28 17:22:53,832.832 INFO (music-assistant) [music_assistant] Loaded metadata provider Playlist Metadata
+2026-12-28 17:22:53,840.840 INFO (music-assistant) [music_assistant] Loaded plugin provider Endless Mix Playlists
+2026-12-28 17:22:53,843.843 INFO (music-assistant) [music_assistant] Loaded plugin provider Library Recommendations
+2026-12-28 17:22:53,851.851 INFO (music-assistant) [music_assistant] Loaded metadata provider Wikipedia
+2026-12-28 17:22:53,853.853 INFO (music-assistant) [music_assistant] Loaded player provider Sync Group Player
+2026-12-28 17:22:53,855.855 INFO (music-assistant) [music_assistant] Loaded player provider Universal Player
+2026-12-28 17:22:58,108.108 INFO (music-assistant) [music_assistant] Loaded player provider Sendspin
+2026-12-28 17:22:58,165.165 INFO (music-assistant) [music_assistant] Loaded music provider Ambient Sounds
+2026-12-28 17:22:58,168.168 INFO (music-assistant) [xonos] Music Assistant pronto sul telefono
+2026-12-28 17:22:58,168.168 INFO (music-assistant) [xonos] proot: seccomp lo aiuta (ptrace acceleration (seccomp mode 2, new syscall order) enabled)
+2026-12-28 17:22:59,361.361 INFO (music-assistant) [music_assistant.auth] Migrated existing playlog entries to first user: veleSOzNCy3yU7hRlh2Vl057zu_p9upzThpGEHKtwCc
+2026-12-28 17:22:59,507.507 INFO (music-assistant) [music_assistant.webserver] First admin user created: xonos
+2026-12-28 17:22:59,558.558 INFO (music-assistant) [music_assistant.webserver] WebSocket client authenticated as xonos
+2026-12-28 17:22:59,567.567 INFO (music-assistant) [music_assistant.auth] Created long-lived token 'Xonos check' for user 'xonos'
+2026-12-28 17:22:59,570.570 INFO (music-assistant) [music_assistant.controllers.config.controller] Onboarding completed
+2026-12-28 17:23:00,204.204 INFO (music-assistant) [music_assistant] Loaded music provider Filesystem (local disk)
+2026-12-28 17:23:00,322.322 INFO (music-assistant) [music_assistant.Filesystem (local disk)] Found 2 changed/new items to process for Filesystem (local disk)
+2026-12-28 17:23:00,590.590 INFO (music-assistant) [music_assistant.Filesystem (local disk)] Found 0 changed/new items to process for Filesystem (local disk)
+2026-12-28 17:23:00,659.659 INFO (music-assistant) [music_assistant.music.genre] Genre mapping scan completed: 0 items mapped (0.0s)
+2026-12-28 17:23:02,420.420 WARNING (music-assistant) [aiosendspin.server.connection.unknown-127.0.0.1] non-compliant client Xonos check (Xonos Mobile Application, software check): connected unencrypted (transition mode)
+2026-12-28 17:23:02,420.420 WARNING (music-assistant) [aiosendspin.server.connection.xonos-check-d5b8d87f] non-compliant client Xonos check (Xonos Mobile Application, software check): client/hello declared player supported_commands, superseded by client/state
+2026-12-28 17:23:02,478.478 WARNING (music-assistant) [aiosendspin.server.client.xonos-check-d5b8d87f] non-compliant client Xonos check (Xonos Mobile Application, software check): client/state used the legacy top-level 'state' field
+2026-12-28 17:23:02,487.487 INFO (music-assistant) [music_assistant.players] Player (type player) registered: xonos-check-d5b8d87f/Xonos check
+2026-12-28 17:23:03,469.469 INFO (music-assistant) [music_assistant.player_queues] User xonos requested playback.
+2026-12-28 17:23:03,472.472 INFO (music-assistant) [music_assistant.player_queues] Xonos tempi: play_index 0 ricevuto
+2026-12-28 17:23:03,528.528 INFO (music-assistant) [music_assistant.player_queues] Xonos tempi: brano pronto in 0.06 s
+2026-12-28 17:23:03,529.529 INFO (music-assistant) [music_assistant.Sendspin.xonos-check-d5b8d87f] Setting active output protocol on Xonos check to Native
+2026-12-28 17:23:03,566.566 INFO (music-assistant) [music_assistant.streams.audio] Start Queue Flow stream for Queue Xonos check - crossfade: disabled 
+2026-12-28 17:23:03,566.566 INFO (music-assistant) [music_assistant.player_queues] Xonos tempi: comando al lettore dato 0.09 s dopo play_index (non è ancora audio)
+2026-12-28 17:23:03,730.730 INFO (music-assistant) [music_assistant.Sendspin.xonos-check-d5b8d87f] Xonos tempi: primo audio al lettore 0.20 s dopo l'inizio del flusso, da suonare fra 322 ms
+2026-12-28 17:23:05,115.115 INFO (music-assistant) [music_assistant.streams.audio] Finished Queue Flow stream for Queue Xonos check
+2026-12-28 17:23:15,590.590 INFO (music-assistant) [music_assistant.Sendspin.xonos-check-d5b8d87f] Clearing active output protocol on Xonos check
+2026-12-28 17:23:15,600.600 INFO (music-assistant) [music_assistant.player_queues] User xonos requested playback.
+2026-12-28 17:23:15,602.602 WARNING (music-assistant) [music_assistant.player_queues] Skipping library://track/999999: track not found in library: 999999
+2026-12-28 17:23:15,602.602 WARNING (music-assistant) [music_assistant.webserver] player_queues/play_media: No playable items found: track not found in library: 999999
+2026-12-28 17:23:15,648.648 INFO (music-assistant) [music_assistant.players] Player unavailable: Xonos check
+2026-12-28 17:23:16,182.182 INFO (music-assistant) [xonos.selftest.throttle] Attempt 1/5 failed: 429 finto
+2026-12-28 17:23:16,182.182 WARNING (music-assistant) [xonos.selftest.throttle] Not retrying get, the server asked to wait 3555 seconds
+2026-12-28 17:23:17,184.184 INFO (music-assistant) [xonos.selftest] XONOS_SELFTEST spotify-blocco ok 429 con Retry-After 3555 s: RetriesExhausted xonos_rate_limited [59] provider.spotify, avvisi [3555.0]; la riproduzione durante il blocco: RetriesExhausted xonos_rate_limited [59] provider.spotify, chiamate al servizio 1; fuori dal blocco: blocco breve aspettato 0.00 s, 6 chiamate col limite di 3 al secondo in 1.00 s
+2026-12-28 17:23:17,186.186 INFO (music-assistant) [xonos.servizi] Servizio xonos_prova non caricato (errore di rete ClientConnectorDNSError), tentativo 1: riprovo fra 10 s
+2026-12-28 17:23:17,186.186 WARNING (music-assistant) [music_assistant] Error loading provider(instance) Il mio servizio: Cannot connect to host accounts.spotify.com:443 ssl:default [No address associated with hostname] (will be retried later)
+Traceback (most recent call last):
+  File "/data/user/0/it.xonos.ma/no_backup/music-assistant-server/2.10.8-13/app/music_assistant/mass.py", line 1104, in _xonos_load_provider
+    await self.load_provider_config(prov_conf)
+  File "xonos_selftest.py", line 367, in load_provider_config
+aiohttp.client_exceptions.ClientConnectorDNSError: Cannot connect to host accounts.spotify.com:443 ssl:default [No address associated with hostname]
+2026-12-28 17:23:27,187.187 INFO (music-assistant) [xonos.servizi] Servizio xonos_prova caricato dopo 1 tentativi falliti
+2026-12-28 17:23:27,224.224 INFO (music-assistant) [xonos.servizi] Servizio xonos_prova non caricato (errore di rete ClientConnectorDNSError), tentativo 1: riprovo fra 10 s
+2026-12-28 17:23:27,224.224 WARNING (music-assistant) [music_assistant] Error loading provider(instance) Il mio servizio: Cannot connect to host accounts.spotify.com:443 ssl:default [No address associated with hostname] (will be retried later)
+Traceback (most recent call last):
+  File "/data/user/0/it.xonos.ma/no_backup/music-assistant-server/2.10.8-13/app/music_assistant/mass.py", line 1104, in _xonos_load_provider
+    await self.load_provider_config(prov_conf)
+  File "xonos_selftest.py", line 367, in load_provider_config
+aiohttp.client_exceptions.ClientConnectorDNSError: Cannot connect to host accounts.spotify.com:443 ssl:default [No address associated with hostname]
+2026-12-28 17:23:27,227.227 INFO (music-assistant) [xonos.servizi] Servizio xonos_prova non caricato (errore di rete ClientConnectorDNSError), tentativo 2: riprovo fra 20 s
+2026-12-28 17:23:27,227.227 WARNING (music-assistant) [music_assistant] Error loading provider(instance) Il mio servizio: Cannot connect to host accounts.spotify.com:443 ssl:default [No address associated with hostname] (will be retried later)
+2026-12-28 17:23:27,227.227 INFO (music-assistant) [xonos.servizi] Servizio xonos_prova non caricato (errore di rete ClientConnectorDNSError), tentativo 3: riprovo fra 40 s
+2026-12-28 17:23:27,227.227 WARNING (music-assistant) [music_assistant] Error loading provider(instance) Il mio servizio: Cannot connect to host accounts.spotify.com:443 ssl:default [No address associated with hostname] (will be retried later)
+2026-12-28 17:23:27,228.228 INFO (music-assistant) [xonos.servizi] Servizio xonos_prova non caricato (errore di rete ClientConnectorDNSError), tentativo 1: riprovo fra 10 s
+2026-12-28 17:23:27,228.228 WARNING (music-assistant) [music_assistant] Error loading provider(instance) Il mio servizio: accesso (will be retried later)
+aiohttp.client_exceptions.ClientConnectorDNSError: Cannot connect to host accounts.spotify.com:443 ssl:default [No address associated with hostname]
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/data/user/0/it.xonos.ma/no_backup/music-assistant-server/2.10.8-13/app/music_assistant/mass.py", line 1104, in _xonos_load_provider
+    await self.load_provider_config(prov_conf)
+  File "xonos_selftest.py", line 367, in load_provider_config
+music_assistant_models.errors.LoginFailed: accesso
+2026-12-28 17:23:27,231.231 INFO (music-assistant) [xonos.servizi] Servizio xonos_prova non caricato (SetupFailedError), tentativo 1: riprovo fra 120 s
+2026-12-28 17:23:27,231.231 WARNING (music-assistant) [music_assistant] Error loading provider(instance) Il mio servizio: finto (will be retried later)
+2026-12-28 17:23:27,231.231 WARNING (music-assistant) [music_assistant] Error loading provider(instance) Il mio servizio: finto
+Traceback (most recent call last):
+  File "/data/user/0/it.xonos.ma/no_backup/music-assistant-server/2.10.8-13/app/music_assistant/mass.py", line 1104, in _xonos_load_provider
+    await self.load_provider_config(prov_conf)
+  File "xonos_selftest.py", line 367, in load_provider_config
+ValueError: finto
+2026-12-28 17:23:27,232.232 WARNING (music-assistant) [music_assistant] Error loading provider(instance) Il mio servizio: [Errno 2] No such file or directory
+Traceback (most recent call last):
+  File "/data/user/0/it.xonos.ma/no_backup/music-assistant-server/2.10.8-13/app/music_assistant/mass.py", line 1104, in _xonos_load_provider
+    await self.load_provider_config(prov_conf)
+  File "xonos_selftest.py", line 367, in load_provider_config
+FileNotFoundError: [Errno 2] No such file or directory
+2026-12-28 17:23:27,233.233 WARNING (music-assistant) [music_assistant] Error loading provider(instance) Il mio servizio: accesso
+aiohttp.client_exceptions.NonHttpUrlClientError: 192.168.1.10:8096
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/data/user/0/it.xonos.ma/no_backup/music-assistant-server/2.10.8-13/app/music_assistant/mass.py", line 1104, in _xonos_load_provider
+    await self.load_provider_config(prov_conf)
+  File "xonos_selftest.py", line 367, in load_provider_config
+music_assistant_models.errors.LoginFailed: accesso
+2026-12-28 17:23:27,234.234 INFO (music-assistant) [xonos.servizi] Servizio xonos_prova non caricato (SetupFailedError), tentativo 1: riprovo fra 120 s
+2026-12-28 17:23:27,235.235 WARNING (music-assistant) [music_assistant] Error loading provider(instance) Il mio servizio: finto (will be retried later)
+TimeoutError
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/data/user/0/it.xonos.ma/no_backup/music-assistant-server/2.10.8-13/app/music_assistant/mass.py", line 1104, in _xonos_load_provider
+    await self.load_provider_config(prov_conf)
+  File "xonos_selftest.py", line 367, in load_provider_config
+music_assistant_models.errors.SetupFailedError: finto
+2026-12-28 17:23:27,239.239 INFO (music-assistant) [xonos.servizi] Servizio xonos_prova non caricato (errore di rete TimeoutError), tentativo 1: riprovo fra 10 s
+2026-12-28 17:23:27,239.239 WARNING (music-assistant) [music_assistant] Error loading provider(instance) Il mio servizio: finto (will be retried later)
+TimeoutError
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/data/user/0/it.xonos.ma/no_backup/music-assistant-server/2.10.8-13/app/music_assistant/mass.py", line 1104, in _xonos_load_provider
+    await self.load_provider_config(prov_conf)
+  File "xonos_selftest.py", line 367, in load_provider_config
+music_assistant_models.errors.SetupFailedError: finto
+2026-12-28 17:23:27,240.240 INFO (music-assistant) [xonos.servizi] Servizio xonos_prova non caricato (errore di rete ClientConnectorDNSError), tentativo 1: riprovo fra 10 s
+2026-12-28 17:23:27,240.240 WARNING (music-assistant) [music_assistant] Error loading provider(instance) Il mio servizio: Cannot connect to host accounts.spotify.com:443 ssl:default [No address associated with hostname] (will be retried later)
+Traceback (most recent call last):
+  File "/data/user/0/it.xonos.ma/no_backup/music-assistant-server/2.10.8-13/app/music_assistant/mass.py", line 1104, in _xonos_load_provider
+    await self.load_provider_config(prov_conf)
+  File "xonos_selftest.py", line 367, in load_provider_config
+aiohttp.client_exceptions.ClientConnectorDNSError: Cannot connect to host accounts.spotify.com:443 ssl:default [No address associated with hostname]
+2026-12-28 17:23:27,241.241 INFO (music-assistant) [xonos.servizi] Servizio xonos_prova non caricato: un brano lo chiede, riprovo subito
+2026-12-28 17:23:27,543.543 INFO (music-assistant) [xonos.servizi] Servizio xonos_prova caricato dopo 1 tentativi falliti
+2026-12-28 17:23:27,543.543 INFO (music-assistant) [xonos.servizi] Servizio xonos_prova caricato dopo 0.3 s di attesa per un brano
+2026-12-28 17:23:27,543.543 INFO (music-assistant) [music_assistant.xonos_prova] Xonos: il servizio xonos_prova--rete è tornato, riprovo library://track/1
+2026-12-28 17:23:27,543.543 INFO (music-assistant) [xonos.servizi] Servizio xonos_prova non caricato (errore di rete ClientConnectorDNSError), tentativo 1: riprovo fra 10 s
+2026-12-28 17:23:27,543.543 WARNING (music-assistant) [music_assistant] Error loading provider(instance) Il mio servizio: Cannot connect to host accounts.spotify.com:443 ssl:default [No address associated with hostname] (will be retried later)
+Traceback (most recent call last):
+  File "/data/user/0/it.xonos.ma/no_backup/music-assistant-server/2.10.8-13/app/music_assistant/mass.py", line 1104, in _xonos_load_provider
+    await self.load_provider_config(prov_conf)
+  File "xonos_selftest.py", line 367, in load_provider_config
+aiohttp.client_exceptions.ClientConnectorDNSError: Cannot connect to host accounts.spotify.com:443 ssl:default [No address associated with hostname]
+2026-12-28 17:23:27,544.544 INFO (music-assistant) [xonos.servizi] Servizio xonos_prova non caricato: un brano lo chiede, riprovo subito
+2026-12-28 17:23:28,046.046 INFO (music-assistant) [xonos.servizi] Servizio xonos_prova caricato dopo 1 tentativi falliti
+2026-12-28 17:23:28,046.046 INFO (music-assistant) [xonos.servizi] Servizio xonos_prova caricato dopo 0.5 s di attesa per un brano
+2026-12-28 17:23:28,046.046 INFO (music-assistant) [music_assistant.xonos_prova] Xonos: il servizio xonos_prova--rete è tornato, riprovo library://track/3
+2026-12-28 17:23:28,046.046 INFO (music-assistant) [xonos.servizi] Servizio xonos_prova caricato dopo 0.5 s di attesa per un brano
+2026-12-28 17:23:28,046.046 INFO (music-assistant) [music_assistant.xonos_prova] Xonos: il servizio xonos_prova--rete è tornato, riprovo library://track/2
+2026-12-28 17:23:28,046.046 INFO (music-assistant) [xonos.servizi] Servizio xonos_prova non caricato (errore di rete ClientConnectorDNSError), tentativo 1: riprovo fra 10 s
+2026-12-28 17:23:28,047.047 WARNING (music-assistant) [music_assistant] Error loading provider(instance) Il mio servizio: Cannot connect to host accounts.spotify.com:443 ssl:default [No address associated with hostname] (will be retried later)
+Traceback (most recent call last):
+  File "/data/user/0/it.xonos.ma/no_backup/music-assistant-server/2.10.8-13/app/music_assistant/mass.py", line 1104, in _xonos_load_provider
+    await self.load_provider_config(prov_conf)
+  File "xonos_selftest.py", line 367, in load_provider_config
+aiohttp.client_exceptions.ClientConnectorDNSError: Cannot connect to host accounts.spotify.com:443 ssl:default [No address associated with hostname]
+2026-12-28 17:23:28,049.049 INFO (music-assistant) [xonos.servizi] Servizio xonos_prova non caricato: un brano lo chiede, riprovo subito
+2026-12-28 17:23:28,049.049 INFO (music-assistant) [xonos.servizi] Servizio xonos_prova non caricato (errore di rete ClientConnectorDNSError), tentativo 2: riprovo fra 20 s
+2026-12-28 17:23:28,050.050 WARNING (music-assistant) [music_assistant] Error loading provider(instance) Il mio servizio: Cannot connect to host accounts.spotify.com:443 ssl:default [No address associated with hostname] (will be retried later)
+2026-12-28 17:23:28,051.051 INFO (music-assistant) [xonos.servizi] Servizio xonos_prova ancora non caricato dopo 0.0 s di attesa per un brano
+2026-12-28 17:23:28,051.051 INFO (music-assistant) [music_assistant.xonos_prova] Xonos: library://track/6 era segnato non disponibile, lo riprovo
+2026-12-28 17:23:28,053.053 INFO (music-assistant) [xonos.servizi] Servizio xonos_prova non caricato (errore di rete ClientConnectorDNSError), tentativo 1: riprovo fra 10 s
+2026-12-28 17:23:28,053.053 WARNING (music-assistant) [music_assistant] Error loading provider(instance) Il mio servizio: Cannot connect to host accounts.spotify.com:443 ssl:default [No address associated with hostname] (will be retried later)
+Traceback (most recent call last):
+  File "/data/user/0/it.xonos.ma/no_backup/music-assistant-server/2.10.8-13/app/music_assistant/mass.py", line 1104, in _xonos_load_provider
+    await self.load_provider_config(prov_conf)
+  File "xonos_selftest.py", line 367, in load_provider_config
+aiohttp.client_exceptions.ClientConnectorDNSError: Cannot connect to host accounts.spotify.com:443 ssl:default [No address associated with hostname]
+2026-12-28 17:23:28,655.655 INFO (music-assistant) [xonos.servizi] La rete è cambiata: riprovo subito il servizio xonos_prova
+2026-12-28 17:23:28,858.858 INFO (music-assistant) [xonos.servizi] Servizio xonos_prova caricato dopo 1 tentativi falliti
+2026-12-28 17:23:28,860.860 INFO (music-assistant) [xonos.servizi] Servizio xonos_prova non caricato (errore di rete ClientConnectorDNSError), tentativo 1: riprovo fra 10 s
+2026-12-28 17:23:28,861.861 INFO (music-assistant) [xonos.servizi] Servizio xonos_prova non caricato (errore di rete ClientConnectorDNSError), tentativo 1: riprovo fra 10 s
+2026-12-28 17:23:28,861.861 WARNING (music-assistant) [music_assistant] Error loading provider(instance) Il mio servizio: Cannot connect to host accounts.spotify.com:443 ssl:default [No address associated with hostname] (will be retried later)
+Traceback (most recent call last):
+  File "/data/user/0/it.xonos.ma/no_backup/music-assistant-server/2.10.8-13/app/music_assistant/mass.py", line 1104, in _xonos_load_provider
+    await self.load_provider_config(prov_conf)
+  File "xonos_selftest.py", line 367, in load_provider_config
+aiohttp.client_exceptions.ClientConnectorDNSError: Cannot connect to host accounts.spotify.com:443 ssl:default [No address associated with hostname]
+2026-12-28 17:23:28,863.863 INFO (music-assistant) [xonos.servizi] Servizio xonos_prova non caricato: un brano lo chiede, riprovo subito
+2026-12-28 17:23:28,863.863 INFO (music-assistant) [xonos.servizi] Servizio xonos_prova caricato dopo 1 tentativi falliti
+2026-12-28 17:23:28,863.863 INFO (music-assistant) [xonos.servizi] Servizio xonos_prova caricato dopo 0.0 s di attesa per un brano
+2026-12-28 17:23:28,863.863 INFO (music-assistant) [music_assistant.xonos_prova] Xonos: tornato un servizio fra xonos_prova--rete, rifaccio il play
+2026-12-28 17:23:28,864.864 INFO (music-assistant) [xonos.servizi] Servizio xonos_prova non caricato (errore di rete ClientConnectorDNSError), tentativo 1: riprovo fra 10 s
+2026-12-28 17:23:28,864.864 WARNING (music-assistant) [music_assistant] Error loading provider(instance) Il mio servizio: Cannot connect to host accounts.spotify.com:443 ssl:default [No address associated with hostname] (will be retried later)
+Traceback (most recent call last):
+  File "/data/user/0/it.xonos.ma/no_backup/music-assistant-server/2.10.8-13/app/music_assistant/mass.py", line 1104, in _xonos_load_provider
+    await self.load_provider_config(prov_conf)
+  File "xonos_selftest.py", line 367, in load_provider_config
+aiohttp.client_exceptions.ClientConnectorDNSError: Cannot connect to host accounts.spotify.com:443 ssl:default [No address associated with hostname]
+2026-12-28 17:23:28,866.866 INFO (music-assistant) [xonos.servizi] Servizio xonos_prova non caricato: un brano lo chiede, riprovo subito
+2026-12-28 17:23:28,867.867 INFO (music-assistant) [xonos.servizi] Servizio xonos_prova caricato dopo 1 tentativi falliti
+2026-12-28 17:23:28,867.867 INFO (music-assistant) [xonos.servizi] Servizio xonos_prova caricato dopo 0.0 s di attesa per un brano
+2026-12-28 17:23:28,868.868 INFO (music-assistant) [music_assistant.xonos_prova] Xonos: tornato un servizio fra xonos_prova--rete, rifaccio il play
+2026-12-28 17:23:28,869.869 INFO (music-assistant) [xonos.servizi] Servizio xonos_prova non caricato (errore di rete ClientConnectorDNSError), tentativo 1: riprovo fra 10 s
+2026-12-28 17:23:28,869.869 WARNING (music-assistant) [music_assistant] Error loading provider(instance) Il mio servizio: Cannot connect to host accounts.spotify.com:443 ssl:default [No address associated with hostname] (will be retried later)
+Traceback (most recent call last):
+  File "/data/user/0/it.xonos.ma/no_backup/music-assistant-server/2.10.8-13/app/music_assistant/mass.py", line 1104, in _xonos_load_provider
+    await self.load_provider_config(prov_conf)
+  File "xonos_selftest.py", line 367, in load_provider_config
+aiohttp.client_exceptions.ClientConnectorDNSError: Cannot connect to host accounts.spotify.com:443 ssl:default [No address associated with hostname]
+2026-12-28 17:23:28,871.871 INFO (music-assistant) [xonos.servizi] Servizio xonos_prova non caricato: un brano lo chiede, riprovo subito
+2026-12-28 17:23:28,871.871 INFO (music-assistant) [xonos.servizi] Servizio xonos_prova non caricato (errore di rete ClientConnectorDNSError), tentativo 2: riprovo fra 20 s
+2026-12-28 17:23:28,872.872 WARNING (music-assistant) [music_assistant] Error loading provider(instance) Il mio servizio: Cannot connect to host accounts.spotify.com:443 ssl:default [No address associated with hostname] (will be retried later)
+2026-12-28 17:23:28,873.873 INFO (music-assistant) [xonos.servizi] Servizio xonos_prova ancora non caricato dopo 0.0 s di attesa per un brano
+2026-12-28 17:23:28,874.874 INFO (music-assistant) [xonos.servizi] Servizio xonos_prova non caricato (errore di rete ClientConnectorDNSError), tentativo 1: riprovo fra 10 s
+2026-12-28 17:23:28,875.875 WARNING (music-assistant) [music_assistant] Error loading provider(instance) Il mio servizio: Cannot connect to host accounts.spotify.com:443 ssl:default [No address associated with hostname] (will be retried later)
+Traceback (most recent call last):
+  File "/data/user/0/it.xonos.ma/no_backup/music-assistant-server/2.10.8-13/app/music_assistant/mass.py", line 1104, in _xonos_load_provider
+    await self.load_provider_config(prov_conf)
+  File "xonos_selftest.py", line 367, in load_provider_config
+aiohttp.client_exceptions.ClientConnectorDNSError: Cannot connect to host accounts.spotify.com:443 ssl:default [No address associated with hostname]
+2026-12-28 17:23:28,881.881 INFO (music-assistant) [xonos.servizi] Servizio xonos_prova non caricato: un brano lo chiede, riprovo subito
+2026-12-28 17:23:29,182.182 INFO (music-assistant) [xonos.servizi] Servizio xonos_prova caricato dopo 1 tentativi falliti
+2026-12-28 17:23:29,184.184 INFO (music-assistant) [xonos.servizi] Servizio xonos_prova caricato dopo 0.3 s di attesa per un brano
+2026-12-28 17:23:29,185.185 INFO (music-assistant) [xonos.servizi] Servizio xonos_prova non caricato (errore di rete ClientConnectorDNSError), tentativo 1: riprovo fra 10 s
+2026-12-28 17:23:29,185.185 WARNING (music-assistant) [music_assistant] Error loading provider(instance) Il mio servizio: Cannot connect to host accounts.spotify.com:443 ssl:default [No address associated with hostname] (will be retried later)
+Traceback (most recent call last):
+  File "/data/user/0/it.xonos.ma/no_backup/music-assistant-server/2.10.8-13/app/music_assistant/mass.py", line 1104, in _xonos_load_provider
+    await self.load_provider_config(prov_conf)
+  File "xonos_selftest.py", line 367, in load_provider_config
+aiohttp.client_exceptions.ClientConnectorDNSError: Cannot connect to host accounts.spotify.com:443 ssl:default [No address associated with hostname]
+2026-12-28 17:23:29,188.188 INFO (music-assistant) [xonos.servizi] Servizio xonos_prova non caricato: un brano lo chiede, riprovo subito
+2026-12-28 17:23:32,189.189 INFO (music-assistant) [xonos.servizi] Servizio xonos_prova ancora non caricato dopo 3.0 s di attesa per un brano
+2026-12-28 17:23:34,190.190 INFO (music-assistant) [xonos.servizi] Servizio xonos_prova caricato dopo 1 tentativi falliti
+2026-12-28 17:23:34,190.190 INFO (music-assistant) [xonos.servizi] Servizio xonos_prova non caricato (errore di rete ClientConnectorDNSError), tentativo 1: riprovo fra 10 s
+2026-12-28 17:23:34,190.190 WARNING (music-assistant) [music_assistant] Error loading provider(instance) Il mio servizio: Cannot connect to host accounts.spotify.com:443 ssl:default [No address associated with hostname] (will be retried later)
+Traceback (most recent call last):
+  File "/data/user/0/it.xonos.ma/no_backup/music-assistant-server/2.10.8-13/app/music_assistant/mass.py", line 1104, in _xonos_load_provider
+    await self.load_provider_config(prov_conf)
+  File "xonos_selftest.py", line 367, in load_provider_config
+aiohttp.client_exceptions.ClientConnectorDNSError: Cannot connect to host accounts.spotify.com:443 ssl:default [No address associated with hostname]
+2026-12-28 17:23:34,191.191 INFO (music-assistant) [xonos.servizi] Servizio xonos_prova non caricato: un brano lo chiede, riprovo subito
+2026-12-28 17:23:34,191.191 INFO (music-assistant) [xonos.servizi] Servizio xonos_prova caricato dopo 1 tentativi falliti
+2026-12-28 17:23:34,191.191 INFO (music-assistant) [xonos.servizi] Servizio xonos_prova caricato dopo 0.0 s di attesa per un brano
+2026-12-28 17:23:34,192.192 INFO (music-assistant) [xonos.selftest] XONOS_SELFTEST servizio-senza-rete ok errore di rete: riprova fra 10.0 s, caricato al tentativo dopo (10.0 s); tre di fila [10.0, 20.0, 40.0], traccia [True, False, False]; LoginFailed con la rete dentro 10.0, SetupFailedError 120.0, ValueError None, file che manca None, indirizzo senza http:// None, limite di un passo del caricamento 120.0, timeout di una chiamata 10.0; play che ricarica: 0.30 s, caricamenti 1; due play insieme: caricamenti 1; senza rete: xonos_service_offline, subito dopo nessun caricamento in più (0.00 s); brano scelto segnato non disponibile: riprovato; il brano dopo: errore di Music Assistant; cambio di rete: caricato in 0.3 s; ricaricato da fuori senza rete: riprova fra 10.0 s; play_media: album: in coda [['11', '12', '13']], fonti ['98', '1'], caricamenti 1; playlist di Music Assistant: in coda [['11', '12', '13']]; album senza rete: xonos_service_offline, caricamenti 1, secondo play 0.00 s; lista col servizio che torna: in coda [['99', '21']] in 0.30 s; lista col caricamento lento: in coda [['99']] dopo 3.00 s; caricamento da un play senza BYPASS_THROTTLER ([False]); 50 righe di Xonos
+2026-12-28 17:23:37,193.193 INFO (music-assistant) [xonos.selftest] XONOS_SELFTEST profilo ok music-assistant 56%, Thread-5 (churn) 8%, MainThread 0% | nessuno (il ciclo ha risposto in 3 ms) | Ciclo di Music Assistant al lavoro in 51% di 87 occhiate: 51% json/encoder.py:iterencode < xonos_selftest.py:busy
+2026-12-28 17:23:39,888.888 INFO (music-assistant) [music_assistant.providers.spotify_connect.soloist] Installed soloist binary 2.1.1.16 (x86_64)
+2026-12-28 17:23:39,890.890 INFO (music-assistant) [xonos.selftest] XONOS_SELFTEST soloist-download ok /data/user/0/it.xonos.ma/files/music-assistant/soloist/soloist {'installed': True, 'sha256': 'd771662421e056884242cc8aefbbb357e8f501e7f369f77f1cb899fe51e94b13', 'etag': '"c55fa67853f91bccff357803f8ca5786"', 'version': '2.1.1.16', 'version_raw': 'soloist 2.1.1.16 build 1798221707 (20261225) (gf827bc67b2) (linux/x86_64)', 'installed_at': 1798478619.8879158, 'build_timestamp': 1798221707.0, 'expires_at': 1805997707.0}
+2026-12-28 17:23:39,924.924 INFO (music-assistant) [xonos.selftest] XONOS_SELFTEST soloist-opzioni ok --help (0): Usage: /data/data/it.xonos.ma/files/music-assistant/soloist/soloist -n <name> [options] |        /data/data/it.xonos.ma/files/music-assistant/soloist/soloist setup-api-key [--data-dir <path>] |        /data/data/it.xonos.ma/files/music-assistant/soloist/soloist ctl <command> [options] |  | Soloist options: |   -h, --help                 Print help message |   -n, --device-name <name>   Device name for Spotify Connect (required) |       --integrator-name <name>  Name of the integration using Soloist (optional) |                              Please specify this name, if applicable. Spotify collects |                              it to understand how Soloist is used and help improve it. |                              ASCII letters, digits, '_', '-', and '.' only |   -D, --data-dir <path>      Persistent data directory (default resolution: |                              $STATE_DIRECTORY if set by systemd, then |                              $XDG_DATA_HOME/soloist, then |                              ~/.local/share/soloist. |                              For systemd: add StateDirectory=soloist |                              to the [Service] section) |   -C, --cache-dir <path>     Cache directory (default resolution: |                              $CACHE_DIRECTORY if set by systemd, then |                              $XDG_CACHE_HOME/soloist, then |                              ~/.cache/soloist. |                              For systemd: add CacheDirectory=soloist |                              to the [Service] section) |   -z, --cache-size <MB>      Max cache size in MB (min 100, 0 = no limit, default: no limit) |   -d, --audio-device <device>  Output device for the active audio driver |                              PipeWire node name/ID (PipeWire only) |       --pipewire-device <device>  Deprecated. Use --audio-device instead |   -e, --exclusive           Request exclusive audio output |   -i, --initial-volume <n>   Initial volume 0-100 (default: 40) |       --volume-passthrough  Report volume changes without changing audio output volume |       --volume-normalization <off|quiet|normal|loud|auto> |                              off: disable normalization |                              quiet/normal/loud: enable at the selected loudness level |                              auto: keep your previous choice (default) |                              Your choice is saved for future runs |   -w, --ws <addr>:<port>     Enable WebSocket API on addr:port (use port 0 |                              for OS-assigned; port file written to <data-dir>/ws.port) |   -k, --api-key <key>        Override the stored API key for this run |   -s, --single-track <uri>   Play a single playable Spotify URI and exit when done |                              Requires Spotify Premium |   -p, --pair                 Authenticate via Connect and exit (run once before |                              --single-track to store credentials) |   -v, --verbose              Show all logs |   -V, --version              Print version and exit |  | API key commands: |   setup-api-key             Read an API key from stdin, save it and exit |  | Run '/data/data/it.xonos.ma/files/music-assistant/soloist/soloist ctl --help' for control commands. |  || ctl --help (0): Usage: /data/data/it.xonos.ma/files/music-assistant/soloist/soloist ctl <command> [options] |  | Status (no login required): |   status             Show soloist daemon status |  | Observe: |   now [--json]       Show current playback |   queue [n]          Show upcoming tracks (default: 10) |   trace              Stream all WS events to stdout |  | Control: |   play [uri]         Resume playback or play a URI |   pause              Pause playback |   next               Skip to next track |   prev               Skip to previous track |   seek <ms>          Seek to position in milliseconds |   volume <0-100>     Set volume level |   shuffle <on|off>   Set shuffle mode |   repeat <off|context|track>  Set repeat mode |   add-to-queue <uri> Add a track to the queue |   activate           Become the active Spotify Connect device |   deactivate         Give up active device status |  | Options: |   -D, --data-dir <path>         Data directory (default: /data/user/0/it.xonos.ma/files/music-assistant/.local/share/soloist) |   -w, --ws <addr>:<port>        Connect to specific address:port (skip ws.addr/ws.port files) |   -h, --help                    Show this help | 
+2026-12-28 17:23:40,029.029 INFO (music-assistant) [xonos.selftest] XONOS_SELFTEST pulseaudio ok unix:/data/user/0/it.xonos.ma/cache/music-assistant/pulse_capture/native
+2026-12-28 17:23:40,030.030 INFO (music-assistant) [music_assistant.helpers.pulse_capture] pulseaudio: D: [pulseaudio] memblock.c: Using shared memfd memory pool with 1024 slots of size 64.0 KiB each, total size is 64.0 MiB, maximum usable slot size is 65472
+2026-12-28 17:23:40,035.035 INFO (music-assistant) [xonos.selftest] XONOS_SELFTEST pipe-sink ok /data/user/0/it.xonos.ma/cache/music-assistant/pulse_capture/xonos_selftest_71b9c654.pcm
+2026-12-28 17:23:40,057.057 INFO (music-assistant) [music_assistant.helpers.pulse_capture] pulseaudio: D: [pulseaudio] protocol-native.c: Negotiated SHM: yes
+2026-12-28 17:23:40,057.057 INFO (music-assistant) [music_assistant.helpers.pulse_capture] pulseaudio: D: [pulseaudio] protocol-native.c: Negotiated SHM type: shared memfd
+2026-12-28 17:23:40,057.057 INFO (music-assistant) [music_assistant.helpers.pulse_capture] pulseaudio: D: [pulseaudio] srbchannel.c: SHM block is 65472 bytes, ringbuffer capacity is 2 * 32712 bytes
+2026-12-28 17:23:40,058.058 INFO (music-assistant) [music_assistant.helpers.pulse_capture] pulseaudio: D: [pulseaudio] protocol-native.c: Enabling srbchannel...
+2026-12-28 17:23:40,060.060 INFO (music-assistant) [music_assistant.helpers.pulse_capture] pulseaudio: D: [pulseaudio] protocol-native.c: Client enabled srbchannel.
+2026-12-28 17:23:40,060.060 INFO (music-assistant) [music_assistant.helpers.pulse_capture] pulseaudio: I: [pulseaudio] protocol-native.c: Requested tlength=2000.00 ms, minreq=20.00 ms
+2026-12-28 17:23:40,061.061 INFO (music-assistant) [music_assistant.helpers.pulse_capture] pulseaudio: I: [pulseaudio] protocol-native.c: Final latency 2011.61 ms = 1960.00 ms + 2*20.00 ms + 11.61 ms
+2026-12-28 17:23:44,083.083 INFO (music-assistant) [xonos.selftest] XONOS_SELFTEST audio-nel-tubo ok 516640 byte in 4 s
+2026-12-28 17:23:44,663.663 INFO (music-assistant) [xonos.selftest] XONOS_SELFTEST pulse-comandi ok per brano (mediana di 5): col socket 5 ms, con pactl in proot 106 ms (socket usato: True)
+2026-12-28 17:23:44,664.664 INFO (music-assistant) [xonos.selftest] XONOS_SELFTEST soloist-brano-dopo ok 8 casi giusti
+2026-12-28 17:23:44,665.665 INFO (music-assistant) [xonos.selftest.soloist] Soloist: parte da capo (controllo del programma 0.00 s; rete Wi-Fi, via IPv6 predefinita sì, DNS della rete 1 IPv4 e 0 IPv6, opzioni del DNS timeout:2 attempts:2 single-request-reopen)
+2026-12-28 17:23:44,963.963 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: parte
+2026-12-28 17:23:44,965.965 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: spotify:track:xonosa su 127.0.0.1:41365
+2026-12-28 17:23:44,979.979 DEBUG (music-assistant) [xonos.selftest.soloist] Connected to the soloist websocket at 127.0.0.1:41365
+2026-12-28 17:23:45,028.028 INFO (music-assistant) [xonos.selftest.soloist] Soloist: avvio in 0.4 s (PulseAudio 0.00 s, processo 0.00 s, collegato e dentro Spotify 0.36 s, il brano suona 0.00 s, posizione e tubo 0.00 s)
+2026-12-28 17:23:45,049.049 INFO (music-assistant) [xonos.selftest.soloist] Soloist: primo audio 0.38 s dopo l'avvio
+2026-12-28 17:23:45,155.155 INFO (music-assistant) [xonos.selftest.soloist] Soloist: dal sink ripartito, primo audio in 0.02 s e primo secondo intero in 0.13 s (silenzio tolto all'inizio 0.00 s)
+2026-12-28 17:23:45,403.403 INFO (music-assistant) [xonos.selftest.soloist] Soloist: in pausa e acceso in 0.00 s, pronto per il prossimo brano
+2026-12-28 17:23:45,404.404 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: comando pause
+2026-12-28 17:23:45,407.407 INFO (music-assistant) [xonos.selftest.soloist] [soloist] Traceback (most recent call last):
+2026-12-28 17:23:45,446.446 INFO (music-assistant) [xonos.selftest.soloist] Soloist: fermato in 0.04 s
+2026-12-28 17:23:45,447.447 INFO (music-assistant) [xonos.selftest.soloist] Soloist: parte da capo (controllo del programma 0.00 s; rete Wi-Fi, via IPv6 predefinita sì, DNS della rete 1 IPv4 e 0 IPv6, opzioni del DNS timeout:2 attempts:2 single-request-reopen)
+2026-12-28 17:23:45,750.750 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: parte
+2026-12-28 17:23:45,753.753 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: spotify:track:xonosb su 127.0.0.1:44949
+2026-12-28 17:23:45,760.760 DEBUG (music-assistant) [xonos.selftest.soloist] Connected to the soloist websocket at 127.0.0.1:44949
+2026-12-28 17:23:45,810.810 INFO (music-assistant) [xonos.selftest.soloist] Soloist: avvio in 0.4 s (PulseAudio 0.00 s, processo 0.00 s, collegato e dentro Spotify 0.36 s, il brano suona 0.00 s, posizione e tubo 0.00 s)
+2026-12-28 17:23:45,837.837 INFO (music-assistant) [xonos.selftest.soloist] Soloist: primo audio 0.39 s dopo l'avvio
+2026-12-28 17:23:45,962.962 INFO (music-assistant) [xonos.selftest.soloist] Soloist: dal sink ripartito, primo audio in 0.03 s e primo secondo intero in 0.15 s (silenzio tolto all'inizio 0.00 s)
+2026-12-28 17:23:47,022.022 INFO (xonos-cpu) [xonos] Processore negli ultimi 60 s: python 22%, pulseaudio 0%, proot[pulseaudio] 0% (34 risvegli/s), python3 1%, app 0%
+2026-12-28 17:23:47,522.522 INFO (music-assistant) [xonos.selftest.soloist] Soloist: in pausa e acceso in 0.00 s, pronto per il prossimo brano
+2026-12-28 17:23:47,523.523 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: comando pause
+2026-12-28 17:23:47,724.724 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: resto 8192
+2026-12-28 17:23:47,745.745 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: comando seek 1000
+2026-12-28 17:23:47,747.747 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: comando play
+2026-12-28 17:23:47,748.748 INFO (music-assistant) [xonos.selftest.soloist] Soloist: dentro la ripresa: +0.00 posizione 1.0 s, +0.00 suona; PulseAudio: nessun flusso; processo 2 risvegli
+2026-12-28 17:23:47,750.750 INFO (music-assistant) [xonos.selftest.soloist] Soloist: ripresa sulla sessione accesa in 0.23 s (pausa di prima 0.20 s, tubo 0.02 s, comando 0.00 s, il brano suona 0.00 s, posizione 0.00 s, sink 0.00 s)
+2026-12-28 17:23:47,782.782 INFO (music-assistant) [xonos.selftest.soloist] Soloist: primo audio 0.26 s dopo l'avvio
+2026-12-28 17:23:47,888.888 INFO (music-assistant) [xonos.selftest.soloist] Soloist: dal sink ripartito, primo audio in 0.03 s e primo secondo intero in 0.14 s (silenzio tolto all'inizio 0.00 s)
+2026-12-28 17:23:47,890.890 INFO (music-assistant) [xonos.selftest.soloist] Soloist: in pausa e acceso in 0.00 s, pronto per il prossimo brano
+2026-12-28 17:23:47,891.891 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: comando pause
+2026-12-28 17:23:48,091.091 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: resto 8192
+2026-12-28 17:23:48,892.892 INFO (music-assistant) [xonos.selftest.soloist] Soloist: in pausa da 1 s senza brani, lo spengo
+2026-12-28 17:23:48,894.894 INFO (music-assistant) [xonos.selftest.soloist] [soloist] Traceback (most recent call last):
+2026-12-28 17:23:48,940.940 INFO (music-assistant) [xonos.selftest.soloist] Soloist: fermato in 0.05 s
+2026-12-28 17:23:50,391.391 INFO (music-assistant) [xonos.selftest.soloist] Soloist: parte da capo (controllo del programma 0.00 s; rete Wi-Fi, via IPv6 predefinita sì, DNS della rete 1 IPv4 e 0 IPv6, opzioni del DNS timeout:2 attempts:2 single-request-reopen)
+2026-12-28 17:23:50,699.699 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: parte
+2026-12-28 17:23:50,702.702 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: spotify:track:xonosshortf su 127.0.0.1:36707
+2026-12-28 17:23:50,705.705 DEBUG (music-assistant) [xonos.selftest.soloist] Connected to the soloist websocket at 127.0.0.1:36707
+2026-12-28 17:23:50,753.753 INFO (music-assistant) [xonos.selftest.soloist] Soloist: avvio in 0.4 s (PulseAudio 0.01 s, processo 0.00 s, collegato e dentro Spotify 0.35 s, il brano suona 0.00 s, posizione e tubo 0.00 s)
+2026-12-28 17:23:50,784.784 INFO (music-assistant) [xonos.selftest.soloist] Soloist: primo audio 0.39 s dopo l'avvio
+2026-12-28 17:23:50,910.910 INFO (music-assistant) [xonos.selftest.soloist] Soloist: dal sink ripartito, primo audio in 0.03 s e primo secondo intero in 0.16 s (silenzio tolto all'inizio 0.00 s)
+2026-12-28 17:23:51,030.030 INFO (xonos-cpu) [xonos] Python al 22% di un core nell'ultimo minuto. Thread in 4 s: music-assistant 2%, ThreadPoolExecutor-0 (2) 0%, xonos-cpu 0%, Thread-1 (_monitor) 0%. Lavori di Music Assistant in corso: nessuno (il ciclo ha risposto in 1 ms). Ciclo di Music Assistant al lavoro in 0% di 205 occhiate. Costo di questa prova: 17 ms di processore
+2026-12-28 17:23:51,677.677 DEBUG (music-assistant) [xonos.selftest.soloist] Engine wandered to spotify:track:xonosautoplay; spotify:track:xonosshortf has ended
+2026-12-28 17:23:51,677.677 DEBUG (music-assistant) [xonos.selftest.soloist] Engine wandered to spotify:track:xonosautoplay; spotify:track:xonosshortf has ended
+2026-12-28 17:23:51,983.983 INFO (music-assistant) [xonos.selftest.soloist] Soloist: fermato in 0.31 s
+2026-12-28 17:23:51,983.983 INFO (music-assistant) [xonos.selftest.soloist] Soloist: brano finito, 2.2 s di audio (atteso 2.5 s) in 1.2 s dal sink ripartito (1.75x)
+2026-12-28 17:23:52,485.485 INFO (music-assistant) [xonos.selftest.soloist] Soloist: parte da capo (controllo del programma 0.00 s; rete Wi-Fi, via IPv6 predefinita sì, DNS della rete 1 IPv4 e 0 IPv6, opzioni del DNS timeout:2 attempts:2 single-request-reopen)
+2026-12-28 17:23:52,801.801 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: parte
+2026-12-28 17:23:52,803.803 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: Spotify Connect su 127.0.0.1:33511
+2026-12-28 17:23:52,850.850 DEBUG (music-assistant) [xonos.selftest.soloist] Connected to the soloist websocket at 127.0.0.1:33511
+2026-12-28 17:23:52,899.899 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: comando play spotify:track:xonosc
+2026-12-28 17:23:52,900.900 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: comando set_shuffle
+2026-12-28 17:23:52,901.901 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: comando set_repeat_track
+2026-12-28 17:23:52,902.902 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: comando set_repeat_context
+2026-12-28 17:23:52,910.910 INFO (music-assistant) [xonos.selftest.soloist] Soloist: dentro l'avvio: +0.00 conferma, +0.00 brano, +0.00 suona, +0.00 posizione 0.0 s; PulseAudio: nessun flusso; processo 5 risvegli
+2026-12-28 17:23:52,912.912 INFO (music-assistant) [xonos.selftest.soloist] Soloist: avvio in 0.4 s (PulseAudio 0.01 s, processo 0.00 s, collegato e dentro Spotify 0.41 s, il brano suona 0.01 s, posizione e tubo 0.00 s)
+2026-12-28 17:23:52,948.948 INFO (music-assistant) [xonos.selftest.soloist] Soloist: primo audio 0.46 s dopo l'avvio
+2026-12-28 17:23:53,075.075 INFO (music-assistant) [xonos.selftest.soloist] Soloist: dal sink ripartito, primo audio in 0.04 s e primo secondo intero in 0.16 s (silenzio tolto all'inizio 0.00 s)
+2026-12-28 17:23:53,313.313 INFO (music-assistant) [xonos.selftest.soloist] Soloist: in pausa e acceso in 0.00 s, pronto per il prossimo brano
+2026-12-28 17:23:53,314.314 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: comando pause
+2026-12-28 17:23:53,515.515 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: resto 8192
+2026-12-28 17:23:53,516.516 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: comando play spotify:track:xonosd
+2026-12-28 17:23:53,536.536 INFO (music-assistant) [xonos.selftest.soloist] Soloist: dentro il salto: +0.00 brano, +0.00 conferma, +0.00 suona, +0.00 posizione 0.0 s; PulseAudio: nessun flusso; processo 3 risvegli
+2026-12-28 17:23:53,537.537 INFO (music-assistant) [xonos.selftest.soloist] Soloist: salto sulla sessione accesa in 0.22 s (pausa di prima 0.20 s, tubo 0.02 s, comando 0.00 s, il brano suona 0.00 s, posizione 0.00 s, sink 0.00 s)
+2026-12-28 17:23:53,573.573 INFO (music-assistant) [xonos.selftest.soloist] Soloist: primo audio 0.26 s dopo l'avvio
+2026-12-28 17:23:53,628.628 INFO (music-assistant) [music_assistant.Music Assistant] Playlist migration completed with 0 errors
+2026-12-28 17:23:53,679.679 INFO (music-assistant) [xonos.selftest.soloist] Soloist: dal sink ripartito, primo audio in 0.04 s e primo secondo intero in 0.14 s (silenzio tolto all'inizio 0.00 s)
+2026-12-28 17:23:55,278.278 INFO (music-assistant) [xonos.selftest.soloist] Soloist: in pausa e acceso in 0.00 s, pronto per il prossimo brano
+2026-12-28 17:23:55,279.279 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: comando pause
+2026-12-28 17:23:55,479.479 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: resto 4096
+2026-12-28 17:23:55,502.502 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: comando seek 1000
+2026-12-28 17:23:55,503.503 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: comando play
+2026-12-28 17:23:55,514.514 INFO (music-assistant) [xonos.selftest.soloist] Soloist: dentro la ripresa: +0.00 posizione 1.0 s, +0.00 suona; PulseAudio: nessun flusso; processo 3 risvegli
+2026-12-28 17:23:55,516.516 INFO (music-assistant) [xonos.selftest.soloist] Soloist: ripresa sulla sessione accesa in 0.24 s (pausa di prima 0.20 s, tubo 0.02 s, comando 0.00 s, il brano suona 0.01 s, posizione 0.00 s, sink 0.00 s)
+2026-12-28 17:23:55,529.529 INFO (music-assistant) [xonos.selftest.soloist] Soloist: primo audio 0.25 s dopo l'avvio
+2026-12-28 17:23:55,637.637 INFO (music-assistant) [xonos.selftest.soloist] Soloist: dal sink ripartito, primo audio in 0.01 s e primo secondo intero in 0.12 s (silenzio tolto all'inizio 0.00 s)
+2026-12-28 17:23:55,640.640 INFO (music-assistant) [xonos.selftest.soloist] Soloist: in pausa e acceso in 0.00 s, pronto per il prossimo brano
+2026-12-28 17:23:55,641.641 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: comando pause
+2026-12-28 17:23:55,842.842 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: resto 8192
+2026-12-28 17:23:55,844.844 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: comando play spotify:track:xonosshorth
+2026-12-28 17:23:55,866.866 INFO (music-assistant) [xonos.selftest.soloist] Soloist: dentro il salto: +0.00 brano, +0.00 conferma, +0.00 suona, +0.00 posizione 0.0 s; PulseAudio: nessun flusso; processo 2 risvegli
+2026-12-28 17:23:55,867.867 INFO (music-assistant) [xonos.selftest.soloist] Soloist: salto sulla sessione accesa in 0.23 s (pausa di prima 0.20 s, tubo 0.02 s, comando 0.00 s, il brano suona 0.00 s, posizione 0.00 s, sink 0.00 s)
+2026-12-28 17:23:55,885.885 INFO (music-assistant) [xonos.selftest.soloist] Soloist: primo audio 0.24 s dopo l'avvio
+2026-12-28 17:23:55,990.990 INFO (music-assistant) [xonos.selftest.soloist] Soloist: dal sink ripartito, primo audio in 0.02 s e primo secondo intero in 0.12 s (silenzio tolto all'inizio 0.00 s)
+2026-12-28 17:23:56,753.753 DEBUG (music-assistant) [xonos.selftest.soloist] Engine wandered to spotify:track:xonosautoplay; spotify:track:xonosshorth has ended
+2026-12-28 17:23:56,753.753 INFO (music-assistant) [xonos.selftest.soloist] Soloist: brano finito, 2.1 s di audio (atteso 2.5 s) in 0.9 s dal sink ripartito (2.40x)
+2026-12-28 17:23:56,755.755 INFO (music-assistant) [xonos.selftest.soloist] Soloist: in pausa e acceso in 0.00 s, pronto per il prossimo brano
+2026-12-28 17:23:56,755.755 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: comando pause
+2026-12-28 17:23:56,956.956 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: resto 8192
+2026-12-28 17:23:57,258.258 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: comando play spotify:track:xonose
+2026-12-28 17:23:57,278.278 INFO (music-assistant) [xonos.selftest.soloist] Soloist: dentro il salto: +0.00 brano, +0.00 suona, +0.00 posizione 0.0 s, +0.00 conferma; PulseAudio: nessun flusso; processo 3 risvegli
+2026-12-28 17:23:57,280.280 INFO (music-assistant) [xonos.selftest.soloist] Soloist: salto sulla sessione accesa in 0.02 s (pausa di prima 0.00 s, tubo 0.02 s, comando 0.00 s, il brano suona 0.00 s, posizione 0.00 s, sink 0.00 s)
+2026-12-28 17:23:57,304.304 INFO (music-assistant) [xonos.selftest.soloist] Soloist: primo audio 0.05 s dopo l'avvio
+2026-12-28 17:23:57,431.431 INFO (music-assistant) [xonos.selftest.soloist] Soloist: dal sink ripartito, primo audio in 0.03 s e primo secondo intero in 0.15 s (silenzio tolto all'inizio 0.00 s)
+2026-12-28 17:23:57,434.434 INFO (music-assistant) [xonos.selftest.soloist] Soloist: in pausa e acceso in 0.00 s, pronto per il prossimo brano
+2026-12-28 17:23:57,435.435 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: comando pause
+2026-12-28 17:23:57,437.437 INFO (music-assistant) [xonos.selftest.soloist] [soloist] Traceback (most recent call last):
+2026-12-28 17:23:57,474.474 INFO (music-assistant) [xonos.selftest.soloist] Soloist: fermato in 0.04 s
+2026-12-28 17:23:57,475.475 INFO (music-assistant) [xonos.selftest.soloist] Soloist: parte da capo (controllo del programma 0.00 s; rete Wi-Fi, via IPv6 predefinita sì, DNS della rete 1 IPv4 e 0 IPv6, opzioni del DNS timeout:2 attempts:2 single-request-reopen)
+2026-12-28 17:23:57,788.788 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: parte
+2026-12-28 17:23:57,790.790 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: Spotify Connect su 127.0.0.1:36453
+2026-12-28 17:23:57,839.839 DEBUG (music-assistant) [xonos.selftest.soloist] Connected to the soloist websocket at 127.0.0.1:36453
+2026-12-28 17:23:57,888.888 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: comando play spotify:track:xonosshortf
+2026-12-28 17:23:57,889.889 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: comando set_shuffle
+2026-12-28 17:23:57,890.890 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: comando set_repeat_track
+2026-12-28 17:23:57,891.891 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: comando set_repeat_context
+2026-12-28 17:23:57,899.899 INFO (music-assistant) [xonos.selftest.soloist] Soloist: dentro l'avvio: +0.00 conferma, +0.00 brano, +0.00 suona, +0.00 posizione 0.0 s; PulseAudio: nessun flusso; processo 5 risvegli
+2026-12-28 17:23:57,901.901 INFO (music-assistant) [xonos.selftest.soloist] Soloist: avvio in 0.4 s (PulseAudio 0.01 s, processo 0.00 s, collegato e dentro Spotify 0.41 s, il brano suona 0.01 s, posizione e tubo 0.00 s)
+2026-12-28 17:23:57,937.937 INFO (music-assistant) [xonos.selftest.soloist] Soloist: primo audio 0.46 s dopo l'avvio
+2026-12-28 17:23:58,022.022 INFO (music-assistant) [xonos.selftest.soloist] Soloist: dal sink ripartito, primo audio in 0.04 s e primo secondo intero in 0.12 s (silenzio tolto all'inizio 0.00 s)
+2026-12-28 17:23:58,810.810 INFO (music-assistant) [xonos.selftest.soloist] Soloist: brano finito, 2.1 s di audio (atteso 2.5 s) in 0.9 s dal sink ripartito (2.35x)
+2026-12-28 17:23:58,812.812 INFO (music-assistant) [xonos.selftest.soloist] Soloist: in pausa e acceso in 0.00 s, pronto per il prossimo brano
+2026-12-28 17:23:59,314.314 INFO (music-assistant) [xonos.selftest.soloist] [soloist] Traceback (most recent call last):
+2026-12-28 17:23:59,353.353 INFO (music-assistant) [xonos.selftest.soloist] Soloist: fermato in 0.04 s
+2026-12-28 17:23:59,354.354 INFO (music-assistant) [xonos.selftest.soloist] Soloist: parte da capo (controllo del programma 0.00 s; rete Wi-Fi, via IPv6 predefinita sì, DNS della rete 1 IPv4 e 0 IPv6, opzioni del DNS timeout:2 attempts:2 single-request-reopen)
+2026-12-28 17:23:59,672.672 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: parte
+2026-12-28 17:23:59,674.674 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: Spotify Connect su 127.0.0.1:37277
+2026-12-28 17:23:59,718.718 DEBUG (music-assistant) [xonos.selftest.soloist] Connected to the soloist websocket at 127.0.0.1:37277
+2026-12-28 17:23:59,767.767 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: comando play spotify:track:xonosg
+2026-12-28 17:24:01,273.273 INFO (music-assistant) [xonos.selftest.soloist] Soloist: dentro l'avvio: +0.00 conferma, +1.51 brano, +1.51 suona, +1.51 posizione 0.0 s; PulseAudio: nessun flusso; processo 157 risvegli
+2026-12-28 17:24:01,274.274 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: comando set_shuffle
+2026-12-28 17:24:01,276.276 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: comando set_repeat_track
+2026-12-28 17:24:01,278.278 INFO (music-assistant) [xonos.selftest.soloist] Soloist: avvio in 1.9 s (PulseAudio 0.00 s, processo 0.00 s, collegato e dentro Spotify 0.41 s, il brano suona 1.51 s, posizione e tubo 0.00 s)
+2026-12-28 17:24:01,278.278 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: comando set_repeat_context
+2026-12-28 17:24:01,294.294 INFO (music-assistant) [xonos.selftest.soloist] Soloist: primo audio 1.94 s dopo l'avvio
+2026-12-28 17:24:01,445.445 INFO (music-assistant) [xonos.selftest.soloist] Soloist: dal sink ripartito, primo audio in 0.02 s e primo secondo intero in 0.17 s (silenzio tolto all'inizio 0.00 s)
+2026-12-28 17:24:01,452.452 INFO (music-assistant) [xonos.selftest.soloist] Soloist: in pausa e acceso in 0.00 s, pronto per il prossimo brano
+2026-12-28 17:24:01,452.452 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: comando pause
+2026-12-28 17:24:01,654.654 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: resto 8192
+2026-12-28 17:24:01,656.656 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: comando play spotify:track:xonosj
+2026-12-28 17:24:01,753.753 INFO (music-assistant) [xonos.selftest.soloist] Soloist: dentro il salto (non riuscito): +0.00 conferma; PulseAudio: nessun flusso; processo 14 risvegli
+2026-12-28 17:24:01,761.761 INFO (music-assistant) [xonos.selftest.soloist] [soloist] Traceback (most recent call last):
+2026-12-28 17:24:01,841.841 INFO (music-assistant) [xonos.selftest.soloist] Soloist: fermato in 0.09 s
+2026-12-28 17:24:01,842.842 INFO (music-assistant) [xonos.selftest.soloist] Soloist: parte da capo (controllo del programma 0.00 s; rete Wi-Fi, via IPv6 predefinita sì, DNS della rete 1 IPv4 e 0 IPv6, opzioni del DNS timeout:2 attempts:2 single-request-reopen)
+2026-12-28 17:24:02,404.404 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: parte
+2026-12-28 17:24:02,406.406 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: Spotify Connect su 127.0.0.1:36213
+2026-12-28 17:24:02,418.418 DEBUG (music-assistant) [xonos.selftest.soloist] Connected to the soloist websocket at 127.0.0.1:36213
+2026-12-28 17:24:02,468.468 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: comando play spotify:track:xonosk
+2026-12-28 17:24:02,469.469 INFO (music-assistant) [xonos.selftest.soloist] Soloist: dentro l'avvio: +0.00 brano, +0.00 suona, +0.00 posizione 0.0 s, +0.00 conferma; PulseAudio: nessun flusso; processo 2 risvegli
+2026-12-28 17:24:02,471.471 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: comando set_shuffle
+2026-12-28 17:24:02,471.471 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: comando set_repeat_track
+2026-12-28 17:24:02,473.473 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: comando set_repeat_context
+2026-12-28 17:24:02,473.473 INFO (music-assistant) [xonos.selftest.soloist] Soloist: avvio in 0.6 s (PulseAudio 0.01 s, processo 0.00 s, collegato e dentro Spotify 0.61 s, il brano suona 0.00 s, posizione e tubo 0.00 s)
+2026-12-28 17:24:02,510.510 INFO (music-assistant) [xonos.selftest.soloist] Soloist: primo audio 0.67 s dopo l'avvio
+2026-12-28 17:24:02,622.622 INFO (music-assistant) [xonos.selftest.soloist] Soloist: dal sink ripartito, primo audio in 0.04 s e primo secondo intero in 0.15 s (silenzio tolto all'inizio 0.00 s)
+2026-12-28 17:24:02,624.624 INFO (music-assistant) [xonos.selftest.soloist] Soloist: in pausa e acceso in 0.00 s, pronto per il prossimo brano
+2026-12-28 17:24:02,625.625 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: comando pause
+2026-12-28 17:24:02,825.825 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: resto 8192
+2026-12-28 17:24:02,827.827 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: comando play spotify:track:xonosm
+2026-12-28 17:24:04,627.627 INFO (music-assistant) [xonos.selftest.soloist] Soloist: dentro il salto (non riuscito): +0.00 conferma; PulseAudio: nessun flusso; processo 184 risvegli
+2026-12-28 17:24:04,627.627 INFO (music-assistant) [xonos.selftest.soloist] Soloist: salto sulla sessione accesa non riuscito (Spotify Soloist did not start the asked item in time), riparte da capo
+2026-12-28 17:24:04,630.630 INFO (music-assistant) [xonos.selftest.soloist] [soloist] Traceback (most recent call last):
+2026-12-28 17:24:04,669.669 INFO (music-assistant) [xonos.selftest.soloist] Soloist: fermato in 0.04 s
+2026-12-28 17:24:04,669.669 INFO (music-assistant) [xonos.selftest.soloist] Soloist: parte da capo (controllo del programma 0.00 s; rete Wi-Fi, via IPv6 predefinita sì, DNS della rete 1 IPv4 e 0 IPv6, opzioni del DNS timeout:2 attempts:2 single-request-reopen)
+2026-12-28 17:24:05,000.000 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: parte
+2026-12-28 17:24:05,002.002 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: Spotify Connect su 127.0.0.1:45001
+2026-12-28 17:24:05,033.033 DEBUG (music-assistant) [xonos.selftest.soloist] Connected to the soloist websocket at 127.0.0.1:45001
+2026-12-28 17:24:05,082.082 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: comando play spotify:track:xonosm
+2026-12-28 17:24:05,083.083 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: comando set_shuffle
+2026-12-28 17:24:05,084.084 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: comando set_repeat_track
+2026-12-28 17:24:05,085.085 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: comando set_repeat_context
+2026-12-28 17:24:05,093.093 INFO (music-assistant) [xonos.selftest.soloist] Soloist: dentro l'avvio: +0.00 conferma, +0.00 brano, +0.00 suona, +0.00 posizione 0.0 s; PulseAudio: nessun flusso; processo 6 risvegli
+2026-12-28 17:24:05,095.095 INFO (music-assistant) [xonos.selftest.soloist] Soloist: avvio in 0.4 s (PulseAudio 0.00 s, processo 0.00 s, collegato e dentro Spotify 0.40 s, il brano suona 0.01 s, posizione e tubo 0.00 s)
+2026-12-28 17:24:05,107.107 INFO (music-assistant) [xonos.selftest.soloist] Soloist: primo audio 0.44 s dopo l'avvio
+2026-12-28 17:24:05,213.213 INFO (music-assistant) [xonos.selftest.soloist] Soloist: dal sink ripartito, primo audio in 0.01 s e primo secondo intero in 0.12 s (silenzio tolto all'inizio 0.00 s)
+2026-12-28 17:24:05,216.216 INFO (music-assistant) [xonos.selftest.soloist] Soloist: in pausa e acceso in 0.00 s, pronto per il prossimo brano
+2026-12-28 17:24:05,217.217 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: comando pause
+2026-12-28 17:24:05,220.220 INFO (music-assistant) [xonos.selftest.soloist] [soloist] Traceback (most recent call last):
+2026-12-28 17:24:05,259.259 INFO (music-assistant) [xonos.selftest.soloist] Soloist: fermato in 0.04 s
+2026-12-28 17:24:05,260.260 INFO (music-assistant) [xonos.selftest.soloist] Soloist: parte da capo (controllo del programma 0.00 s; rete Wi-Fi, via IPv6 predefinita sì, DNS della rete 1 IPv4 e 0 IPv6, opzioni del DNS timeout:2 attempts:2 single-request-reopen)
+2026-12-28 17:24:05,566.566 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: parte
+2026-12-28 17:24:05,569.569 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: Spotify Connect su 127.0.0.1:45135
+2026-12-28 17:24:05,573.573 DEBUG (music-assistant) [xonos.selftest.soloist] Connected to the soloist websocket at 127.0.0.1:45135
+2026-12-28 17:24:05,622.622 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: comando play spotify:track:xonosn
+2026-12-28 17:24:05,624.624 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: comando set_shuffle
+2026-12-28 17:24:05,625.625 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: comando set_repeat_track
+2026-12-28 17:24:05,625.625 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: comando set_repeat_context
+2026-12-28 17:24:05,634.634 INFO (music-assistant) [xonos.selftest.soloist] Soloist: dentro l'avvio: +0.00 conferma, +0.00 brano, +0.00 suona, +0.00 posizione 0.0 s; PulseAudio: nessun flusso; processo 7 risvegli
+2026-12-28 17:24:05,635.635 INFO (music-assistant) [xonos.selftest.soloist] Soloist: avvio in 0.4 s (PulseAudio 0.00 s, processo 0.00 s, collegato e dentro Spotify 0.36 s, il brano suona 0.01 s, posizione e tubo 0.00 s)
+2026-12-28 17:24:05,673.673 INFO (music-assistant) [xonos.selftest.soloist] Soloist: primo audio 0.41 s dopo l'avvio
+2026-12-28 17:24:05,782.782 INFO (music-assistant) [xonos.selftest.soloist] Soloist: dal sink ripartito, primo audio in 0.04 s e primo secondo intero in 0.15 s (silenzio tolto all'inizio 0.00 s)
+2026-12-28 17:24:05,784.784 INFO (music-assistant) [xonos.selftest.soloist] Soloist: in pausa e acceso in 0.00 s, pronto per il prossimo brano
+2026-12-28 17:24:05,785.785 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: comando pause
+2026-12-28 17:24:05,786.786 INFO (music-assistant) [xonos.selftest.soloist] Soloist: riprovo il salto sulla sessione accesa
+2026-12-28 17:24:05,986.986 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: resto 8192
+2026-12-28 17:24:05,989.989 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: comando play spotify:track:xonoso
+2026-12-28 17:24:07,788.788 INFO (music-assistant) [xonos.selftest.soloist] Soloist: dentro il salto (non riuscito): +0.00 conferma; PulseAudio: nessun flusso; processo 196 risvegli
+2026-12-28 17:24:07,788.788 INFO (music-assistant) [xonos.selftest.soloist] Soloist: salto sulla sessione accesa non riuscito (Spotify Soloist did not start the asked item in time), riparte da capo
+2026-12-28 17:24:07,792.792 INFO (music-assistant) [xonos.selftest.soloist] [soloist] Traceback (most recent call last):
+2026-12-28 17:24:07,831.831 INFO (music-assistant) [xonos.selftest.soloist] Soloist: fermato in 0.04 s
+2026-12-28 17:24:07,832.832 INFO (music-assistant) [xonos.selftest.soloist] Soloist: parte da capo (controllo del programma 0.00 s; rete Wi-Fi, via IPv6 predefinita sì, DNS della rete 1 IPv4 e 0 IPv6, opzioni del DNS timeout:2 attempts:2 single-request-reopen)
+2026-12-28 17:24:08,150.150 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: parte
+2026-12-28 17:24:08,152.152 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: Spotify Connect su 127.0.0.1:40039
+2026-12-28 17:24:08,197.197 DEBUG (music-assistant) [xonos.selftest.soloist] Connected to the soloist websocket at 127.0.0.1:40039
+2026-12-28 17:24:08,245.245 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: comando play spotify:track:xonoso
+2026-12-28 17:24:08,247.247 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: comando set_shuffle
+2026-12-28 17:24:08,247.247 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: comando set_repeat_track
+2026-12-28 17:24:08,248.248 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: comando set_repeat_context
+2026-12-28 17:24:08,257.257 INFO (music-assistant) [xonos.selftest.soloist] Soloist: dentro l'avvio: +0.00 conferma, +0.00 brano, +0.00 suona, +0.00 posizione 0.0 s; PulseAudio: nessun flusso; processo 7 risvegli
+2026-12-28 17:24:08,259.259 INFO (music-assistant) [xonos.selftest.soloist] Soloist: avvio in 0.4 s (PulseAudio 0.00 s, processo 0.00 s, collegato e dentro Spotify 0.41 s, il brano suona 0.01 s, posizione e tubo 0.00 s)
+2026-12-28 17:24:08,259.259 WARNING (music-assistant) [xonos.selftest.soloist] Soloist: salto sulla sessione accesa non riesce, per 0 minuti si riparte da capo
+2026-12-28 17:24:08,297.297 INFO (music-assistant) [xonos.selftest.soloist] Soloist: primo audio 0.46 s dopo l'avvio
+2026-12-28 17:24:08,423.423 INFO (music-assistant) [xonos.selftest.soloist] Soloist: dal sink ripartito, primo audio in 0.04 s e primo secondo intero in 0.17 s (silenzio tolto all'inizio 0.00 s)
+2026-12-28 17:24:08,426.426 INFO (music-assistant) [xonos.selftest.soloist] Soloist: in pausa e acceso in 0.00 s, pronto per il prossimo brano
+2026-12-28 17:24:08,427.427 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: comando pause
+2026-12-28 17:24:08,429.429 INFO (music-assistant) [xonos.selftest.soloist] [soloist] Traceback (most recent call last):
+2026-12-28 17:24:08,468.468 INFO (music-assistant) [xonos.selftest.soloist] Soloist: fermato in 0.04 s
+2026-12-28 17:24:08,468.468 INFO (music-assistant) [xonos.selftest.soloist] Soloist: parte da capo (controllo del programma 0.00 s; rete Wi-Fi, via IPv6 predefinita sì, DNS della rete 1 IPv4 e 0 IPv6, opzioni del DNS timeout:2 attempts:2 single-request-reopen)
+2026-12-28 17:24:08,769.769 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: parte
+2026-12-28 17:24:08,771.771 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: Spotify Connect su 127.0.0.1:43477
+2026-12-28 17:24:08,784.784 DEBUG (music-assistant) [xonos.selftest.soloist] Connected to the soloist websocket at 127.0.0.1:43477
+2026-12-28 17:24:09,979.979 INFO (music-assistant) [xonos.selftest.soloist] [soloist] Traceback (most recent call last):
+2026-12-28 17:24:10,019.019 INFO (music-assistant) [xonos.selftest.soloist] Soloist: fermato in 0.04 s
+2026-12-28 17:24:10,019.019 INFO (music-assistant) [xonos.selftest.soloist] Soloist: in modalità Spotify Connect non parte (Spotify could not connect and sign in), provo un processo per brano
+2026-12-28 17:24:10,029.029 INFO (music-assistant) [music_assistant.helpers.pulse_capture] PulseAudio: più di 1200 righe in un minuto, da qui solo quelle di livello info
+2026-12-28 17:24:10,335.335 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: parte
+2026-12-28 17:24:10,337.337 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: spotify:track:xonosp su 127.0.0.1:33891
+2026-12-28 17:24:10,389.389 DEBUG (music-assistant) [xonos.selftest.soloist] Connected to the soloist websocket at 127.0.0.1:33891
+2026-12-28 17:24:10,437.437 INFO (music-assistant) [xonos.selftest.soloist] Soloist: avvio in 0.4 s (PulseAudio 0.01 s, processo 0.00 s, collegato e dentro Spotify 0.41 s, il brano suona 0.00 s, posizione e tubo 0.00 s)
+2026-12-28 17:24:10,437.437 WARNING (music-assistant) [xonos.selftest.soloist] Soloist: in modalità Spotify Connect non parte (Spotify could not connect and sign in); per 30 minuti un processo per brano
+2026-12-28 17:24:10,484.484 INFO (music-assistant) [xonos.selftest.soloist] Soloist: primo audio 0.46 s dopo l'avvio
+2026-12-28 17:24:10,611.611 INFO (music-assistant) [xonos.selftest.soloist] Soloist: dal sink ripartito, primo audio in 0.05 s e primo secondo intero in 0.17 s (silenzio tolto all'inizio 0.00 s)
+2026-12-28 17:24:10,614.614 INFO (music-assistant) [xonos.selftest.soloist] Soloist: in pausa e acceso in 0.00 s, pronto per il prossimo brano
+2026-12-28 17:24:10,615.615 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: comando pause
+2026-12-28 17:24:10,617.617 INFO (music-assistant) [xonos.selftest.soloist] [soloist] Traceback (most recent call last):
+2026-12-28 17:24:10,656.656 INFO (music-assistant) [xonos.selftest.soloist] Soloist: fermato in 0.04 s
+2026-12-28 17:24:10,657.657 INFO (music-assistant) [xonos.selftest.soloist] Soloist: parte da capo (controllo del programma 0.00 s; rete Wi-Fi, via IPv6 predefinita sì, DNS della rete 1 IPv4 e 0 IPv6, opzioni del DNS timeout:2 attempts:2 single-request-reopen)
+2026-12-28 17:24:10,955.955 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: parte
+2026-12-28 17:24:10,957.957 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: spotify:track:xonosq su 127.0.0.1:42489
+2026-12-28 17:24:10,970.970 DEBUG (music-assistant) [xonos.selftest.soloist] Connected to the soloist websocket at 127.0.0.1:42489
+2026-12-28 17:24:11,019.019 INFO (music-assistant) [xonos.selftest.soloist] Soloist: avvio in 0.4 s (PulseAudio 0.00 s, processo 0.00 s, collegato e dentro Spotify 0.35 s, il brano suona 0.00 s, posizione e tubo 0.00 s)
+2026-12-28 17:24:11,039.039 INFO (music-assistant) [xonos.selftest.soloist] Soloist: primo audio 0.38 s dopo l'avvio
+2026-12-28 17:24:11,166.166 INFO (music-assistant) [xonos.selftest.soloist] Soloist: dal sink ripartito, primo audio in 0.02 s e primo secondo intero in 0.15 s (silenzio tolto all'inizio 0.00 s)
+2026-12-28 17:24:11,170.170 INFO (music-assistant) [xonos.selftest.soloist] Soloist: in pausa e acceso in 0.00 s, pronto per il prossimo brano
+2026-12-28 17:24:11,170.170 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: comando pause
+2026-12-28 17:24:11,172.172 INFO (music-assistant) [xonos.selftest.soloist] [soloist] Traceback (most recent call last):
+2026-12-28 17:24:11,219.219 INFO (music-assistant) [xonos.selftest.soloist] Soloist: fermato in 0.05 s
+2026-12-28 17:24:11,220.220 INFO (music-assistant) [xonos.selftest.soloist] Soloist: parte da capo (controllo del programma 0.00 s; rete Wi-Fi, via IPv6 predefinita sì, DNS della rete 1 IPv4 e 0 IPv6, opzioni del DNS timeout:2 attempts:2 single-request-reopen)
+2026-12-28 17:24:11,541.541 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: parte
+2026-12-28 17:24:11,543.543 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: Spotify Connect su 127.0.0.1:42231
+2026-12-28 17:24:11,584.584 DEBUG (music-assistant) [xonos.selftest.soloist] Connected to the soloist websocket at 127.0.0.1:42231
+2026-12-28 17:24:11,633.633 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: comando play spotify:track:xonospre1
+2026-12-28 17:24:12,234.234 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: comando set_shuffle
+2026-12-28 17:24:12,235.235 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: comando set_repeat_track
+2026-12-28 17:24:12,235.235 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: comando set_repeat_context
+2026-12-28 17:24:12,242.242 INFO (music-assistant) [xonos.selftest.soloist] Soloist: dentro l'avvio: +0.00 conferma, +0.60 brano, +0.60 suona, +0.60 posizione 0.0 s; PulseAudio: nessun flusso; processo 64 risvegli
+2026-12-28 17:24:12,244.244 INFO (music-assistant) [xonos.selftest.soloist] Soloist: avvio in 1.0 s (PulseAudio 0.00 s, processo 0.00 s, collegato e dentro Spotify 0.41 s, il brano suona 0.61 s, posizione e tubo 0.00 s)
+2026-12-28 17:24:12,266.266 INFO (music-assistant) [xonos.selftest.soloist] Soloist: primo audio 1.05 s dopo l'avvio
+2026-12-28 17:24:12,373.373 INFO (music-assistant) [xonos.selftest.soloist] Soloist: dal sink ripartito, primo audio in 0.02 s e primo secondo intero in 0.13 s (silenzio tolto all'inizio 0.00 s)
+2026-12-28 17:24:12,546.546 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: comando get_queue
+2026-12-28 17:24:12,546.546 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: comando add_to_queue spotify:track:xonospre2
+2026-12-28 17:24:12,547.547 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: comando get_queue
+2026-12-28 17:24:12,547.547 INFO (music-assistant) [xonos.selftest.soloist] Soloist: il brano dopo è nella coda di Soloist (precarico in 0.00 s)
+2026-12-28 17:24:13,971.971 INFO (music-assistant) [xonos.selftest.soloist] Soloist: in pausa e acceso in 0.00 s, pronto per il prossimo brano
+2026-12-28 17:24:13,972.972 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: comando pause
+2026-12-28 17:24:14,173.173 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: resto 4096
+2026-12-28 17:24:14,175.175 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: comando skip_next
+2026-12-28 17:24:14,175.175 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: avanti al brano in coda (già caricato)
+2026-12-28 17:24:14,228.228 INFO (music-assistant) [xonos.selftest.soloist] Soloist: dentro l'avanti col brano in coda: +0.00 conferma, +0.05 brano, +0.05 suona, +0.05 posizione 0.0 s; PulseAudio: nessun flusso; processo 8 risvegli
+2026-12-28 17:24:14,230.230 INFO (music-assistant) [xonos.selftest.soloist] Soloist: avanti col brano in coda (precaricato) in 0.26 s (pausa di prima 0.20 s, tubo 0.02 s, comando 0.03 s, il brano suona 0.00 s, posizione 0.00 s, sink 0.00 s)
+2026-12-28 17:24:14,274.274 INFO (music-assistant) [xonos.selftest.soloist] Soloist: primo audio 0.30 s dopo l'avvio
+2026-12-28 17:24:14,379.379 INFO (music-assistant) [xonos.selftest.soloist] Soloist: dal sink ripartito, primo audio in 0.04 s e primo secondo intero in 0.15 s (silenzio tolto all'inizio 0.00 s)
+2026-12-28 17:24:14,531.531 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: comando get_queue
+2026-12-28 17:24:14,533.533 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: comando add_to_queue spotify:track:xonospre3
+2026-12-28 17:24:14,533.533 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: comando get_queue
+2026-12-28 17:24:14,533.533 INFO (music-assistant) [xonos.selftest.soloist] Soloist: il brano dopo è nella coda di Soloist (precarico in 0.00 s)
+2026-12-28 17:24:15,968.968 INFO (music-assistant) [xonos.selftest.soloist] Soloist: in pausa e acceso in 0.00 s, pronto per il prossimo brano
+2026-12-28 17:24:15,969.969 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: comando pause
+2026-12-28 17:24:16,169.169 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: resto 4096
+2026-12-28 17:24:16,171.171 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: comando play spotify:track:xonospre4
+2026-12-28 17:24:16,779.779 INFO (music-assistant) [xonos.selftest.soloist] Soloist: dentro il salto: +0.00 conferma, +0.60 brano, +0.60 suona, +0.60 posizione 0.0 s; PulseAudio: nessun flusso; processo 65 risvegli
+2026-12-28 17:24:16,780.780 INFO (music-assistant) [xonos.selftest.soloist] Soloist: salto sulla sessione accesa in 0.81 s (pausa di prima 0.20 s, tubo 0.02 s, comando 0.00 s, il brano suona 0.59 s, posizione 0.00 s, sink 0.00 s)
+2026-12-28 17:24:16,826.826 INFO (music-assistant) [xonos.selftest.soloist] Soloist: primo audio 0.86 s dopo l'avvio
+2026-12-28 17:24:16,933.933 INFO (music-assistant) [xonos.selftest.soloist] Soloist: dal sink ripartito, primo audio in 0.05 s e primo secondo intero in 0.15 s (silenzio tolto all'inizio 0.00 s)
+2026-12-28 17:24:16,936.936 INFO (music-assistant) [xonos.selftest.soloist] Soloist: in pausa e acceso in 0.00 s, pronto per il prossimo brano
+2026-12-28 17:24:16,937.937 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: comando pause
+2026-12-28 17:24:17,138.138 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: resto 8192
+2026-12-28 17:24:17,139.139 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: comando play spotify:track:xonosshortpre5
+2026-12-28 17:24:17,747.747 INFO (music-assistant) [xonos.selftest.soloist] Soloist: dentro il salto: +0.00 conferma, +0.60 brano, +0.60 suona, +0.60 posizione 0.0 s; PulseAudio: nessun flusso; processo 67 risvegli
+2026-12-28 17:24:17,750.750 INFO (music-assistant) [xonos.selftest.soloist] Soloist: salto sulla sessione accesa in 0.81 s (pausa di prima 0.20 s, tubo 0.02 s, comando 0.00 s, il brano suona 0.59 s, posizione 0.00 s, sink 0.00 s)
+2026-12-28 17:24:17,802.802 INFO (music-assistant) [xonos.selftest.soloist] Soloist: primo audio 0.86 s dopo l'avvio
+2026-12-28 17:24:17,910.910 INFO (music-assistant) [xonos.selftest.soloist] Soloist: dal sink ripartito, primo audio in 0.05 s e primo secondo intero in 0.16 s (silenzio tolto all'inizio 0.00 s)
+2026-12-28 17:24:18,051.051 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: comando get_queue
+2026-12-28 17:24:18,051.051 INFO (music-assistant) [xonos.selftest.soloist] Soloist: nella coda di Soloist c'è già un brano che non è il dopo di Music Assistant (rimasto da prima): niente precarico finché Soloist non lo passa
+2026-12-28 17:24:18,671.671 DEBUG (music-assistant) [xonos.selftest.soloist] Engine wandered to spotify:track:xonospre3; spotify:track:xonosshortpre5 has ended
+2026-12-28 17:24:18,672.672 DEBUG (music-assistant) [xonos.selftest.soloist] Engine wandered to spotify:track:xonospre3; spotify:track:xonosshortpre5 has ended
+2026-12-28 17:24:18,672.672 INFO (music-assistant) [xonos.selftest.soloist] Soloist: brano finito, 2.1 s di audio (atteso 2.5 s) in 0.9 s dal sink ripartito (2.31x)
+2026-12-28 17:24:18,673.673 INFO (music-assistant) [xonos.selftest.soloist] Soloist: in pausa e acceso in 0.00 s, pronto per il prossimo brano
+2026-12-28 17:24:18,674.674 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: comando pause
+2026-12-28 17:24:18,875.875 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: resto 8192
+2026-12-28 17:24:18,976.976 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: comando play spotify:track:xonospre6
+2026-12-28 17:24:19,584.584 INFO (music-assistant) [xonos.selftest.soloist] Soloist: dentro il salto: +0.00 conferma, +0.60 brano, +0.60 suona, +0.60 posizione 0.0 s; PulseAudio: nessun flusso; processo 69 risvegli
+2026-12-28 17:24:19,585.585 INFO (music-assistant) [xonos.selftest.soloist] Soloist: salto sulla sessione accesa in 0.61 s (pausa di prima 0.00 s, tubo 0.02 s, comando 0.00 s, il brano suona 0.59 s, posizione 0.00 s, sink 0.00 s)
+2026-12-28 17:24:19,615.615 INFO (music-assistant) [xonos.selftest.soloist] Soloist: primo audio 0.64 s dopo l'avvio
+2026-12-28 17:24:19,742.742 INFO (music-assistant) [xonos.selftest.soloist] Soloist: dal sink ripartito, primo audio in 0.03 s e primo secondo intero in 0.16 s (silenzio tolto all'inizio 0.00 s)
+2026-12-28 17:24:19,745.745 INFO (music-assistant) [xonos.selftest.soloist] Soloist: in pausa e acceso in 0.00 s, pronto per il prossimo brano
+2026-12-28 17:24:19,745.745 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: comando pause
+2026-12-28 17:24:19,947.947 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: resto 8192
+2026-12-28 17:24:19,949.949 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: comando play spotify:track:xonosshortpre7
+2026-12-28 17:24:20,557.557 INFO (music-assistant) [xonos.selftest.soloist] Soloist: dentro il salto: +0.00 conferma, +0.60 brano, +0.60 suona, +0.60 posizione 0.0 s; PulseAudio: nessun flusso; processo 64 risvegli
+2026-12-28 17:24:20,559.559 INFO (music-assistant) [xonos.selftest.soloist] Soloist: salto sulla sessione accesa in 0.81 s (pausa di prima 0.20 s, tubo 0.02 s, comando 0.00 s, il brano suona 0.59 s, posizione 0.00 s, sink 0.00 s)
+2026-12-28 17:24:20,590.590 INFO (music-assistant) [xonos.selftest.soloist] Soloist: primo audio 0.84 s dopo l'avvio
+2026-12-28 17:24:20,716.716 INFO (music-assistant) [xonos.selftest.soloist] Soloist: dal sink ripartito, primo audio in 0.03 s e primo secondo intero in 0.16 s (silenzio tolto all'inizio 0.00 s)
+2026-12-28 17:24:20,860.860 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: comando get_queue
+2026-12-28 17:24:20,861.861 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: comando add_to_queue spotify:track:xonospre1
+2026-12-28 17:24:20,861.861 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: comando get_queue
+2026-12-28 17:24:20,862.862 INFO (music-assistant) [xonos.selftest.soloist] Soloist: il brano dopo è nella coda di Soloist (precarico in 0.00 s)
+2026-12-28 17:24:21,543.543 DEBUG (music-assistant) [xonos.selftest.soloist] Engine wandered to spotify:track:xonospre1; spotify:track:xonosshortpre7 has ended
+2026-12-28 17:24:21,544.544 DEBUG (music-assistant) [xonos.selftest.soloist] Engine wandered to spotify:track:xonospre1; spotify:track:xonosshortpre7 has ended
+2026-12-28 17:24:21,544.544 INFO (music-assistant) [xonos.selftest.soloist] Soloist: brano finito, 2.2 s di audio (atteso 2.5 s) in 1.0 s dal sink ripartito (2.25x)
+2026-12-28 17:24:21,546.546 INFO (music-assistant) [xonos.selftest.soloist] Soloist: in pausa e acceso in 0.00 s, pronto per il prossimo brano
+2026-12-28 17:24:21,546.546 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: comando pause
+2026-12-28 17:24:21,747.747 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: resto 8192
+2026-12-28 17:24:21,869.869 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: comando seek
+2026-12-28 17:24:21,869.869 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: comando play
+2026-12-28 17:24:21,870.870 INFO (music-assistant) [xonos.selftest.soloist] Soloist: dentro la ripresa del brano già pronto: +0.00 posizione 0.0 s, +0.00 suona; PulseAudio: nessun flusso; processo 2 risvegli
+2026-12-28 17:24:21,872.872 INFO (music-assistant) [xonos.selftest.soloist] Soloist: brano dopo già pronto in Soloist, ripresa in 0.02 s (pausa di prima 0.00 s, tubo 0.02 s, comando 0.00 s, il brano suona 0.00 s, posizione 0.00 s, sink 0.00 s)
+2026-12-28 17:24:21,886.886 INFO (music-assistant) [xonos.selftest.soloist] Soloist: primo audio 0.04 s dopo l'avvio
+2026-12-28 17:24:22,012.012 INFO (music-assistant) [xonos.selftest.soloist] Soloist: dal sink ripartito, primo audio in 0.02 s e primo secondo intero in 0.14 s (silenzio tolto all'inizio 0.00 s)
+2026-12-28 17:24:22,015.015 INFO (music-assistant) [xonos.selftest.soloist] Soloist: in pausa e acceso in 0.00 s, pronto per il prossimo brano
+2026-12-28 17:24:22,016.016 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: comando pause
+2026-12-28 17:24:22,216.216 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: resto 8192
+2026-12-28 17:24:22,216.216 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: comando add_to_queue spotify:track:xonosshortpre8
+2026-12-28 17:24:22,226.226 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: comando play spotify:track:xonosshortpre8
+2026-12-28 17:24:22,828.828 INFO (music-assistant) [xonos.selftest.soloist] Soloist: dentro il salto: +0.01 conferma, +0.61 brano, +0.61 suona, +0.61 posizione 0.0 s; PulseAudio: nessun flusso; processo 66 risvegli
+2026-12-28 17:24:22,829.829 INFO (music-assistant) [xonos.selftest.soloist] Soloist: salto sulla sessione accesa in 0.61 s (pausa di prima 0.00 s, tubo 0.02 s, comando 0.00 s, il brano suona 0.59 s, posizione 0.00 s, sink 0.00 s)
+2026-12-28 17:24:22,858.858 INFO (music-assistant) [xonos.selftest.soloist] Soloist: primo audio 0.64 s dopo l'avvio
+2026-12-28 17:24:22,963.963 INFO (music-assistant) [xonos.selftest.soloist] Soloist: dal sink ripartito, primo audio in 0.03 s e primo secondo intero in 0.13 s (silenzio tolto all'inizio 0.00 s)
+2026-12-28 17:24:23,746.746 DEBUG (music-assistant) [xonos.selftest.soloist] Engine started spotify:track:xonosshortpre8 again from its queue; it has ended
+2026-12-28 17:24:23,747.747 INFO (music-assistant) [xonos.selftest.soloist] Soloist: brano finito, 2.1 s di audio (atteso 2.5 s) in 0.9 s dal sink ripartito (2.34x)
+2026-12-28 17:24:23,748.748 INFO (music-assistant) [xonos.selftest.soloist] Soloist: in pausa e acceso in 0.00 s, pronto per il prossimo brano
+2026-12-28 17:24:23,748.748 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: comando pause
+2026-12-28 17:24:23,949.949 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: resto 8192
+2026-12-28 17:24:23,950.950 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: comando add_to_queue spotify:track:xonossparsepre9
+2026-12-28 17:24:23,952.952 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: comando play spotify:track:xonossparsepre9
+2026-12-28 17:24:24,564.564 INFO (music-assistant) [xonos.selftest.soloist] Soloist: dentro il salto: +0.00 conferma, +0.60 brano, +0.60 suona, +0.60 posizione 0.0 s; PulseAudio: nessun flusso; processo 66 risvegli
+2026-12-28 17:24:24,566.566 INFO (music-assistant) [xonos.selftest.soloist] Soloist: salto sulla sessione accesa in 0.62 s (pausa di prima 0.00 s, tubo 0.02 s, comando 0.00 s, il brano suona 0.59 s, posizione 0.00 s, sink 0.00 s)
+2026-12-28 17:24:24,586.586 INFO (music-assistant) [xonos.selftest.soloist] Soloist: primo audio 0.64 s dopo l'avvio
+2026-12-28 17:24:24,715.715 INFO (music-assistant) [xonos.selftest.soloist] Soloist: dal sink ripartito, primo audio in 0.02 s e primo secondo intero in 0.15 s (silenzio tolto all'inizio 0.00 s)
+2026-12-28 17:24:37,699.699 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: ricomincio la copia in coda senza track_changed
+2026-12-28 17:24:37,700.700 DEBUG (music-assistant) [xonos.selftest.soloist] Engine started spotify:track:xonossparsepre9 over at its end; it has ended
+2026-12-28 17:24:37,700.700 INFO (music-assistant) [xonos.selftest.soloist] Soloist: brano finito, 15.6 s di audio (atteso 16.0 s) in 13.1 s dal sink ripartito (1.19x)
+2026-12-28 17:24:37,701.701 INFO (music-assistant) [xonos.selftest.soloist] Soloist: in pausa e acceso in 0.00 s, pronto per il prossimo brano
+2026-12-28 17:24:37,702.702 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: comando pause
+2026-12-28 17:24:37,704.704 INFO (music-assistant) [xonos.selftest.soloist] [soloist] Traceback (most recent call last):
+2026-12-28 17:24:37,742.742 INFO (music-assistant) [xonos.selftest.soloist] Soloist: fermato in 0.04 s
+2026-12-28 17:24:37,743.743 INFO (music-assistant) [xonos.selftest.soloist] Soloist: parte da capo (controllo del programma 0.00 s; rete Wi-Fi, via IPv6 predefinita sì, DNS della rete 1 IPv4 e 0 IPv6, opzioni del DNS timeout:2 attempts:2 single-request-reopen)
+2026-12-28 17:24:38,073.073 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: parte
+2026-12-28 17:24:38,075.075 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: Spotify Connect su 127.0.0.1:40589
+2026-12-28 17:24:38,108.108 DEBUG (music-assistant) [xonos.selftest.soloist] Connected to the soloist websocket at 127.0.0.1:40589
+2026-12-28 17:24:38,155.155 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: comando play spotify:track:xonoscold1
+2026-12-28 17:24:38,156.156 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: primo brano a freddo fra 5.5 s
+2026-12-28 17:24:43,156.156 INFO (music-assistant) [xonos.selftest.soloist] Soloist: set_shuffle non confermato ()
+2026-12-28 17:24:43,657.657 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: comando set_shuffle
+2026-12-28 17:24:43,657.657 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: comando set_repeat_track
+2026-12-28 17:24:43,657.657 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: comando set_repeat_context
+2026-12-28 17:24:43,666.666 INFO (music-assistant) [xonos.selftest.soloist] Soloist: dentro l'avvio: +0.00 suona, +0.00 posizione 0.0 s, +0.00 conferma, +5.50 brano; PulseAudio: nessun flusso; processo 547 risvegli
+2026-12-28 17:24:43,667.667 INFO (music-assistant) [xonos.selftest.soloist] Soloist: avvio in 5.9 s (PulseAudio 0.00 s, processo 0.00 s, collegato e dentro Spotify 0.41 s, il brano suona 5.51 s, posizione e tubo 0.00 s)
+2026-12-28 17:24:43,698.698 INFO (music-assistant) [xonos.selftest.soloist] Soloist: primo audio 5.95 s dopo l'avvio
+2026-12-28 17:24:43,847.847 INFO (music-assistant) [xonos.selftest.soloist] Soloist: dal sink ripartito, primo audio in 0.03 s e primo secondo intero in 0.18 s (silenzio tolto all'inizio 0.00 s)
+2026-12-28 17:24:43,849.849 INFO (music-assistant) [xonos.selftest.soloist] Soloist: in pausa e acceso in 0.00 s, pronto per il prossimo brano
+2026-12-28 17:24:43,849.849 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: comando pause
+2026-12-28 17:24:44,050.050 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: resto 8192
+2026-12-28 17:24:44,052.052 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: comando play spotify:track:xonoscold2
+2026-12-28 17:24:44,079.079 INFO (music-assistant) [xonos.selftest.soloist] Soloist: dentro il salto: +0.00 brano, +0.00 conferma, +0.00 suona, +0.00 posizione 0.0 s; PulseAudio: nessun flusso; processo 5 risvegli
+2026-12-28 17:24:44,081.081 INFO (music-assistant) [xonos.selftest.soloist] Soloist: salto sulla sessione accesa in 0.23 s (pausa di prima 0.20 s, tubo 0.02 s, comando 0.00 s, il brano suona 0.00 s, posizione 0.01 s, sink 0.00 s)
+2026-12-28 17:24:44,098.098 INFO (music-assistant) [xonos.selftest.soloist] Soloist: primo audio 0.25 s dopo l'avvio
+2026-12-28 17:24:44,204.204 INFO (music-assistant) [xonos.selftest.soloist] Soloist: dal sink ripartito, primo audio in 0.02 s e primo secondo intero in 0.12 s (silenzio tolto all'inizio 0.00 s)
+2026-12-28 17:24:44,207.207 INFO (music-assistant) [xonos.selftest.soloist] Soloist: in pausa e acceso in 0.00 s, pronto per il prossimo brano
+2026-12-28 17:24:44,207.207 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: comando pause
+2026-12-28 17:24:44,210.210 INFO (music-assistant) [xonos.selftest.soloist] [soloist] Traceback (most recent call last):
+2026-12-28 17:24:44,246.246 INFO (music-assistant) [xonos.selftest.soloist] Soloist: fermato in 0.04 s
+2026-12-28 17:24:44,247.247 INFO (music-assistant) [xonos.selftest.soloist] Soloist: parte da capo (controllo del programma 0.00 s; rete Wi-Fi, via IPv6 predefinita sì, DNS della rete 1 IPv4 e 0 IPv6, opzioni del DNS timeout:2 attempts:2 single-request-reopen)
+2026-12-28 17:24:44,546.546 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: parte
+2026-12-28 17:24:44,548.548 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: Spotify Connect su 127.0.0.1:35829
+2026-12-28 17:24:44,560.560 DEBUG (music-assistant) [xonos.selftest.soloist] Connected to the soloist websocket at 127.0.0.1:35829
+2026-12-28 17:24:44,609.609 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: comando play spotify:track:xonoscold3
+2026-12-28 17:24:44,610.610 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: primo brano che non parte mai
+2026-12-28 17:24:44,610.610 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: comando set_shuffle
+2026-12-28 17:24:44,611.611 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: comando set_repeat_track
+2026-12-28 17:24:44,612.612 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: comando set_repeat_context
+2026-12-28 17:24:51,177.177 INFO (xonos-cpu) [xonos] Processore negli ultimi 60 s: python 4%, pulseaudio 2%, proot[pulseaudio] 0% (59 risvegli/s), python3 5%, app 0%
+2026-12-28 17:24:52,613.613 INFO (music-assistant) [xonos.selftest.soloist] Soloist: dentro l'avvio (non riuscito): +0.00 suona, +0.00 posizione 0.0 s, +0.00 conferma; PulseAudio: nessun flusso; processo 828 risvegli
+2026-12-28 17:24:52,615.615 INFO (music-assistant) [xonos.selftest.soloist] [soloist] Traceback (most recent call last):
+2026-12-28 17:24:52,654.654 INFO (music-assistant) [xonos.selftest.soloist] Soloist: fermato in 0.04 s
+2026-12-28 17:24:52,654.654 WARNING (music-assistant) [xonos.selftest.soloist] Soloist: in modalità Spotify Connect non parte (Spotify Soloist did not start the asked item in time); per 30 minuti un processo per brano
+2026-12-28 17:24:52,654.654 INFO (music-assistant) [xonos.selftest.soloist] Soloist: in modalità Spotify Connect non parte (Spotify Soloist did not start the asked item in time), provo un processo per brano
+2026-12-28 17:24:52,970.970 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: parte
+2026-12-28 17:24:52,973.973 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: spotify:track:xonoscold3 su 127.0.0.1:41085
+2026-12-28 17:24:53,019.019 DEBUG (music-assistant) [xonos.selftest.soloist] Connected to the soloist websocket at 127.0.0.1:41085
+2026-12-28 17:24:53,066.066 INFO (music-assistant) [xonos.selftest.soloist] Soloist: avvio in 0.4 s (PulseAudio 0.00 s, processo 0.00 s, collegato e dentro Spotify 0.40 s, il brano suona 0.00 s, posizione e tubo 0.00 s)
+2026-12-28 17:24:53,077.077 INFO (music-assistant) [xonos.selftest.soloist] Soloist: primo audio 0.42 s dopo l'avvio
+2026-12-28 17:24:53,183.183 INFO (music-assistant) [xonos.selftest.soloist] Soloist: dal sink ripartito, primo audio in 0.01 s e primo secondo intero in 0.12 s (silenzio tolto all'inizio 0.00 s)
+2026-12-28 17:24:53,185.185 INFO (music-assistant) [xonos.selftest.soloist] Soloist: in pausa e acceso in 0.00 s, pronto per il prossimo brano
+2026-12-28 17:24:53,186.186 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: comando pause
+2026-12-28 17:24:53,188.188 INFO (music-assistant) [xonos.selftest.soloist] [soloist] Traceback (most recent call last):
+2026-12-28 17:24:53,225.225 INFO (music-assistant) [xonos.selftest.soloist] Soloist: fermato in 0.04 s
+2026-12-28 17:24:53,225.225 INFO (music-assistant) [xonos.selftest.soloist] Soloist: parte da capo (controllo del programma 0.00 s; rete Wi-Fi, via IPv6 predefinita sì, DNS della rete 1 IPv4 e 0 IPv6, opzioni del DNS timeout:2 attempts:2 single-request-reopen)
+2026-12-28 17:24:53,527.527 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: parte
+2026-12-28 17:24:53,529.529 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: Spotify Connect su 127.0.0.1:46397
+2026-12-28 17:24:53,542.542 DEBUG (music-assistant) [xonos.selftest.soloist] Connected to the soloist websocket at 127.0.0.1:46397
+2026-12-28 17:24:53,586.586 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: comando play spotify:track:xonoscold4
+2026-12-28 17:24:53,587.587 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: primo brano che non parte mai
+2026-12-28 17:24:53,588.588 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: comando set_shuffle
+2026-12-28 17:24:53,589.589 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: comando set_repeat_track
+2026-12-28 17:24:53,589.589 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: comando set_repeat_context
+2026-12-28 17:25:01,591.591 INFO (music-assistant) [xonos.selftest.soloist] Soloist: dentro l'avvio (non riuscito): +0.00 suona, +0.00 posizione 0.0 s, +0.00 conferma; PulseAudio: nessun flusso; processo 820 risvegli
+2026-12-28 17:25:01,594.594 INFO (music-assistant) [xonos.selftest.soloist] [soloist] Traceback (most recent call last):
+2026-12-28 17:25:01,633.633 INFO (music-assistant) [xonos.selftest.soloist] Soloist: fermato in 0.04 s
+2026-12-28 17:25:01,634.634 WARNING (music-assistant) [xonos.selftest.soloist] Soloist: in modalità Spotify Connect non parte (Spotify Soloist did not start the asked item in time); per 30 minuti un processo per brano
+2026-12-28 17:25:01,634.634 INFO (music-assistant) [xonos.selftest.soloist] Soloist: in modalità Spotify Connect non parte (Spotify Soloist did not start the asked item in time), provo un processo per brano
+2026-12-28 17:25:02,026.026 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: parte
+2026-12-28 17:25:02,029.029 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: spotify:track:xonoscold4 su 127.0.0.1:44487
+2026-12-28 17:25:02,029.029 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: login failed (prova)
+2026-12-28 17:25:02,047.047 INFO (music-assistant) [xonos.selftest.soloist] Soloist: non parte nemmeno con un processo per brano: la modalità Spotify Connect resta accesa
+2026-12-28 17:25:02,049.049 INFO (music-assistant) [xonos.selftest.soloist] [soloist] Traceback (most recent call last):
+2026-12-28 17:25:02,093.093 INFO (music-assistant) [xonos.selftest.soloist] Soloist: fermato in 0.05 s
+2026-12-28 17:25:02,095.095 INFO (music-assistant) [xonos.selftest.soloist] Soloist: parte da capo (controllo del programma 0.00 s; rete Wi-Fi, via IPv6 predefinita sì, DNS della rete 1 IPv4 e 0 IPv6, opzioni del DNS timeout:2 attempts:2 single-request-reopen)
+2026-12-28 17:25:02,516.516 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: parte
+2026-12-28 17:25:02,518.518 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: Spotify Connect su 127.0.0.1:43813
+2026-12-28 17:25:02,525.525 DEBUG (music-assistant) [xonos.selftest.soloist] Connected to the soloist websocket at 127.0.0.1:43813
+2026-12-28 17:25:02,575.575 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: comando play spotify:track:xonosr
+2026-12-28 17:25:02,576.576 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: comando set_shuffle
+2026-12-28 17:25:02,576.576 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: comando set_repeat_track
+2026-12-28 17:25:02,577.577 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: comando set_repeat_context
+2026-12-28 17:25:02,586.586 INFO (music-assistant) [xonos.selftest.soloist] Soloist: dentro l'avvio: +0.00 conferma, +0.00 brano, +0.00 suona, +0.00 posizione 0.0 s; PulseAudio: nessun flusso; processo 7 risvegli
+2026-12-28 17:25:02,587.587 INFO (music-assistant) [xonos.selftest.soloist] Soloist: avvio in 0.5 s (PulseAudio 0.01 s, processo 0.00 s, collegato e dentro Spotify 0.47 s, il brano suona 0.01 s, posizione e tubo 0.00 s)
+2026-12-28 17:25:02,625.625 INFO (music-assistant) [xonos.selftest.soloist] Soloist: primo audio 0.53 s dopo l'avvio
+2026-12-28 17:25:02,753.753 INFO (music-assistant) [xonos.selftest.soloist] Soloist: dal sink ripartito, primo audio in 0.04 s e primo secondo intero in 0.17 s (silenzio tolto all'inizio 0.00 s)
+2026-12-28 17:25:02,756.756 INFO (music-assistant) [xonos.selftest.soloist] Soloist: in pausa e acceso in 0.00 s, pronto per il prossimo brano
+2026-12-28 17:25:02,757.757 INFO (music-assistant) [xonos.selftest.soloist] [soloist] finto soloist: comando pause
+2026-12-28 17:25:02,757.757 INFO (music-assistant) [xonos.selftest.soloist] Soloist: la sessione accesa non si riusa (c'è un altro account Spotify)
+2026-12-28 17:25:02,760.760 INFO (music-assistant) [xonos.selftest.soloist] [soloist] Traceback (most recent call last):
+2026-12-28 17:25:02,798.798 INFO (music-assistant) [xonos.selftest.soloist] Soloist: fermato in 0.04 s
+2026-12-28 17:25:02,798.798 INFO (music-assistant) [xonos.selftest.soloist] Soloist: parte da capo (controllo del programma 0.00 s; rete Wi-Fi, via IPv6 predefinita sì, DNS della rete 1 IPv4 e 0 IPv6, opzioni del DNS timeout:2 attempts:2 single-request-reopen)
+2026-12-28 17:25:02,799.799 WARNING (music-assistant) [xonos.selftest.soloist] Soloist: un altro account Spotify è entrato in Soloist dalla rete locale; va rifatto l'abbinamento
+2026-12-28 17:25:02,799.799 INFO (music-assistant) [xonos.selftest] XONOS_SELFTEST soloist-sessione ok primo audio: da capo 0.39 s, salto da capo 0.43 s, ripresa 0.26 s, Connect da capo 0.46 s, Connect salto 0.26 s, Connect ripresa 0.25 s, Connect dopo la fine 0.05 s, da capo dopo un salto rifiutato 2.48 s, senza tentativo 0.46 s, tentativo dopo un po' 2.51 s, ripiego 2.02 s, Connect lento da capo 1.05 s, Connect avanti in coda 0.30 s, Connect salto lento 0.86 s, Connect brano dopo pronto 0.04 s, Connect da capo a freddo 5.96 s, Connect salto dopo un avvio a freddo 0.25 s, Connect che non parte, ripiego 8.83 s
+2026-12-28 17:25:03,008.008 INFO (music-assistant) [xonos.selftest] XONOS_SELFTEST soloist-acceso ok 2026-12-28 17:25:02.821: soloist 2.1.1.16 build 1798221707 (20261225) (gf827bc67b2) (linux/x86_64) | 2026-12-28 17:25:02.821: client expires in 87 days | 2026-12-28 17:25:02.841: ready, device_name=Xonos prova device_id=b47e38ec-a936-4cba-90e5-5e01ccf85abf | 2026-12-28 17:25:02.841: waiting for login — connect to "Xonos prova" from your Spotify app
+2026-12-28 17:25:03,008.008 INFO (music-assistant) [xonos.selftest] XONOS_SELFTEST soloist-mdns ok {'seen': ['10.0.2.16 PTR _spotify-connect._tcp.local b47e38ec-a936-4cba-90e5-5e01ccf._spotify-connect._tcp.local', '10.0.2.16 SRV b47e38ec-a936-4cba-90e5-5e01ccf._spotify-connect._tcp.local 35225', "10.0.2.16 TXT b47e38ec-a936-4cba-90e5-5e01ccf._spotify-connect._tcp.local ['CPath=/zc', 'VERSION=1.0', 'Stack=SP']", '10.0.2.16 A b47e38ec-a936-4cba-90e5-5e01ccf.local 10.0.2.16', '10.0.2.16 A b47e38ec-a936-4cba-90e5-5e01ccf.local 10.0.2.15'], 'local': '10.0.2.16', 'port': 35225, 'instance': 'b47e38ec-a936-4cba-90e5-5e01ccf._spotify-connect._tcp.local', 'from': '10.0.2.16', 'txt': ['CPath=/zc', 'VERSION=1.0', 'Stack=SP'], 'getinfo 127.0.0.1': '{"aliases":[],"authInfo":"CiQ4ZDI4ZGJhNy1kNjMzLTQ4OTEtYTk4ZC0yOGU3MGZhMmIzZTQSIDMzNGQwMGZlZDI0ZjRlN2I5YWJiZTAyZWUyOGUwYjVmGlwKWgora2tneFVuZVRldlVxWFR3MFRfMFlEdXlTb1dIbHJXdFlDR185MlQwLVlKcxIreDJFNkR3OG5FeWNadHQ5UnBTeUIybDV3WHVqckpaY0VUZWo0Z09TVTJRbw==","availability":"","brandDisplayName":"Soloist","', 'getinfo 10.0.2.16': '{"aliases":[],"authInfo":"CiQ4NzQyNWY0My03NTI4LTRhN2UtOWJiNC1iYWJlZmFjZDVhMTUSIDMzNGQwMGZlZDI0ZjRlN2I5YWJiZTAyZWUyOGUwYjVmGlwKWgorSWFNMDNiZXVTekxoUjBKc1hDa2QzRmNfOG5CVlE5SlB0a3NNNHpBLVExTRIrclh4MUdTV0JVMl9aWEVJS1FsOFRhN2lCN2ZoSUdJeW9ucXZIc19iNTd3WQ==","availability":"","brandDisplayName":"Soloist","', 'getinfo': '{"aliases":[],"authInfo":"CiQ4ZDI4ZGJhNy1kNjMzLTQ4OTEtYTk4ZC0yOGU3MGZhMmIzZTQSIDMzNGQwMGZlZDI0ZjRlN2I5YWJiZTAyZWUyOGUwYjVmGlwKWgora2tneFVuZVRldlVxWFR3MFRfMFlEdXlTb1dIbHJXdFlDR185MlQwLVlKcxIreDJFNkR3OG5FeWNadHQ5UnBTeUIybDV3WHVqckpaY0VUZWo0Z09TVTJRbw==","availability":"","brandDisplayName":"Soloist","'}
+2026-12-28 17:25:03,008.008 INFO (music-assistant) [xonos.selftest] XONOS_SELFTEST soloist-getinfo ok {"aliases":[],"authInfo":"CiQ4ZDI4ZGJhNy1kNjMzLTQ4OTEtYTk4ZC0yOGU3MGZhMmIzZTQSIDMzNGQwMGZlZDI0ZjRlN2I5YWJiZTAyZWUyOGUwYjVmGlwKWgora2tneFVuZVRldlVxWFR3MFRfMFlEdXlTb1dIbHJXdFlDR185MlQwLVlKcxIreDJFNkR3OG5FeWNadHQ5UnBTeUIybDV3WHVqckpaY0VUZWo0Z09TVTJRbw==","availability":"","brandDisplayName":"Soloist","
+2026-12-28 17:25:06,571.571 INFO (music-assistant) [xonos.selftest] XONOS_SELFTEST proot-ignora-sigint ok SIGINT al solo proot: Soloist resta acceso
+2026-12-28 17:25:06,571.571 INFO (music-assistant) [xonos.selftest] XONOS_SELFTEST soloist-ferma ok close() in 0.0 s, codice 0, rimasti 0
+2026-12-28 17:25:17,607.607 INFO (music-assistant) [xonos.selftest] XONOS_SELFTEST cpu-audio ok pulseaudio 1%, pacat 0%, proot 0%; letti 3873387 byte su 3528506 in 10 s (pacat con la latenza predefinita; client.conf del sistema Linux: enable-shm = yes, enable-memfd = yes)
+2026-12-28 17:25:17,630.630 INFO (music-assistant) [music_assistant.helpers.pulse_capture] pulseaudio: D: [pulseaudio] protocol-native.c: Negotiated SHM: no
+2026-12-28 17:25:17,631.631 INFO (music-assistant) [music_assistant.helpers.pulse_capture] pulseaudio: D: [pulseaudio] protocol-native.c: Disabling srbchannel, reason: No SHM support
+2026-12-28 17:25:17,633.633 INFO (music-assistant) [music_assistant.helpers.pulse_capture] pulseaudio: I: [pulseaudio] protocol-native.c: Requested tlength=20.00 ms, minreq=4.99 ms
+2026-12-28 17:25:17,633.633 INFO (music-assistant) [music_assistant.helpers.pulse_capture] pulseaudio: I: [pulseaudio] protocol-native.c: Final latency 33.20 ms = 11.61 ms + 2*4.99 ms + 11.61 ms
+2026-12-28 17:25:27,673.673 INFO (music-assistant) [xonos.selftest] XONOS_SELFTEST pulse-memfd ok senza memoria condivisa: pulseaudio 2%, pacat 1%, proot[pacat] 1% (221 cambi/s), proot[pulseaudio] 0% (161 cambi/s); letti 1544862 byte su 1411556 in 4 s, audio di pacat: sì; PulseAudio: Negotiated SHM: no; Disabling srbchannel, reason: No SHM support; zone memfd di pacat 0, di pulseaudio 1 || con quella del sistema Linux: pulseaudio 1%, pacat 0%, proot[pulseaudio] 0% (0 cambi/s), proot[pacat] 0% (0 cambi/s); letti 1545019 byte su 1411780 in 4 s, audio di pacat: sì; PulseAudio: Negotiated SHM: yes; Negotiated SHM type: shared memfd; Using shared memfd memory pool with 1024 slots of size 64.0 KiB each, total size is 64.0 MiB, maximum usable slot size is 65472; SHM block is 65472 bytes, ringbuffer capacity is 2 * 32712 bytes; Enabling srbchannel...; Client enabled srbchannel.; zone memfd di pacat 4, di pulseaudio 5
+2026-12-28 17:25:30,193.193 INFO (music-assistant) [xonos.selftest] XONOS_SELFTEST pulse-livello ok senza flusso: None; con pacat: 1977 ms, 1965 ms, 1965 ms, 1965 ms, 1981 ms, 1958 ms, 1965 ms, 1954 ms, 1981 ms, 1756 ms, 1542 ms, 1310 ms (12 letture)
+2026-12-28 17:25:30,202.202 INFO (music-assistant) [xonos.selftest] XONOS_SELFTEST pulseaudio-ferma ok processi rimasti: 0
+2026-12-28 17:25:30,202.202 INFO (music-assistant) [xonos.selftest] XONOS_SELFTEST fine 20/20

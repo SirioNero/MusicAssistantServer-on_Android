@@ -1,0 +1,751 @@
+--------- beginning of kernel
+12-28 17:25:34.304 I/logd    (    0): logdr: UID=2000 GID=2000 PID=8238 b tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+--------- beginning of system
+12-28 17:25:34.135 W/ActivityTaskManager(  548): callingPackage for (uid=2000, pid=8242) has no WPC
+12-28 17:25:34.135 D/CompatibilityChangeReporter(  548): Compat change id reported: 244637991; UID 2000; state: ENABLED
+12-28 17:25:34.136 D/CompatibilityChangeReporter(  548): Compat change id reported: 265464455; UID 10192; state: DISABLED
+12-28 17:25:34.136 D/CompatibilityChangeReporter(  548): Compat change id reported: 265452344; UID 10192; state: DISABLED
+12-28 17:25:34.136 D/CompatibilityChangeReporter(  548): Compat change id reported: 266124927; UID 10192; state: DISABLED
+12-28 17:25:34.136 D/CompatibilityChangeReporter(  548): Compat change id reported: 265451093; UID 10192; state: DISABLED
+12-28 17:25:34.136 D/CompatibilityChangeReporter(  548): Compat change id reported: 265456536; UID 10192; state: DISABLED
+12-28 17:25:34.136 D/CompatibilityChangeReporter(  548): Compat change id reported: 255940284; UID 10192; state: DISABLED
+12-28 17:25:34.136 D/CompatibilityChangeReporter(  548): Compat change id reported: 236283604; UID 10192; state: DISABLED
+12-28 17:25:34.136 D/CompatibilityChangeReporter(  548): Compat change id reported: 263959004; UID 10192; state: DISABLED
+12-28 17:25:34.136 D/CompatibilityChangeReporter(  548): Compat change id reported: 264304459; UID 10192; state: DISABLED
+12-28 17:25:34.136 D/CompatibilityChangeReporter(  548): Compat change id reported: 264301586; UID 10192; state: DISABLED
+12-28 17:25:34.137 D/CompatibilityChangeReporter(  548): Compat change id reported: 254631730; UID 10192; state: DISABLED
+12-28 17:25:34.137 D/CompatibilityChangeReporter(  548): Compat change id reported: 273509367; UID 10192; state: DISABLED
+12-28 17:25:34.137 D/CompatibilityChangeReporter(  548): Compat change id reported: 263259275; UID 10192; state: DISABLED
+12-28 17:25:34.137 D/CompatibilityChangeReporter(  548): Compat change id reported: 174042980; UID 10192; state: DISABLED
+12-28 17:25:34.137 D/CompatibilityChangeReporter(  548): Compat change id reported: 174042936; UID 10192; state: DISABLED
+12-28 17:25:34.137 D/CompatibilityChangeReporter(  548): Compat change id reported: 181136395; UID 10192; state: DISABLED
+12-28 17:25:34.137 D/CompatibilityChangeReporter(  548): Compat change id reported: 194480991; UID 10192; state: ENABLED
+12-28 17:25:34.140 D/CompatibilityChangeReporter(  548): Compat change id reported: 184838306; UID 10192; state: DISABLED
+12-28 17:25:34.140 D/CompatibilityChangeReporter(  548): Compat change id reported: 185004937; UID 10192; state: DISABLED
+12-28 17:25:34.141 V/SplashScreenExceptionList(  548): SplashScreen checking exception for package it.xonos.ma (target sdk:34) -> false
+12-28 17:25:34.141 D/CompatibilityChangeReporter(  548): Compat change id reported: 205907456; UID 10192; state: ENABLED
+12-28 17:25:34.142 V/WindowManagerShell(  916): Transition requested: android.os.BinderProxy@7ea7217 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=9 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=it.xonos.ma/.ServerCheckActivity } baseActivity=ComponentInfo{it.xonos.ma/it.xonos.ma.ServerCheckActivity} topActivity=ComponentInfo{it.xonos.ma/it.xonos.ma.ServerCheckActivity} origActivity=null realActivity=ComponentInfo{it.xonos.ma/it.xonos.ma.ServerCheckActivity} numActivities=1 lastActiveTime=250386 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@25fc604} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 128 - 0, 0) topActivityInfo=ActivityInfo{c34b7ed it.xonos.ma.ServerCheckActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-28 17:25:34.143 I/ActivityTaskManager(  548): START u0 {flg=0x10000000 cmp=it.xonos.ma/.ServerCheckActivity (has extras)} with LAUNCH_MULTIPLE from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+--------- beginning of main
+12-28 17:25:34.146 D/SplashScreenView(  916): Build android.window.SplashScreenView{f9c673d V.E...... ......ID 0,0-0,0}
+12-28 17:25:34.146 D/SplashScreenView(  916): Icon: view: android.widget.ImageView{33abb32 V.ED..... ......I. 0,0-0,0 #10204f0 android:id/splashscreen_icon_view} drawable: com.android.wm.shell.startingsurface.SplashscreenIconDrawableFactory$ImmobileIconDrawable@fb72083 size: 504
+12-28 17:25:34.146 D/SplashScreenView(  916): Branding: view: android.view.View{532f200 G.ED..... ......I. 0,0-0,0 #10204ef android:id/splashscreen_branding_view} drawable: null size w: 0 h: 0
+12-28 17:25:34.149 D/CompatibilityChangeReporter(  548): Compat change id reported: 135634846; UID 10192; state: DISABLED
+12-28 17:25:34.150 D/CompatibilityChangeReporter(  548): Compat change id reported: 143937733; UID 10192; state: ENABLED
+12-28 17:25:34.154 D/CoreBackPreview(  548): Window{a2cc316 u0 Splash Screen it.xonos.ma}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@9ac3e6d, mPriority=0, mIsAnimationCallback=false}
+12-28 17:25:34.164 I/BpBinder(  424): onLastStrongRef automatically unlinking death recipients: 
+12-28 17:25:34.168 D/Zygote  (  359): Forked child process 8247
+12-28 17:25:34.171 I/ActivityManager(  548): Start proc 8247:it.xonos.ma/u0a192 for next-top-activity {it.xonos.ma/it.xonos.ma.ServerCheckActivity}
+12-28 17:25:34.193 D/CompatibilityChangeReporter(  548): Compat change id reported: 265195908; UID 10192; state: ENABLED
+12-28 17:25:34.367 W/healthd (    0): battery l=100 v=5000 t=25.0 h=2 st=2 c=900000 fc=3000000 cc=10 chg=a
+12-28 17:25:34.205 I/it.xonos.ma( 8247): Late-enabling -Xcheck:jni
+12-28 17:25:34.224 I/it.xonos.ma( 8247): Using CollectorTypeCC GC.
+12-28 17:25:34.224 W/it.xonos.ma( 8247): Unexpected CPU variant for x86: x86_64.
+12-28 17:25:34.224 W/it.xonos.ma( 8247): Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-28 17:25:34.262 I/GsaVoiceInteractionSrv( 1835): Handling ACTION_STOP_HOTWORD
+12-28 17:25:34.264 E/HwDetectorWithState( 1835): a: 3
+12-28 17:25:34.266 I/adbd    (  434): jdwp connection from 8247
+12-28 17:25:34.276 D/EGL_emulation( 1189): app_time_stats: avg=254.46ms min=46.08ms max=863.24ms count=5
+12-28 17:25:34.314 V/WindowManagerShell(  916): onTransitionReady android.os.BinderProxy@7ea7217: {id=9 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{android.window.IWindowContainerToken$Stub$Proxy@3eb8dd7} m=OPEN f=NONE leash=Surface(name=Task=9)/@0x37d0118 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{WCT{android.window.IWindowContainerToken$Stub$Proxy@bcd16c4} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0x31ef771 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+12-28 17:25:34.315 V/WindowManagerShell(  916): Playing animation for (#9)android.os.BinderProxy@7ea7217@0
+12-28 17:25:34.315 V/WindowManagerShell(  916):  try handler com.android.wm.shell.transition.DefaultMixedHandler@dac8fea
+12-28 17:25:34.315 V/WindowManagerShell(  916):  try handler com.android.wm.shell.keyguard.KeyguardTransitionHandler@f4ec2db
+12-28 17:25:34.315 V/WindowManagerShell(  916):  try handler com.android.wm.shell.activityembedding.ActivityEmbeddingController@449e178
+12-28 17:25:34.315 V/WindowManagerShell(  916):  try handler com.android.wm.shell.recents.RecentsTransitionHandler@f7c051
+12-28 17:25:34.315 V/ShellRecents(  916): RecentsTransitionHandler.startAnimation: no controller found
+12-28 17:25:34.315 V/WindowManagerShell(  916):  try handler com.android.wm.shell.pip.PipTransition@5bbc0b6
+12-28 17:25:34.315 V/WindowManagerShell(  916):  try handler com.android.wm.shell.splitscreen.StageCoordinator@86cb1b7
+12-28 17:25:34.315 V/WindowManagerShell(  916):  try handler com.android.wm.shell.transition.RemoteTransitionHandler@ef79d24
+12-28 17:25:34.315 V/WindowManagerShell(  916): Transition doesn't have explicit remote, search filters for match for {id=9 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{android.window.IWindowContainerToken$Stub$Proxy@3eb8dd7} m=OPEN f=NONE leash=Surface(name=Task=9)/@0x37d0118 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{WCT{android.window.IWindowContainerToken$Stub$Proxy@bcd16c4} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0x31ef771 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+12-28 17:25:34.315 V/WindowManagerShell(  916):  Checking filter Pair{{types=[] flags=0x0] notFlags=0x0 checks=[{atype=dream independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=ANY topActivity=null},{atype=home independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@4aa4c72, appThread = android.app.IApplicationThread$Stub$Proxy@1f978c3, debugName = LauncherToDream }}
+12-28 17:25:34.315 V/WindowManagerShell(  916):  Checking filter Pair{{types=[] flags=0x0] notFlags=0x100 checks=[{atype=home independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=TOP topActivity=ComponentInfo{com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}},{atype=standard independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@3d60540, appThread = android.app.IApplicationThread$Stub$Proxy@739ec79, debugName = QuickstepLaunchHome }}
+12-28 17:25:34.315 V/WindowManagerShell(  916):  Delegate animation for #9 to null
+12-28 17:25:34.315 V/WindowManagerShell(  916):  try handler com.android.wm.shell.transition.DefaultTransitionHandler@2812889
+12-28 17:25:34.315 V/WindowManagerShell(  916): start default transition animation, info = {id=9 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{android.window.IWindowContainerToken$Stub$Proxy@3eb8dd7} m=OPEN f=NONE leash=Surface(name=Task=9)/@0x37d0118 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{WCT{android.window.IWindowContainerToken$Stub$Proxy@bcd16c4} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0x31ef771 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+12-28 17:25:34.319 V/WindowManager(  548): Sent Transition #9 createdAt=12-28 17:25:34.137 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=9 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=it.xonos.ma/.ServerCheckActivity } baseActivity=ComponentInfo{it.xonos.ma/it.xonos.ma.ServerCheckActivity} topActivity=ComponentInfo{it.xonos.ma/it.xonos.ma.ServerCheckActivity} origActivity=null realActivity=ComponentInfo{it.xonos.ma/it.xonos.ma.ServerCheckActivity} numActivities=1 lastActiveTime=250386 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{ed11eee Task{a9d97bb #9 type=standard A=10192:it.xonos.ma}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 128 - 0, 0) topActivityInfo=ActivityInfo{8adf8f it.xonos.ma.ServerCheckActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-28 17:25:34.319 V/WindowManager(  548):     startWCT=WindowContainerTransaction { changes = {} hops = [] errorCallbackToken=null taskFragmentOrganizer=null }
+12-28 17:25:34.319 V/WindowManager(  548):     info={id=9 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{ed11eee Task{a9d97bb #9 type=standard A=10192:it.xonos.ma}}} m=OPEN f=NONE leash=Surface(name=Task=9)/@0x6dd56f0 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{WCT{RemoteToken{e8a2ddf Task{22a54b0 #1 type=home}}} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0x894bd73 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+12-28 17:25:34.321 V/WindowManagerShell(  916): loadAnimation: anim=android.view.animation.AnimationSet@ab454e2 animAttr=0x13 type=OPEN isEntrance=false
+12-28 17:25:34.323 V/WindowManagerShell(  916): loadAnimation: anim=android.view.animation.AnimationSet@bc6dd2e animAttr=0x12 type=OPEN isEntrance=true
+12-28 17:25:34.324 V/WindowManagerShell(  916):  animated by com.android.wm.shell.transition.DefaultTransitionHandler@2812889
+12-28 17:25:34.336 V/WindowManagerShell(  916): Transition animation finished (aborted=false), notifying core (#9)android.os.BinderProxy@7ea7217@0
+12-28 17:25:34.348 V/WindowManager(  548): Finish Transition #9: created at 12-28 17:25:34.137 collect-started=0.015ms request-sent=4.721ms started=12.923ms ready=123.124ms sent=175.718ms finished=206.575ms
+12-28 17:25:34.352 V/WindowManagerShell(  916): Track 0 became idle
+12-28 17:25:34.352 V/WindowManagerShell(  916): All active transition animations finished
+12-28 17:25:34.353 D/CompatibilityChangeReporter( 8247): Compat change id reported: 171979766; UID 10192; state: ENABLED
+12-28 17:25:34.354 D/CompatibilityChangeReporter( 8247): Compat change id reported: 242716250; UID 10192; state: ENABLED
+12-28 17:25:34.370 D/CompatibilityChangeReporter(  548): Compat change id reported: 170503758; UID 10192; state: ENABLED
+12-28 17:25:34.375 W/ziparchive( 8247): Unable to open '/data/app/~~4QZbwFAzh7myC3-IBrV72Q==/it.xonos.ma-GSLuP9sCc-uYt8vnawERLw==/base.dm': No such file or directory
+12-28 17:25:34.375 W/ziparchive( 8247): Unable to open '/data/app/~~4QZbwFAzh7myC3-IBrV72Q==/it.xonos.ma-GSLuP9sCc-uYt8vnawERLw==/base.dm': No such file or directory
+12-28 17:25:34.759 D/nativeloader( 8247): Configuring clns-6 for other apk /data/app/~~4QZbwFAzh7myC3-IBrV72Q==/it.xonos.ma-GSLuP9sCc-uYt8vnawERLw==/base.apk. target_sdk_version=34, uses_libraries=, library_path=/data/app/~~4QZbwFAzh7myC3-IBrV72Q==/it.xonos.ma-GSLuP9sCc-uYt8vnawERLw==/lib/x86_64:/data/app/~~4QZbwFAzh7myC3-IBrV72Q==/it.xonos.ma-GSLuP9sCc-uYt8vnawERLw==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/it.xonos.ma
+12-28 17:25:34.766 V/GraphicsEnvironment( 8247): Currently set values for:
+12-28 17:25:34.766 V/GraphicsEnvironment( 8247):   angle_gl_driver_selection_pkgs=[]
+12-28 17:25:34.766 V/GraphicsEnvironment( 8247):   angle_gl_driver_selection_values=[]
+12-28 17:25:34.767 V/GraphicsEnvironment( 8247): ANGLE GameManagerService for it.xonos.ma: false
+12-28 17:25:34.767 V/GraphicsEnvironment( 8247): it.xonos.ma is not listed in per-application setting
+12-28 17:25:34.767 V/GraphicsEnvironment( 8247): Neither updatable production driver nor prerelease driver is supported.
+12-28 17:25:34.839 I/ActivityManager(  548): Flag disabled. Ignoring finishAttachApplication from uid: 10192. pid: 8247
+12-28 17:25:34.845 D/libEGL  ( 8247): loaded /vendor/lib64/egl/libEGL_emulation.so
+12-28 17:25:34.847 D/libEGL  ( 8247): loaded /vendor/lib64/egl/libGLESv1_CM_emulation.so
+12-28 17:25:34.849 D/libEGL  ( 8247): loaded /vendor/lib64/egl/libGLESv2_emulation.so
+12-28 17:25:34.858 D/CompatibilityChangeReporter( 8247): Compat change id reported: 210923482; UID 10192; state: ENABLED
+12-28 17:25:34.873 D/CompatibilityChangeReporter( 8247): Compat change id reported: 237531167; UID 10192; state: DISABLED
+12-28 17:25:34.874 W/OpenGLRenderer( 8247): Unknown dataspace 0
+12-28 17:25:34.880 D/TrafficStats( 8247): tagSocket(81) with statsTag=0xffffffff, statsUid=-1
+12-28 17:25:34.884 D/CoreBackPreview(  548): Window{1cb1a4c u0 it.xonos.ma/it.xonos.ma.ServerCheckActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@a098f9b, mPriority=0, mIsAnimationCallback=false}
+12-28 17:25:34.925 W/OpenGLRenderer( 8247): Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-28 17:25:34.948 I/hwservicemanager(  157): getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-28 17:25:34.948 I/Gralloc4( 8247): mapper 4.x is not supported
+12-28 17:25:35.121 I/servicemanager(    0): Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-28 17:25:35.124 W/ziparchive(  548): Unable to open '/data/app/~~4QZbwFAzh7myC3-IBrV72Q==/it.xonos.ma-GSLuP9sCc-uYt8vnawERLw==/base.dm': No such file or directory
+12-28 17:25:35.128 I/ActivityTaskManager(  548): Displayed it.xonos.ma/.ServerCheckActivity for user 0: +988ms
+12-28 17:25:35.147 W/WindowOnBackDispatcher(  916): sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@7c141df
+12-28 17:25:35.147 D/CoreBackPreview(  548): Window{a2cc316 u0 Splash Screen it.xonos.ma EXITING}: Setting back callback null
+12-28 17:25:35.152 W/InputManager-JNI(  548): Input channel object 'a2cc316 Splash Screen it.xonos.ma (client)' was disposed without first being removed with the input manager!
+12-28 17:25:35.173 D/OneSearchSuggestProvider( 1189): Shut down the binder channel
+12-28 17:25:35.174 I/IPCThreadState( 1189): oneway function results for code 2 on binder at 0x73a373254650 will be dropped but finished with status UNKNOWN_TRANSACTION
+12-28 17:25:35.175 I/ImeTracker( 1189): com.google.android.apps.nexuslauncher:a3b39c62: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT
+12-28 17:25:35.176 I/ImeTracker(  548): com.google.android.apps.nexuslauncher:a3b39c62: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-28 17:25:35.183 D/BtGatt.ScanManager( 1119): uid 10128 isForeground true scanMode -1
+12-28 17:25:35.183 D/BtGatt.ScanManager( 1119): uid 10128 isForeground true scanMode -1
+12-28 17:25:35.189 D/CompatibilityChangeReporter( 8247): Compat change id reported: 270306772; UID 10192; state: ENABLED
+12-28 17:25:35.190 D/CompatibilityChangeReporter( 8247): Compat change id reported: 235355681; UID 10192; state: ENABLED
+12-28 17:25:35.225 D/CompatibilityChangeReporter(  548): Compat change id reported: 214016041; UID 10192; state: ENABLED
+12-28 17:25:35.225 I/ImeTracker(  548): it.xonos.ma:4a42a8b2: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-28 17:25:35.225 I/ImeTracker(  548): it.xonos.ma:4a42a8b2: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-28 17:25:35.231 I/GoogleInputMethodService( 1680): GoogleInputMethodService.onFinishInput():3227 
+12-28 17:25:35.232 I/GoogleInputMethodService( 1680): GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 0, unlocked = true
+12-28 17:25:35.232 I/GoogleInputMethodService( 1680): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=it.xonos.ma fieldId=0 fieldName=null extras=null}, false)
+12-28 17:25:35.233 I/GoogleInputMethodService( 1680): GoogleInputMethodService.shouldHideHeaderOnInitialState():4008 ShouldHideHeaderOnInitialState = false
+12-28 17:25:35.233 I/GoogleInputMethodService( 1680): GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+12-28 17:25:35.378 D/BtGatt.ScanManager( 1119): uid 10128 isForeground true scanMode -1
+12-28 17:25:35.378 D/BtGatt.ScanManager( 1119): uid 10128 isForeground true scanMode -1
+12-28 17:25:35.381 I/FontLog ( 5363): Received query Noto Color Emoji Compat, URI content://com.google.android.gms.fonts [CONTEXT service_id=132 ]
+12-28 17:25:35.382 I/FontLog ( 5363): Query [emojicompat-emoji-font] resolved to {Noto Color Emoji Compat, wdth 100.0, wght 400, ital 0.0, bestEffort false} [CONTEXT service_id=132 ]
+12-28 17:25:35.383 I/FontLog ( 5363): Fetch {Noto Color Emoji Compat, wdth 100.0, wght 400, ital 0.0, bestEffort false} end status Status{statusCode=SUCCESS, resolution=null} [CONTEXT service_id=132 ]
+12-28 17:25:35.386 I/FontLog ( 5363): Pulling font file for id = 1, cache size = 1 [CONTEXT service_id=132 ]
+12-28 17:25:35.390 I/FontLog ( 5363): Pulling font file for id = 1, cache size = 1 [CONTEXT service_id=132 ]
+12-28 17:25:35.394 I/XonosServer( 8247): Pacchetto: 75 MB
+12-28 17:25:35.401 D/TrafficStats( 8247): tagSocket(81) with statsTag=0xffffffff, statsUid=-1
+12-28 17:25:35.908 D/TrafficStats( 8247): tagSocket(81) with statsTag=0xffffffff, statsUid=-1
+12-28 17:25:36.703 E/TaskPersister(  548): File error accessing recents directory (directory doesn't exist?).
+12-28 17:25:37.697 I/netd    (  358): tetherGetStats() -> {[]} <0.60ms>
+12-28 17:25:37.707 I/netd    (  358): bandwidthRemoveInterfaceQuota(eth0) <0.51ms>
+12-28 17:25:37.708 I/netd    (  358): bandwidthSetInterfaceQuota(eth0, 9223372036854775807) <0.44ms>
+12-28 17:25:37.709 I/netd    (  358): bandwidthSetGlobalAlert(2097152) <0.11ms>
+12-28 17:25:37.719 D/NetworkStatsObservers(  548): Unregistering RequestInfo from pid/uid:548/1000(android) for DataUsageRequest [ requestId=13, networkTemplate=NetworkTemplate: matchRule=MOBILE, matchSubscriberIds=[310260...], matchWifiNetworkKeys=[], metered=YES, defaultNetwork=NO, thresholdInBytes=3422481 ] accessLevel:3
+12-28 17:25:37.720 D/NetworkStatsObservers(  548): Registering observer for RequestInfo from pid/uid:548/1000(android) for DataUsageRequest [ requestId=14, networkTemplate=NetworkTemplate: matchRule=MOBILE, matchSubscriberIds=[310260...], matchWifiNetworkKeys=[], metered=YES, defaultNetwork=NO, thresholdInBytes=3415311 ] accessLevel:3
+12-28 17:25:37.731 D/OomAdjuster(  548): Not killing cached processes
+12-28 17:25:37.732 I/XonosServer( 8247): Pacchetto: 10 di 75 MB
+12-28 17:25:37.746 I/netd    (  358): tetherGetStats() -> {[]} <0.80ms>
+12-28 17:25:37.751 I/netd    (  358): bandwidthRemoveInterfaceQuota(eth0) <0.47ms>
+12-28 17:25:37.751 I/netd    (  358): bandwidthSetInterfaceQuota(eth0, 9223372036854775807) <0.65ms>
+12-28 17:25:37.759 D/EGL_emulation( 8247): app_time_stats: avg=1320.57ms min=397.10ms max=2244.03ms count=2
+12-28 17:25:38.251 I/WorkerManager( 1939): dispose()
+12-28 17:25:38.251 W/A       ( 1939): Queue length for executor EventBus is now 11. Perhaps some tasks are too long, or the pool is too small.
+12-28 17:25:38.571 I/DialerTaskExecutor( 3041): com.android.voicemail.impl.scheduling.TaskExecutor$WorkerThreadHandler.handleMessage:221 executing task com.android.voicemail.impl.ActivationTask@92b6981 [CONTEXT enable_persistent_logger=true ]
+12-28 17:25:38.572 I/DialerLogcatLoggingBindings( 3041): com.android.dialer.logging.logcat.LogcatLoggingBindings.logImpression:41 Impression: VVM_ACTIVATION_STARTED
+12-28 17:25:38.576 I/DialerPreOMigrationHandler( 3041): com.android.voicemail.impl.PreOMigrationHandler.migrate:76 ComponentInfo{com.android.phone/com.android.services.telephony.TelephonyConnectionService}, 1, UserHandle{0} already migrated [CONTEXT enable_persistent_logger=true ]
+12-28 17:25:38.591 I/DialerOmtpVvmCarrierConfigHelper( 3041): com.android.voicemail.impl.OmtpVvmCarrierConfigHelper.isCarrierAppInstalled:637 carrier app not installed in this device [CONTEXT ratelimit_period="1 MINUTES [skipped: 4]" ]
+12-28 17:25:38.591 I/DialerVoicemailStatus( 3041): com.android.voicemail.impl.VoicemailStatus$Editor.apply:112 enter
+12-28 17:25:38.594 I/DialerVoicemailStatusDataServiceImpl( 3041): com.android.dialer.voicemailstatus.dataservice.impl.VoicemailStatusDataServiceImpl.insertOrUpdateVoicemailStatus:196 enter
+12-28 17:25:38.601 I/DialerRestVoicemailEnabledFn( 3041): com.android.dialer.voicemail.service.impl.vvmclients.rest.RestVoicemailEnabledFn.isEnabled:51 disabled by flag [CONTEXT ratelimit_period="1 MINUTES [skipped: 23]" ]
+12-28 17:25:38.601 I/DialerCvvmEnabledFn( 3041): com.android.dialer.voicemail.service.impl.vvmclients.omtp.protocol.cvvm.CvvmEnabledFn.isEnabled:37 disabled by flag [CONTEXT ratelimit_period="1 MINUTES [skipped: 11]" ]
+12-28 17:25:38.612 W/Settings( 3041): Setting airplane_mode_on has moved from android.provider.Settings.System to android.provider.Settings.Global, returning read-only value.
+12-28 17:25:38.613 I/DialerVoicemailStatusDataServiceImpl( 3041): com.android.dialer.voicemailstatus.dataservice.impl.VoicemailStatusDataServiceImpl.lambda$insertOrUpdateVoicemailStatus$5:213 merged status: # kee@6600c263
+12-28 17:25:38.614 I/DialerActivationTask( 3041): com.android.voicemail.impl.ActivationTask.onExecuteInBackgroundThread:292 VVM content provider configured - vvm_type_cvvm PhoneAccountHandle: [ComponentName: com.android.phone/com.android.services.telephony.TelephonyConnectionService subId: 1] [CONTEXT enable_persistent_logger=true ]
+12-28 17:25:38.615 I/DialerActivationTask( 3041): com.android.voicemail.impl.ActivationTask.updateVoicemailsWithIccId:477 conversion disabled [CONTEXT enable_persistent_logger=true ]
+12-28 17:25:38.616 I/DialerOmtpVvmCarrierConfigHelper( 3041): com.android.voicemail.impl.OmtpVvmCarrierConfigHelper.handleEvent:527 OmtpEvent:CONFIG_ACTIVATING PhoneAccountHandle: [ComponentName: com.android.phone/com.android.services.telephony.TelephonyConnectionService subId: 1] [CONTEXT enable_persistent_logger=true ]
+12-28 17:25:38.617 I/DialerVoicemailStatus( 3041): com.android.voicemail.impl.VoicemailStatus$Editor.apply:112 enter
+12-28 17:25:38.618 I/DialerVoicemailStatusDataServiceImpl( 3041): com.android.dialer.voicemailstatus.dataservice.impl.VoicemailStatusDataServiceImpl.insertOrUpdateVoicemailStatus:196 enter
+12-28 17:25:38.633 W/Settings( 3041): Setting airplane_mode_on has moved from android.provider.Settings.System to android.provider.Settings.Global, returning read-only value.
+12-28 17:25:38.635 I/DialerVoicemailStatusDataServiceImpl( 3041): com.android.dialer.voicemailstatus.dataservice.impl.VoicemailStatusDataServiceImpl.lambda$insertOrUpdateVoicemailStatus$5:213 merged status: # kee@6600c263
+12-28 17:25:38.639 I/DialerActivationTask( 3041): com.android.voicemail.impl.ActivationTask.onExecuteInBackgroundThread:339 sending an activation request [CONTEXT enable_persistent_logger=true ]
+12-28 17:25:38.645 D/SmsNumberUtils( 1147): enter filterDestAddr. destAddr="[BajqU4K5_YhSYbs-7QUn0dOwcmI]"
+12-28 17:25:38.645 D/SmsNumberUtils( 1147): destAddr is not formatted.
+12-28 17:25:38.645 D/SmsNumberUtils( 1147): leave filterDestAddr, new destAddr="[BajqU4K5_YhSYbs-7QUn0dOwcmI]"
+12-28 17:25:38.655 I/DialerLogcatLoggingBindings( 3041): com.android.dialer.logging.logcat.LogcatLoggingBindings.logImpression:46 Impression: CVVM_SEND_VVM_SMS
+12-28 17:25:38.991 I/netd    (  358): tetherGetStats() -> {[]} <1.06ms>
+12-28 17:25:38.996 I/netd    (  358): bandwidthSetGlobalAlert(2097152) <0.08ms>
+12-28 17:25:39.015 I/XonosServer( 8247): Pacchetto: 20 di 75 MB
+12-28 17:25:39.038 D/EGL_emulation( 8247): app_time_stats: avg=1279.88ms min=1279.88ms max=1279.88ms count=1
+12-28 17:25:39.159 I/DialerStatusSmsFetcher( 3041): com.android.voicemail.impl.sms.StatusSmsFetcher.onReceive:106 Request SMS successfully sent [CONTEXT enable_persistent_logger=true ]
+12-28 17:25:39.290 I/GMS_MM_Logger( 5392): Memory Metric Logging not allowed. Stopping.
+12-28 17:25:39.942 D/ProfileInstaller( 8247): Installing profile for it.xonos.ma
+12-28 17:25:40.298 I/netd    (  358): tetherGetStats() -> {[]} <1.18ms>
+12-28 17:25:40.305 I/netd    (  358): bandwidthSetGlobalAlert(2097152) <0.10ms>
+12-28 17:25:40.309 I/netd    (  358): bandwidthRemoveInterfaceQuota(eth0) <0.57ms>
+12-28 17:25:40.310 I/netd    (  358): bandwidthSetInterfaceQuota(eth0, 9223372036854775807) <0.50ms>
+12-28 17:25:40.317 I/netd    (  358): bandwidthRemoveInterfaceQuota(eth0) <1.26ms>
+12-28 17:25:40.319 I/netd    (  358): bandwidthSetInterfaceQuota(eth0, 9223372036854775807) <1.24ms>
+12-28 17:25:40.365 I/XonosServer( 8247): Pacchetto: 30 di 75 MB
+12-28 17:25:40.392 D/EGL_emulation( 8247): app_time_stats: avg=1353.51ms min=1353.51ms max=1353.51ms count=1
+12-28 17:25:41.395 D/BtGatt.ScanManager( 1119): uid 10128 isForeground true scanMode -1
+12-28 17:25:41.395 D/BtGatt.ScanManager( 1119): uid 10128 isForeground true scanMode -1
+12-28 17:25:41.569 I/netd    (  358): tetherGetStats() -> {[]} <0.83ms>
+12-28 17:25:41.575 I/netd    (  358): bandwidthSetGlobalAlert(2097152) <0.08ms>
+12-28 17:25:41.669 I/XonosServer( 8247): Pacchetto: 40 di 75 MB
+12-28 17:25:41.691 D/EGL_emulation( 8247): app_time_stats: avg=1298.45ms min=1298.45ms max=1298.45ms count=1
+12-28 17:25:42.129 D/StatusBarIconController(  916): ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-28 17:25:42.741 D/ActivityManager(  548): freezing 2205 android.process.media
+12-28 17:25:42.742 D/ActivityManager(  548): freezing 1721 com.google.android.apps.wellbeing
+12-28 17:25:42.743 D/ActivityManager(  548): freezing 3977 com.google.android.configupdater
+12-28 17:25:42.861 I/netd    (  358): tetherGetStats() -> {[]} <0.32ms>
+12-28 17:25:42.871 I/netd    (  358): bandwidthRemoveInterfaceQuota(eth0) <0.39ms>
+12-28 17:25:42.872 I/netd    (  358): bandwidthSetInterfaceQuota(eth0, 9223372036854775807) <0.39ms>
+12-28 17:25:42.873 I/netd    (  358): bandwidthSetGlobalAlert(2097152) <0.08ms>
+12-28 17:25:43.020 I/XonosServer( 8247): Pacchetto: 50 di 75 MB
+12-28 17:25:43.044 D/EGL_emulation( 8247): app_time_stats: avg=1353.62ms min=1353.62ms max=1353.62ms count=1
+12-28 17:25:43.874 I/DropBoxManagerService(  548): add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-28 17:25:43.874 I/DropBoxManagerService(  548): add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-28 17:25:43.875 I/DropBoxManagerService(  548): add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-28 17:25:43.875 I/DropBoxManagerService(  548): add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-28 17:25:43.876 I/DropBoxManagerService(  548): add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-28 17:25:43.876 I/DropBoxManagerService(  548): add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-28 17:25:43.877 I/DropBoxManagerService(  548): add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-28 17:25:43.892 D/ActivityManager(  548): freezing 2969 com.android.chrome
+12-28 17:25:43.933 D/ActivityManager(  548): freezing 3356 com.google.android.documentsui
+12-28 17:25:43.962 D/ActivityManager(  548): freezing 917 com.google.android.permissioncontroller
+12-28 17:25:44.113 I/netd    (  358): tetherGetStats() -> {[]} <0.42ms>
+12-28 17:25:44.118 I/netd    (  358): bandwidthSetGlobalAlert(2097152) <0.20ms>
+12-28 17:25:44.247 I/XonosServer( 8247): Pacchetto: 60 di 75 MB
+12-28 17:25:44.271 D/EGL_emulation( 8247): app_time_stats: avg=1226.61ms min=1226.61ms max=1226.61ms count=1
+12-28 17:25:44.361 I/keystore2(  180): system/security/keystore2/src/watchdog.rs:319 - Watchdog thread idle -> terminating. Have a great day.
+12-28 17:25:44.681 I/AidlLazyServiceRegistrar( 8180): Process has 0 (of 1 available) client(s) in use after notification artd has clients: 0
+12-28 17:25:44.682 I/AidlLazyServiceRegistrar( 8180): Trying to shut down the service. No clients in use for any service in process.
+12-28 17:25:44.854 I/servicemanager(    0): Notifying artd they don't (previously: do) have clients when we now have no record of a client
+12-28 17:25:44.859 I/servicemanager(    0): Unregistering artd
+12-28 17:25:44.861 I/BpBinder(    0): onLastStrongRef automatically unlinking death recipients:
+12-28 17:25:44.687 I/AidlLazyServiceRegistrar( 8180): Unregistered all clients and exiting
+12-28 17:25:44.867 I/init    (    0): Service 'artd' (pid 8180) exited with status 0 oneshot service took 10.874000 seconds in background
+12-28 17:25:44.869 I/init    (    0): Sending signal 9 to service 'artd' (pid 8180) process group...
+12-28 17:25:44.871 I/libprocessgroup(    0): Successfully killed process cgroup uid 1082 pid 8180 in 0ms
+12-28 17:25:45.422 I/netd    (  358): tetherGetStats() -> {[]} <0.66ms>
+12-28 17:25:45.428 I/netd    (  358): bandwidthSetGlobalAlert(2097152) <0.14ms>
+12-28 17:25:45.431 I/netd    (  358): bandwidthRemoveInterfaceQuota(eth0) <0.81ms>
+12-28 17:25:45.432 I/netd    (  358): bandwidthSetInterfaceQuota(eth0, 9223372036854775807) <0.95ms>
+12-28 17:25:45.620 I/XonosServer( 8247): Pacchetto: 70 di 75 MB
+12-28 17:25:45.637 D/EGL_emulation( 8247): app_time_stats: avg=1365.34ms min=1365.34ms max=1365.34ms count=1
+12-28 17:25:46.390 D/OomAdjuster(  548): Not killing cached processes
+12-28 17:25:46.406 I/XonosServer( 8247): Pacchetto: 75 di 75 MB
+12-28 17:25:46.733 I/netd    (  358): tetherGetStats() -> {[]} <0.48ms>
+12-28 17:25:46.738 I/netd    (  358): bandwidthSetGlobalAlert(2097152) <0.11ms>
+12-28 17:25:48.117 D/BoundBrokerSvc( 5363): onUnbind: Intent { act=com.google.android.gms.auth.account.data.service.START pkg=com.google.android.gms }
+12-28 17:25:48.446 D/ConnectivityService(  548): requestNetwork for uid/pid:10130/3041 activeRequest: null callbackRequest: 144 [NetworkRequest [ REQUEST id=145, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10130 RequestorUid: 10130 RequestorPkg: com.google.android.dialer UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+12-28 17:25:48.448 D/WifiNetworkFactory(  548): got request NetworkRequest [ REQUEST id=145, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10130 RequestorUid: 10130 RequestorPkg: com.google.android.dialer UnderlyingNetworks: Null] ]
+12-28 17:25:48.448 D/UntrustedWifiNetworkFactory(  548): got request NetworkRequest [ REQUEST id=145, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10130 RequestorUid: 10130 RequestorPkg: com.google.android.dialer UnderlyingNetworks: Null] ]
+12-28 17:25:48.448 D/OemPaidWifiNetworkFactory(  548): got request NetworkRequest [ REQUEST id=145, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10130 RequestorUid: 10130 RequestorPkg: com.google.android.dialer UnderlyingNetworks: Null] ]
+12-28 17:25:48.448 D/ConnectivityService(  548): NetReassign [145 : null → 100] [c 1] [a 0] [i 1]
+12-28 17:25:48.448 D/MultiInternetWifiNetworkFactory(  548): got request NetworkRequest [ REQUEST id=145, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10130 RequestorUid: 10130 RequestorPkg: com.google.android.dialer UnderlyingNetworks: Null] ]
+12-28 17:25:48.451 I/DialerConstellationSyncWorker( 3041): com.android.dialer.businessvoice.control.worker.ConstellationSyncWorker.startWork:66 starting work
+12-28 17:25:48.451 I/DialerCountryCodeProvider( 3041): com.android.dialer.businessvoice.verifiedcall.impl.i18n.CountryCodeProvider.getSimCountryCodeInternal:85 returning Redacted-2-chars
+12-28 17:25:48.451 I/DialerCachedVerifiedNumberProvider( 3041): com.android.dialer.businessvoice.verifiedcall.impl.constellation.CachedVerifiedNumberProvider.refreshConstellationInfo:190 Retrieving constellation info and refreshing the cache.
+12-28 17:25:48.455 D/BoundBrokerSvc( 5392): onBind: Intent { act=com.google.android.gms.constellation.service.START pkg=com.google.android.gms }
+12-28 17:25:48.455 D/BoundBrokerSvc( 5392): Loading bound service for intent: Intent { act=com.google.android.gms.constellation.service.START pkg=com.google.android.gms }
+12-28 17:25:48.470 D/BoundBrokerSvc( 5392): onBind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+12-28 17:25:48.470 D/BoundBrokerSvc( 5392): Loading bound service for intent: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+12-28 17:25:48.472 D/BoundBrokerSvc( 5392): onUnbind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+12-28 17:25:48.473 E/constellation( 5392): [api_verify_phone_operation] Failed to generate Client Signature
+12-28 17:25:48.473 E/constellation( 5392): acwp: Stored private key deleted
+12-28 17:25:48.473 E/constellation( 5392): 	at acos.e(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-28 17:25:48.473 E/constellation( 5392): 	at acos.d(:com.google.android.gms@231818047@23.18.18 (190800-535401451):1)
+12-28 17:25:48.473 E/constellation( 5392): 	at acoa.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):22)
+12-28 17:25:48.473 E/constellation( 5392): 	at acoa.f(:com.google.android.gms@231818047@23.18.18 (190800-535401451):12)
+12-28 17:25:48.473 E/constellation( 5392): 	at avsy.eo(:com.google.android.gms@231818047@23.18.18 (190800-535401451):1)
+12-28 17:25:48.473 E/constellation( 5392): 	at avtf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):14)
+12-28 17:25:48.473 E/constellation( 5392): 	at dfhf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-28 17:25:48.473 E/constellation( 5392): 	at aced.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-28 17:25:48.473 E/constellation( 5392): 	at aced.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):7)
+12-28 17:25:48.473 E/constellation( 5392): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-28 17:25:48.473 E/constellation( 5392): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-28 17:25:48.473 E/constellation( 5392): 	at acjn.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-28 17:25:48.473 E/constellation( 5392): 	at java.lang.Thread.run(Thread.java:1012)
+12-28 17:25:48.475 W/DialerVerifiedNumberProvider( 3041): com.android.dialer.businessvoice.verifiedcall.impl.constellation.VerifiedNumberProvider.lambda$getConstellationResponse$1:155 Failed to get constellation token.
+12-28 17:25:48.475 W/DialerVerifiedNumberProvider( 3041): nkq: 5004: 
+12-28 17:25:48.475 W/DialerVerifiedNumberProvider( 3041): 	at nov.au(PG:1)
+12-28 17:25:48.475 W/DialerVerifiedNumberProvider( 3041): 	at nnf.g(PG:2)
+12-28 17:25:48.475 W/DialerVerifiedNumberProvider( 3041): 	at npo.a(Unknown Source:2)
+12-28 17:25:48.475 W/DialerVerifiedNumberProvider( 3041): 	at npy.dm(PG:9)
+12-28 17:25:48.475 W/DialerVerifiedNumberProvider( 3041): 	at ncz.onTransact(PG:4)
+12-28 17:25:48.475 W/DialerVerifiedNumberProvider( 3041): 	at android.os.Binder.execTransactInternal(Binder.java:1344)
+12-28 17:25:48.475 W/DialerVerifiedNumberProvider( 3041): 	at android.os.Binder.execTransact(Binder.java:1275)
+12-28 17:25:48.476 W/DialerConstellationSyncWorker( 3041): com.android.dialer.businessvoice.control.worker.ConstellationSyncWorker.lambda$syncConstellation$2:110 Constellation api request failed, status code: 5004
+12-28 17:25:48.477 I/WM-WorkerWrapper( 3041): Worker result RETRY for Work [ id=766f14bb-66bc-4b91-be18-df789ae4fe05, tags={ com.google.apps.tiktok.contrib.work.TikTokListenableWorker, TikTokWorker#com.android.dialer.businessvoice.control.worker.ConstellationSyncWorker } ]
+12-28 17:25:48.506 I/GMS_MM_Logger( 5363): Memory Metric Logging not allowed. Stopping.
+12-28 17:25:48.535 D/BoundBrokerSvc( 5363): onUnbind: Intent { act=com.google.android.contextmanager.service.ContextManagerService.START pkg=com.google.android.gms }
+12-28 17:25:50.721 I/XonosServer( 8247): Pacchetto scaricato e controllato in 15.853 s
+12-28 17:25:50.726 D/CompatibilityChangeReporter( 8247): Compat change id reported: 186082280; UID 10192; state: ENABLED
+12-28 17:25:50.727 D/ConnectivityService(  548): requestNetwork for uid/pid:10192/8247 activeRequest: null callbackRequest: 146 [NetworkRequest [ REQUEST id=147, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: it.xonos.ma UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+12-28 17:25:50.729 D/WifiNetworkFactory(  548): got request NetworkRequest [ REQUEST id=147, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: it.xonos.ma UnderlyingNetworks: Null] ]
+12-28 17:25:50.729 D/UntrustedWifiNetworkFactory(  548): got request NetworkRequest [ REQUEST id=147, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: it.xonos.ma UnderlyingNetworks: Null] ]
+12-28 17:25:50.729 D/OemPaidWifiNetworkFactory(  548): got request NetworkRequest [ REQUEST id=147, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: it.xonos.ma UnderlyingNetworks: Null] ]
+12-28 17:25:50.730 D/ConnectivityService(  548): NetReassign [147 : null → 100] [c 0] [a 0] [i 1]
+12-28 17:25:50.730 D/MultiInternetWifiNetworkFactory(  548): got request NetworkRequest [ REQUEST id=147, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: it.xonos.ma UnderlyingNetworks: Null] ]
+12-28 17:25:50.757 D/EGL_emulation( 8247): app_time_stats: avg=2559.79ms min=791.39ms max=4328.18ms count=2
+12-28 17:25:50.757 I/XonosServer( 8247): Avvio di Music Assistant sul telefono
+12-28 17:25:50.756 W/linker64( 8295): type=1400 audit(0.0:3103): avc:  granted  { execute } for  path="/data/data/it.xonos.ma/no_backup/music-assistant-server/2.10.8-13/bin/python3" dev="dm-40" ino=147867 scontext=u:r:untrusted_app:s0:c192,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c192,c256,c512,c768 tclass=file app=it.xonos.ma
+12-28 17:25:50.756 W/linker64( 8295): type=1400 audit(0.0:3104): avc:  denied  { search } for  name="tests" dev="dm-40" ino=196612 scontext=u:r:untrusted_app:s0:c192,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=it.xonos.ma
+12-28 17:25:50.756 W/linker64( 8295): type=1400 audit(0.0:3105): avc:  denied  { search } for  name="tests" dev="dm-40" ino=196612 scontext=u:r:untrusted_app:s0:c192,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=it.xonos.ma
+12-28 17:25:50.756 W/linker64( 8295): type=1400 audit(0.0:3106): avc:  denied  { search } for  name="tests" dev="dm-40" ino=196612 scontext=u:r:untrusted_app:s0:c192,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=it.xonos.ma
+12-28 17:25:50.756 W/linker64( 8295): type=1400 audit(0.0:3107): avc:  denied  { search } for  name="tests" dev="dm-40" ino=196612 scontext=u:r:untrusted_app:s0:c192,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=it.xonos.ma
+12-28 17:25:50.760 W/linker64( 8295): type=1400 audit(0.0:3108): avc:  granted  { execute } for  path="/data/data/it.xonos.ma/no_backup/music-assistant-server/2.10.8-13/lib/libpython3.13.so" dev="dm-40" ino=147876 scontext=u:r:untrusted_app:s0:c192,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c192,c256,c512,c768 tclass=file app=it.xonos.ma
+12-28 17:25:50.768 W/linker64( 8295): type=1400 audit(0.0:3109): avc:  denied  { read } for  name="overcommit_memory" dev="proc" ino=58224 scontext=u:r:untrusted_app:s0:c192,c256,c512,c768 tcontext=u:object_r:proc_overcommit_memory:s0 tclass=file permissive=0 app=it.xonos.ma
+12-28 17:25:50.792 W/linker64( 8295): type=1400 audit(0.0:3110): avc:  granted  { execute } for  path="/data/data/it.xonos.ma/no_backup/music-assistant-server/2.10.8-13/lib/python3.13/lib-dynload/zlib.cpython-313-x86_64-linux-android.so" dev="dm-40" ino=147946 scontext=u:r:untrusted_app:s0:c192,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c192,c256,c512,c768 tclass=file app=it.xonos.ma
+12-28 17:25:50.844 W/linker64( 8295): type=1400 audit(0.0:3111): avc:  granted  { execute } for  path="/data/data/it.xonos.ma/no_backup/music-assistant-server/2.10.8-13/lib/python3.13/lib-dynload/_heapq.cpython-313-x86_64-linux-android.so" dev="dm-40" ino=147903 scontext=u:r:untrusted_app:s0:c192,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c192,c256,c512,c768 tclass=file app=it.xonos.ma
+12-28 17:25:51.024 W/audit   (    0): audit_lost=2716 audit_rate_limit=5 audit_backlog_limit=64
+12-28 17:25:51.030 E/audit   (    0): rate limit exceeded
+12-28 17:25:50.882 I/XonosServer( 8247): Server: STARTING dopo 16.015 s
+12-28 17:25:51.048 I/XonosServer( 8247): Stato: starting
+12-28 17:25:51.051 I/XonosServer( 8247): INFO Gruppi (cgroup) di Python: 4:memory:/ | 3:cpuset:/top-app | 2:cpu:/top-app | 1:blkio:/ | 0::/uid_10192/pid_8247; dell'app (pid 8247): 4:memory:/ | 3:cpuset:/top-app | 2:cpu:/top-app | 1:blkio:/ | 0::/uid_10192/pid_8247 (uguali); processori: 0-3
+12-28 17:25:51.131 D/StatusBarIconController(  916): ignoring old pipeline callback because the new wifi icon is enabled
+12-28 17:25:52.126 D/StatusBarIconController(  916): ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-28 17:25:52.192 W/linker64( 8295): type=1400 audit(0.0:3197): avc:  granted  { execute } for  path="/data/data/it.xonos.ma/no_backup/music-assistant-server/2.10.8-13/lib/libsqlite3_python.so" dev="dm-40" ino=147879 scontext=u:r:untrusted_app:s0:c192,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c192,c256,c512,c768 tclass=file app=it.xonos.ma
+12-28 17:25:52.192 W/linker64( 8295): type=1400 audit(0.0:3198): avc:  granted  { execute } for  path="/data/data/it.xonos.ma/no_backup/music-assistant-server/2.10.8-13/lib/python3.13/lib-dynload/_sqlite3.cpython-313-x86_64-linux-android.so" dev="dm-40" ino=147921 scontext=u:r:untrusted_app:s0:c192,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c192,c256,c512,c768 tclass=file app=it.xonos.ma
+12-28 17:25:52.524 W/linker64( 8295): type=1400 audit(0.0:3199): avc:  granted  { execute } for  path="/data/data/it.xonos.ma/no_backup/music-assistant-server/2.10.8-13/site-packages/cryptography/hazmat/bindings/_rust.so" dev="dm-40" ino=155855 scontext=u:r:untrusted_app:s0:c192,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c192,c256,c512,c768 tclass=file app=it.xonos.ma
+12-28 17:25:52.528 W/linker64( 8295): type=1400 audit(0.0:3200): avc:  granted  { execute } for  path="/data/data/it.xonos.ma/no_backup/music-assistant-server/2.10.8-13/site-packages/chaquopy/lib/libffi.so" dev="dm-40" ino=155689 scontext=u:r:untrusted_app:s0:c192,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c192,c256,c512,c768 tclass=file app=it.xonos.ma
+12-28 17:25:52.528 W/linker64( 8295): type=1400 audit(0.0:3201): avc:  granted  { execute } for  path="/data/data/it.xonos.ma/no_backup/music-assistant-server/2.10.8-13/site-packages/_cffi_backend.so" dev="dm-40" ino=148434 scontext=u:r:untrusted_app:s0:c192,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c192,c256,c512,c768 tclass=file app=it.xonos.ma
+12-28 17:25:53.196 W/linker64( 8295): type=1400 audit(0.0:3202): avc:  granted  { execute } for  path="/data/data/it.xonos.ma/no_backup/music-assistant-server/2.10.8-13/lib/python3.13/lib-dynload/pyexpat.cpython-313-x86_64-linux-android.so" dev="dm-40" ino=147933 scontext=u:r:untrusted_app:s0:c192,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c192,c256,c512,c768 tclass=file app=it.xonos.ma
+12-28 17:25:53.200 W/linker64( 8295): type=1400 audit(0.0:3203): avc:  granted  { execute } for  path="/data/data/it.xonos.ma/no_backup/music-assistant-server/2.10.8-13/lib/python3.13/lib-dynload/_elementtree.cpython-313-x86_64-linux-android.so" dev="dm-40" ino=147901 scontext=u:r:untrusted_app:s0:c192,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c192,c256,c512,c768 tclass=file app=it.xonos.ma
+12-28 17:25:53.204 W/linker64( 8295): type=1400 audit(0.0:3204): avc:  granted  { execute } for  path="/data/data/it.xonos.ma/no_backup/music-assistant-server/2.10.8-13/site-packages/chaquopy/lib/libjpeg_chaquopy.so" dev="dm-40" ino=155692 scontext=u:r:untrusted_app:s0:c192,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c192,c256,c512,c768 tclass=file app=it.xonos.ma
+12-28 17:25:53.204 W/linker64( 8295): type=1400 audit(0.0:3205): avc:  granted  { execute } for  path="/data/data/it.xonos.ma/no_backup/music-assistant-server/2.10.8-13/site-packages/PIL/_imaging.so" dev="dm-40" ino=148415 scontext=u:r:untrusted_app:s0:c192,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c192,c256,c512,c768 tclass=file app=it.xonos.ma
+12-28 17:25:53.405 D/OomAdjuster(  548): Not killing cached processes
+12-28 17:25:53.524 W/linker64( 8295): type=1400 audit(0.0:3206): avc:  granted  { execute } for  path="/data/data/it.xonos.ma/no_backup/music-assistant-server/2.10.8-13/lib/python3.13/lib-dynload/resource.cpython-313-x86_64-linux-android.so" dev="dm-40" ino=147934 scontext=u:r:untrusted_app:s0:c192,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c192,c256,c512,c768 tclass=file app=it.xonos.ma
+12-28 17:25:54.040 W/audit   (    0): audit_lost=2801 audit_rate_limit=5 audit_backlog_limit=64
+12-28 17:25:54.042 E/audit   (    0): rate limit exceeded
+12-28 17:25:54.135 D/StatusBarIconController(  916): ignoring old pipeline callback because the new wifi icon is enabled
+12-28 17:25:55.536 W/linker64( 8295): type=1400 audit(0.0:3231): avc:  granted  { execute } for  path="/data/data/it.xonos.ma/no_backup/music-assistant-server/2.10.8-13/site-packages/chaquopy/lib/libc++_shared.so" dev="dm-40" ino=155688 scontext=u:r:untrusted_app:s0:c192,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c192,c256,c512,c768 tclass=file app=it.xonos.ma
+12-28 17:25:55.536 W/linker64( 8295): type=1400 audit(0.0:3232): avc:  granted  { execute } for  path="/data/data/it.xonos.ma/no_backup/music-assistant-server/2.10.8-13/site-packages/chaquopy/lib/libgfortran.so.3" dev="dm-40" ino=155691 scontext=u:r:untrusted_app:s0:c192,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c192,c256,c512,c768 tclass=file app=it.xonos.ma
+12-28 17:25:55.536 W/linker64( 8295): type=1400 audit(0.0:3233): avc:  granted  { execute } for  path="/data/data/it.xonos.ma/no_backup/music-assistant-server/2.10.8-13/site-packages/chaquopy/lib/libopenblas.so" dev="dm-40" ino=155693 scontext=u:r:untrusted_app:s0:c192,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c192,c256,c512,c768 tclass=file app=it.xonos.ma
+12-28 17:25:55.536 W/linker64( 8295): type=1400 audit(0.0:3234): avc:  granted  { execute } for  path="/data/data/it.xonos.ma/no_backup/music-assistant-server/2.10.8-13/site-packages/numpy/core/_multiarray_umath.so" dev="dm-40" ino=156901 scontext=u:r:untrusted_app:s0:c192,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c192,c256,c512,c768 tclass=file app=it.xonos.ma
+12-28 17:25:55.560 W/linker64( 8295): type=1400 audit(0.0:3235): avc:  granted  { execute } for  path="/data/data/it.xonos.ma/no_backup/music-assistant-server/2.10.8-13/site-packages/numpy/core/_multiarray_tests.so" dev="dm-40" ino=156900 scontext=u:r:untrusted_app:s0:c192,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c192,c256,c512,c768 tclass=file app=it.xonos.ma
+12-28 17:25:55.750 W/audit   (    0): audit_lost=2825 audit_rate_limit=5 audit_backlog_limit=64
+12-28 17:25:55.751 E/audit   (    0): rate limit exceeded
+12-28 17:25:55.707 I/XonosServer( 8247): INFO Music Assistant pronto sul telefono
+12-28 17:25:55.707 I/XonosServer( 8247): INFO proot: seccomp lo aiuta (ptrace acceleration (seccomp mode 2, new syscall order) enabled)
+12-28 17:25:55.904 I/XonosServer( 8247): Stato: running
+12-28 17:25:55.910 I/ChimeraConfigurator( 5392): Starting update, reason: 4 urgentFeatures: vision.ocr:-1
+12-28 17:25:55.918 I/ChimeraConfigurator( 5392): Detected pending changes for urgent request: [vision.ocr]. Pending module sets: container:2318189190800+mlkit.ocr.common,tflite_dynamite:2640104055100800+tflite_dynamite,vision_ocr:2316024025100000+vision.ocr
+12-28 17:25:55.922 I/GmsDebugLogger( 5392): [73] 1801
+12-28 17:25:55.923 W/ZappDownloader( 5392): No successful module downloads for requested features [vision.ocr].
+12-28 17:25:55.923 I/GmsDebugLogger( 5392): [30] [VisionOcrDynamite.integ:231602402100000],[TfliteDynamiteDynamite.integ:264010405100800],[MlkitOcrCommon.optional:231818100800]
+12-28 17:25:55.925 W/ChimeraConfigService( 5392): Retry attempt was throttled. [CONTEXT service_id=264 ]
+12-28 17:25:55.925 I/GmsDebugLogger( 5392): [83] 1 [vision.ocr]
+12-28 17:25:55.926 W/Vision  ( 5392): Request for optional module download of ocr failed. Request again.
+12-28 17:25:55.926 W/Vision  ( 5392): Would have logged:
+12-28 17:25:55.926 W/Vision  ( 5392): # dsae@37884fe7
+12-28 17:25:55.926 I/Vision  ( 5392): Schedule retrying download ocr at 272170 with backoff 80 seconds
+12-28 17:25:56.033 D/TrafficStats( 8247): tagSocket(127) with statsTag=0xffffffff, statsUid=-1
+12-28 17:25:56.112 D/TrafficStats( 8247): tagSocket(129) with statsTag=0xffffffff, statsUid=-1
+12-28 17:25:56.133 D/TrafficStats( 8247): tagSocket(130) with statsTag=0xffffffff, statsUid=-1
+12-28 17:25:56.134 D/TrafficStats( 8247): tagSocket(131) with statsTag=0xffffffff, statsUid=-1
+12-28 17:25:56.146 I/Xonos   ( 8247): Collegato a Music Assistant 0.0.0 (sul telefono) Music Assistant (localhost) su http://127.0.0.1:8095
+12-28 17:25:56.151 D/TrafficStats( 8247): tagSocket(129) with statsTag=0xffffffff, statsUid=-1
+12-28 17:25:56.160 I/XonosServer( 8247): Xonos: collegato al server sul telefono = true [Ok(place=HOME, version=0.0.0, playlists=0, audio=Ready)]
+12-28 17:25:56.171 D/EGL_emulation( 8247): app_time_stats: avg=2707.18ms min=147.53ms max=5266.83ms count=2
+12-28 17:25:56.251 I/XonosServer( 8247): Xonos: cartella del telefono come servizio (finish)
+12-28 17:25:56.384 I/XonosServer( 8247): Server: RUNNING dopo 21.517 s
+12-28 17:25:57.293 I/XonosServer( 8247): Xonos: 2 brani
+12-28 17:25:57.302 I/MediaController( 8247): Init fd11aa8 [AndroidXMedia3/1.11.1] [emu64xa, sdk_gphone64_x86_64, Google, 34]
+12-28 17:25:57.318 D/CompatibilityChangeReporter(  548): Compat change id reported: 261072174; UID 10192; state: ENABLED
+12-28 17:25:57.327 D/EGL_emulation( 8247): app_time_stats: avg=385.26ms min=98.69ms max=921.84ms count=3
+12-28 17:25:57.349 D/CompatibilityChangeReporter( 8247): Compat change id reported: 160794467; UID 10192; state: ENABLED
+12-28 17:25:57.359 I/MediaSessionImpl( 8247): Init 52a5eec [AndroidXMedia3/1.11.1] [emu64xa, sdk_gphone64_x86_64, Google, 34]
+12-28 17:25:57.372 I/MediaSessionCompat( 8247): Couldn't find a unique registered media button receiver in the given context.
+12-28 17:25:57.374 I/MediaSessionStack(  548): addSession to bottom of stack | record: it.xonos.ma/androidx.media3.session.id. (userId=0)
+12-28 17:25:57.374 V/MediaPlayerList( 1119): onActiveSessionsChanged: number of controllers: 1
+12-28 17:25:57.375 D/MediaPlayerList( 1119): onActiveSessionsChanged: controller: com.google.android.googlequicksearchbox
+12-28 17:25:57.375 V/MediaPlayerList( 1119): onActiveSessionsChanged: number of controllers: 1
+12-28 17:25:57.375 D/MediaPlayerList( 1119): onActiveSessionsChanged: controller: com.google.android.googlequicksearchbox
+12-28 17:25:57.377 I/MediaPlayerList( 1119): sendMediaUpdate: Creating a one item queue for a player with no queue
+12-28 17:25:57.377 D/MediaPlayerList( 1119): sendMediaUpdate state=PlaybackState {state=NONE(0), position=0, buffered position=0, speed=0.0, updated=43984, actions=2409991, custom actions=[Action:mName='Rewind 10 seconds, mIcon=2131234345, mExtras=null, Action:mName='Fast forward 30 second, mIcon=2131234125, mExtras=null, Action:mName='Skip to next episode, mIcon=2131234405, mExtras=null], active item id=-1, error=null}
+12-28 17:25:57.377 D/AvrcpTargetJni( 1119): sendMediaUpdateNative
+12-28 17:25:57.377 I/bt_stack( 1119): [INFO:avrcp_service.cc(515)] virtual void bluetooth::avrcp::AvrcpService::SendMediaUpdate(bool, bool, bool) track_changed=0 :  play_state=0 :  queue=0
+12-28 17:25:57.378 D/CompatibilityChangeReporter(  548): Compat change id reported: 161145287; UID 10192; state: ENABLED
+12-28 17:25:57.379 E/ActivityThread( 8247): Failed to find provider info for androidx.car.app.connection
+12-28 17:25:57.384 V/MediaPlayerList( 1119): onActiveSessionsChanged: number of controllers: 2
+12-28 17:25:57.384 D/MediaPlayerList( 1119): onActiveSessionsChanged: controller: com.google.android.googlequicksearchbox
+12-28 17:25:57.384 D/MediaPlayerList( 1119): onActiveSessionsChanged: controller: it.xonos.ma
+12-28 17:25:57.385 I/MediaPlayerList( 1119): Adding wrapped media player: it.xonos.ma at key: 2
+12-28 17:25:57.385 V/MediaPlayerList( 1119): onActiveSessionsChanged: number of controllers: 2
+12-28 17:25:57.385 D/MediaPlayerList( 1119): onActiveSessionsChanged: controller: com.google.android.googlequicksearchbox
+12-28 17:25:57.386 I/MediaPlayerList( 1119): sendMediaUpdate: Creating a one item queue for a player with no queue
+12-28 17:25:57.386 D/MediaPlayerList( 1119): sendMediaUpdate state=PlaybackState {state=NONE(0), position=0, buffered position=0, speed=0.0, updated=43984, actions=2409991, custom actions=[Action:mName='Rewind 10 seconds, mIcon=2131234345, mExtras=null, Action:mName='Fast forward 30 second, mIcon=2131234125, mExtras=null, Action:mName='Skip to next episode, mIcon=2131234405, mExtras=null], active item id=-1, error=null}
+12-28 17:25:57.386 D/AvrcpTargetJni( 1119): sendMediaUpdateNative
+12-28 17:25:57.386 I/bt_stack( 1119): [INFO:avrcp_service.cc(515)] virtual void bluetooth::avrcp::AvrcpService::SendMediaUpdate(bool, bool, bool) track_changed=0 :  play_state=0 :  queue=0
+12-28 17:25:57.387 D/MediaPlayerList( 1119): onActiveSessionsChanged: controller: it.xonos.ma
+12-28 17:25:57.388 I/MediaPlayerList( 1119): Adding wrapped media player: it.xonos.ma at key: 2
+12-28 17:25:57.391 D/ConnectivityService(  548): requestNetwork for uid/pid:10192/8247 activeRequest: null callbackRequest: 148 [NetworkRequest [ REQUEST id=149, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: it.xonos.ma UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+12-28 17:25:57.393 D/WifiNetworkFactory(  548): got request NetworkRequest [ REQUEST id=149, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: it.xonos.ma UnderlyingNetworks: Null] ]
+12-28 17:25:57.393 D/UntrustedWifiNetworkFactory(  548): got request NetworkRequest [ REQUEST id=149, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: it.xonos.ma UnderlyingNetworks: Null] ]
+12-28 17:25:57.393 D/OemPaidWifiNetworkFactory(  548): got request NetworkRequest [ REQUEST id=149, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: it.xonos.ma UnderlyingNetworks: Null] ]
+12-28 17:25:57.393 D/MultiInternetWifiNetworkFactory(  548): got request NetworkRequest [ REQUEST id=149, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: it.xonos.ma UnderlyingNetworks: Null] ]
+12-28 17:25:57.394 D/ConnectivityService(  548): NetReassign [149 : null → 100] [c 0] [a 1] [i 1]
+12-28 17:25:57.411 I/MediaController( 8247): Init 5ff9f84 [AndroidXMedia3/1.11.1] [emu64xa, sdk_gphone64_x86_64, Google, 34]
+12-28 17:25:57.443 D/TrafficStats( 8247): tagSocket(133) with statsTag=0xffffffff, statsUid=-1
+12-28 17:25:57.465 I/Xonos   ( 8247): Sendspin: server pronto Music Assistant (localhost), ruoli ["player@v1"], porta diretta
+12-28 17:25:57.466 D/Xonos   ( 8247): Gruppo: stopped
+12-28 17:25:57.479 I/Xonos   ( 8247): Lettore pronto in Music Assistant
+12-28 17:25:57.694 I/XonosServer( 8247): Xonos: lettore pronto
+12-28 17:25:57.704 W/linker64( 8346): type=1400 audit(0.0:3273): avc:  granted  { execute } for  path="/data/data/it.xonos.ma/no_backup/music-assistant-server/2.10.8-13/bin/ffmpeg" dev="dm-40" ino=147864 scontext=u:r:untrusted_app:s0:c192,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c192,c256,c512,c768 tclass=file app=it.xonos.ma
+12-28 17:25:57.884 W/audit   (    0): audit_lost=2862 audit_rate_limit=5 audit_backlog_limit=64
+12-28 17:25:57.704 W/linker64( 8346): type=1400 audit(0.0:3274): avc:  denied  { search } for  name="tests" dev="dm-40" ino=196612 scontext=u:r:untrusted_app:s0:c192,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=it.xonos.ma
+12-28 17:25:57.704 W/linker64( 8346): type=1400 audit(0.0:3275): avc:  denied  { search } for  name="tests" dev="dm-40" ino=196612 scontext=u:r:untrusted_app:s0:c192,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=it.xonos.ma
+12-28 17:25:57.704 W/linker64( 8346): type=1400 audit(0.0:3276): avc:  denied  { search } for  name="tests" dev="dm-40" ino=196612 scontext=u:r:untrusted_app:s0:c192,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=it.xonos.ma
+12-28 17:25:57.704 W/linker64( 8346): type=1400 audit(0.0:3277): avc:  denied  { search } for  name="tests" dev="dm-40" ino=196612 scontext=u:r:untrusted_app:s0:c192,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=it.xonos.ma
+12-28 17:25:57.891 E/audit   (    0): rate limit exceeded
+12-28 17:25:57.775 D/Xonos   ( 8247): Gruppo: playing
+12-28 17:25:57.800 I/MediaSessionStack(  548): onPlaybackStateChanged - Pushing session to top | record: it.xonos.ma/androidx.media3.session.id. (userId=0)
+12-28 17:25:57.801 I/Xonos   ( 8247): Server sul telefono: serve per PLAYING
+12-28 17:25:57.809 I/Xonos   ( 8247): Ripresa: copia salvata
+12-28 17:25:57.811 D/CompatibilityChangeReporter(  548): Compat change id reported: 197654537; UID 10192; state: ENABLED
+12-28 17:25:57.822 I/ActivityManager(  548): Background started FGS: Allowed [callingPackage: it.xonos.ma; callingUid: 10192; uidState: TOP ; uidBFSL: [BFSL]; intent: Intent { act=androidx.media3.session.MediaSessionService cmp=it.xonos.ma/.playback.PlaybackService }; code:PROC_STATE_TOP; tempAllowListReason:<null>; targetSdkVersion:34; callerTargetSdkVersion:34; startForegroundCount:0; bindFromPackage:null: isBindService:true]
+12-28 17:25:57.824 D/CompatibilityChangeReporter(  548): Compat change id reported: 170668199; UID 10192; state: ENABLED
+12-28 17:25:57.885 I/Xonos   ( 8247): Sendspin: stream/start (pcm)
+12-28 17:25:57.886 I/Xonos   ( 8247): Stream pcm 48000 Hz, 2 canali
+12-28 17:25:57.887 I/Xonos   ( 8247): Sendspin: primo audio dopo stream/start, con 294 ms di anticipo
+12-28 17:25:57.892 W/AudioFlinger(  417): createTrack_l(): mismatch between requested flags (00000008) and output flags (00000002)
+12-28 17:25:57.892 D/AudioFlinger(  417): Client defaulted notificationFrames to 6000 for frameCount 12000
+12-28 17:25:57.893 D/AF::TrackHandle(  417): OpPlayAudio: track:55 usage:1 not muted
+12-28 17:25:57.905 D/audioserver(  417): FGS Logger Transaction failed
+12-28 17:25:57.905 D/audioserver(  417): -129
+12-28 17:25:57.906 D/MediaSessionService(  548): Media button session is changed to it.xonos.ma/androidx.media3.session.id. (userId=0)
+12-28 17:25:57.907 I/MediaPlayerList( 1119): onMediaKeyEventSessionChanged: token=it.xonos.ma
+12-28 17:25:57.907 I/AiAiEcho( 1796): Settings changed for uri: content://settings/secure/media_button_receiver
+12-28 17:25:57.908 D/MediaPlayerList( 1119): setActivePlayer(): setting player to it.xonos.ma
+12-28 17:25:57.909 I/Xonos   ( 8247): Uscita audio aperta in 21 ms (altoparlante)
+12-28 17:25:57.910 D/AudioMediaPlayerWrapper( 1119): it.xonos.ma Only Title and Artist info sync for metadata
+12-28 17:25:57.913 D/MediaPlayerList( 1119): sendMediaUpdate state=PlaybackState {state=BUFFERING(6), position=0, buffered position=0, speed=0.0, updated=274046, actions=3145651, custom actions=[], active item id=0, error=null}
+12-28 17:25:57.914 D/AudioTrack( 8247): getTimestamp_l(15): device stall time corrected using current time 274158037444
+12-28 17:25:57.914 D/MediaControlGattService( 1119): updatePlayerState: playbackState= PAUSED
+12-28 17:25:57.914 W/MediaControlGattService( 1119): Feature PLAYBACK_SPEED(BIT 8) support: true
+12-28 17:25:57.914 W/MediaControlGattService( 1119): Feature PLAYBACK_SPEED(BIT 8) support: true
+12-28 17:25:57.915 W/MediaControlGattService( 1119): Feature PLAYBACK_SPEED(BIT 8) support: true
+12-28 17:25:57.915 W/MediaControlGattService( 1119): Feature PLAYBACK_SPEED_NOTIFY support: true
+12-28 17:25:57.915 W/MediaControlGattService( 1119): Feature TRACK_POSITION(BIT 7) support: true
+12-28 17:25:57.915 W/MediaControlGattService( 1119): Feature TRACK_POSITION_NOTIFY support: true
+12-28 17:25:57.915 W/MediaControlGattService( 1119): Feature MEDIA_STATE(BIT 17) support: true
+12-28 17:25:57.915 W/MediaControlGattService( 1119): Feature MEDIA_STATE(BIT 17) support: true
+12-28 17:25:57.916 W/MediaControlGattService( 1119): Feature PLAYER_NAME(BIT 1) support: true
+12-28 17:25:57.916 W/MediaControlGattService( 1119): Feature PLAYER_NAME(BIT 1) support: true
+12-28 17:25:57.916 W/MediaControlGattService( 1119): Feature PLAYER_NAME(BIT 1) support: true
+12-28 17:25:57.916 W/MediaControlGattService( 1119): Feature PLAYER_NAME_NOTIFY support: true
+12-28 17:25:57.917 W/MediaControlGattService( 1119): Feature MEDIA_CONTROL_POINT_OPCODES_SUPPORTED(BIT 19) support: true
+12-28 17:25:57.917 W/MediaControlGattService( 1119): Feature PLAYING_ORDER_SUPPORTED(BIT 16) support: true
+12-28 17:25:57.917 W/MediaControlGattService( 1119): Feature PLAYING_ORDER(BIT 15) support: true
+12-28 17:25:57.917 W/MediaControlGattService( 1119): Feature PLAYER_ICON_OBJ_ID(BIT 2) support: false
+12-28 17:25:57.917 W/MediaControlGattService( 1119): Feature PLAYER_ICON_URL(BIT 3) support: false
+12-28 17:25:57.917 W/MediaControlGattService( 1119): Feature MEDIA_CONTROL_POINT_OPCODES_SUPPORTED(BIT 19) support: true
+12-28 17:25:57.917 W/MediaControlGattService( 1119): Feature MEDIA_CONTROL_POINT_OPCODES_SUPPORTED_NOTIFY support: true
+12-28 17:25:57.917 W/MediaControlGattService( 1119): Feature TRACK_TITLE(BIT 5) support: true
+12-28 17:25:57.917 W/MediaControlGattService( 1119): Feature TRACK_TITLE(BIT 5) support: true
+12-28 17:25:57.917 W/MediaControlGattService( 1119): Feature TRACK_TITLE_NOTIFY support: true
+12-28 17:25:57.918 W/MediaControlGattService( 1119): Feature TRACK_DURATION(BIT 6) support: true
+12-28 17:25:57.918 W/MediaControlGattService( 1119): Feature TRACK_DURATION(BIT 6) support: true
+12-28 17:25:57.918 W/MediaControlGattService( 1119): Feature TRACK_DURATION_NOTIFY support: true
+12-28 17:25:57.918 W/MediaControlGattService( 1119): Feature MEDIA_STATE(BIT 17) support: true
+12-28 17:25:57.918 D/MediaControlGattService( 1119): updateMediaStateChar
+12-28 17:25:57.918 W/MediaControlGattService( 1119): Feature MEDIA_STATE(BIT 17) support: true
+12-28 17:25:57.918 D/MediaControlGattService( 1119): updateMediaStateChar setting to state= 2
+12-28 17:25:57.918 W/MediaControlGattService( 1119): Feature MEDIA_STATE(BIT 17) support: true
+12-28 17:25:57.918 W/MediaControlGattService( 1119): Feature SEEKING_SPEED(BIT 9) support: true
+12-28 17:25:57.918 W/MediaControlGattService( 1119): Feature SEEKING_SPEED(BIT 9) support: true
+12-28 17:25:57.918 W/MediaControlGattService( 1119): Feature SEEKING_SPEED(BIT 9) support: true
+12-28 17:25:57.919 W/MediaControlGattService( 1119): Feature TRACK_CHANGED(BIT 4) support: true
+12-28 17:25:57.919 W/MediaControlGattService( 1119): Feature PLAYING_ORDER_SUPPORTED(BIT 16) support: true
+12-28 17:25:57.919 W/MediaControlGattService( 1119): Feature PLAYING_ORDER(BIT 15) support: true
+12-28 17:25:57.919 W/MediaControlGattService( 1119): Feature PLAYING_ORDER_NOTIFY support: true
+12-28 17:25:57.919 W/MediaControlGattService( 1119): Feature MEDIA_STATE(BIT 17) support: true
+12-28 17:25:57.920 I/MediaPlayerList( 1119): onMediaKeyEventSessionChanged: token=it.xonos.ma
+12-28 17:25:57.920 D/MediaPlayerList( 1119): setActivePlayer(): setting player to it.xonos.ma
+12-28 17:25:57.922 I/MediaSessionService(  548): tempAllowlistTargetPkgIfPossible callingPackage:com.google.android.bluetooth targetPackage:it.xonos.ma reason:MediaSessionRecord:android.support.v4.media.session.command.GET_EXTRA_BINDER [WIU] [FGS]
+12-28 17:25:57.924 D/AudioMediaPlayerWrapper( 1119): it.xonos.ma Only Title and Artist info sync for metadata
+12-28 17:25:57.924 D/MediaPlayerList( 1119): sendMediaUpdate state=PlaybackState {state=BUFFERING(6), position=0, buffered position=0, speed=0.0, updated=274046, actions=3145651, custom actions=[], active item id=0, error=null}
+12-28 17:25:57.924 D/AvrcpTargetJni( 1119): sendMediaUpdateNative
+12-28 17:25:57.924 I/bt_stack( 1119): [INFO:avrcp_service.cc(515)] virtual void bluetooth::avrcp::AvrcpService::SendMediaUpdate(bool, bool, bool) track_changed=1 :  play_state=1 :  queue=1
+12-28 17:25:57.924 V/MediaPlayerList( 1119): onActiveSessionsChanged: number of controllers: 2
+12-28 17:25:57.924 D/MediaPlayerList( 1119): onActiveSessionsChanged: controller: it.xonos.ma
+12-28 17:25:57.925 D/MediaPlayerList( 1119): sendMediaUpdate state=PlaybackState {state=BUFFERING(6), position=0, buffered position=0, speed=0.0, updated=274046, actions=3145651, custom actions=[], active item id=0, error=null}
+12-28 17:25:57.925 D/AvrcpTargetJni( 1119): sendMediaUpdateNative
+12-28 17:25:57.925 I/bt_stack( 1119): [INFO:avrcp_service.cc(515)] virtual void bluetooth::avrcp::AvrcpService::SendMediaUpdate(bool, bool, bool) track_changed=0 :  play_state=0 :  queue=0
+12-28 17:25:57.925 D/MediaPlayerList( 1119): onActiveSessionsChanged: controller: com.google.android.googlequicksearchbox
+12-28 17:25:57.926 V/MediaPlayerList( 1119): onActiveSessionsChanged: number of controllers: 2
+12-28 17:25:57.926 D/MediaPlayerList( 1119): onActiveSessionsChanged: controller: it.xonos.ma
+12-28 17:25:57.926 D/MediaPlayerList( 1119): sendMediaUpdate state=PlaybackState {state=BUFFERING(6), position=0, buffered position=0, speed=0.0, updated=274046, actions=3145651, custom actions=[], active item id=0, error=null}
+12-28 17:25:57.926 W/MediaControlGattService( 1119): Feature PLAYER_NAME(BIT 1) support: true
+12-28 17:25:57.927 W/MediaControlGattService( 1119): Feature PLAYER_NAME(BIT 1) support: true
+12-28 17:25:57.927 W/MediaControlGattService( 1119): Feature MEDIA_STATE(BIT 17) support: true
+12-28 17:25:57.927 D/MediaPlayerList( 1119): onActiveSessionsChanged: controller: com.google.android.googlequicksearchbox
+12-28 17:25:57.928 D/AvrcpTargetJni( 1119): sendPlayerSettingsNative
+12-28 17:25:57.928 I/bt_stack( 1119): [INFO:avrcp_service.cc(551)] virtual void bluetooth::avrcp::AvrcpService::SendPlayerSettingsChanged(std::vector<PlayerAttribute>, std::vector<uint8_t>)
+12-28 17:25:57.928 I/bt_stack( 1119): [INFO:avrcp_service.cc(565)] attribute=PlayerAttribute::REPEAT : value=PlayerRepeatValue::OFF
+12-28 17:25:57.928 I/bt_stack( 1119): attribute=PlayerAttribute::SHUFFLE : value=PlayerShuffleValue::OFF
+12-28 17:25:57.928 I/bt_stack( 1119): 
+12-28 17:25:57.933 I/AiAiEcho( 1796): Predicting[0]: 
+12-28 17:25:57.933 I/AiAiEcho( 1796): EchoTargets: 
+12-28 17:25:57.933 I/AiAiEcho( 1796): Filtered by AiAi flag check: 
+12-28 17:25:57.933 I/AiAiEcho( 1796): Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-28 17:25:57.933 I/AiAiEcho( 1796): Predicting[0]: 
+12-28 17:25:57.933 I/AiAiEcho( 1796): EchoTargets: 
+12-28 17:25:57.933 I/AiAiEcho( 1796): Filtered by AiAi flag check: 
+12-28 17:25:57.934 I/AiAiEcho( 1796): Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-28 17:25:57.934 I/AiAiEcho( 1796): #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-28 17:25:57.934 I/AiAiEcho( 1796): #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-28 17:25:57.934 W/PageIndicator(  916): Total number of pages invalid: 0. Assuming 1 page.
+12-28 17:25:57.940 I/Xonos   ( 8247): Uscita audio: primo tempo vero dopo 36 ms (altoparlante), ritardo dopo il buffer 41 ms
+12-28 17:25:57.940 I/Xonos   ( 8247): Avvio a -195 ms dal momento giusto, si sente fra 240 ms
+12-28 17:25:57.953 I/WifiService(  548): acquireWifiLock uid=10192 lockMode=3
+12-28 17:25:57.954 V/AudioMediaPlayerWrapper( 1119): onPlaybackStateChanged(): it.xonos.ma : PlaybackState {state=PLAYING(3), position=8, buffered position=8, speed=1.0, updated=274193, actions=3145651, custom actions=[], active item id=0, error=null}
+12-28 17:25:57.954 D/AudioMediaPlayerWrapper( 1119): it.xonos.ma Only Title and Artist info sync for metadata
+12-28 17:25:57.956 I/MediaFocusControl(  548): requestAudioFocus() from uid/pid 10192/8247 AA=USAGE_MEDIA/CONTENT_TYPE_MUSIC clientId=android.media.AudioManager@dcbf1b4it.xonos.ma.playback.AudioFocus$$ExternalSyntheticLambda0@8b2f1dd callingPack=it.xonos.ma req=1 flags=0x0 sdk=34
+12-28 17:25:57.957 I/AudioService.FadeOutManager(  548): unfadeOutUid() uid:10192
+12-28 17:25:57.964 V/AudioMediaPlayerWrapper( 1119): trySendMediaUpdate(): Metadata has been updated for it.xonos.ma
+12-28 17:25:57.964 D/MediaPlayerList( 1119): sendMediaUpdate state=PlaybackState {state=PLAYING(3), position=16, buffered position=8, speed=1.0, updated=274201, actions=3145651, custom actions=[], active item id=0, error=null}
+12-28 17:25:57.964 D/AvrcpTargetJni( 1119): sendMediaUpdateNative
+12-28 17:25:57.964 I/bt_stack( 1119): [INFO:avrcp_service.cc(515)] virtual void bluetooth::avrcp::AvrcpService::SendMediaUpdate(bool, bool, bool) track_changed=0 :  play_state=1 :  queue=1
+12-28 17:25:57.965 V/AudioMediaPlayerWrapper( 1119): onPlaybackStateChanged(): it.xonos.ma : PlaybackState {state=PLAYING(3), position=8, buffered position=8, speed=1.0, updated=274193, actions=3145651, custom actions=[], active item id=0, error=null}
+12-28 17:25:57.966 W/AudioMediaPlayerWrapper( 1119): onPlaybackStateChanged(): it.xonos.ma tried to update with no new data
+12-28 17:25:57.966 V/AudioMediaPlayerWrapper( 1119): onPlaybackStateChanged(): it.xonos.ma : PlaybackState {state=PLAYING(3), position=8, buffered position=8, speed=1.0, updated=274193, actions=3145651, custom actions=[], active item id=0, error=null}
+12-28 17:25:57.967 D/AudioMediaPlayerWrapper( 1119): it.xonos.ma Only Title and Artist info sync for metadata
+12-28 17:25:57.967 V/AudioMediaPlayerWrapper( 1119): trySendMediaUpdate(): Metadata has been updated for it.xonos.ma
+12-28 17:25:57.967 D/MediaPlayerList( 1119): sendMediaUpdate state=PlaybackState {state=PLAYING(3), position=26, buffered position=8, speed=1.0, updated=274211, actions=3145651, custom actions=[], active item id=0, error=null}
+12-28 17:25:57.967 D/MediaControlGattService( 1119): updatePlayerState: playbackState= PLAYING
+12-28 17:25:57.967 W/MediaControlGattService( 1119): Feature PLAYBACK_SPEED(BIT 8) support: true
+12-28 17:25:57.967 W/MediaControlGattService( 1119): Feature PLAYBACK_SPEED(BIT 8) support: true
+12-28 17:25:57.968 W/MediaControlGattService( 1119): Feature PLAYBACK_SPEED(BIT 8) support: true
+12-28 17:25:57.968 W/MediaControlGattService( 1119): Feature PLAYBACK_SPEED_NOTIFY support: true
+12-28 17:25:57.968 W/MediaControlGattService( 1119): Feature TRACK_POSITION(BIT 7) support: true
+12-28 17:25:57.969 W/MediaControlGattService( 1119): Feature TRACK_POSITION_NOTIFY support: true
+12-28 17:25:57.969 W/MediaControlGattService( 1119): Feature MEDIA_STATE(BIT 17) support: true
+12-28 17:25:57.969 W/MediaControlGattService( 1119): Feature PLAYER_NAME(BIT 1) support: true
+12-28 17:25:57.969 W/MediaControlGattService( 1119): Feature PLAYER_NAME(BIT 1) support: true
+12-28 17:25:57.969 W/MediaControlGattService( 1119): Feature MEDIA_CONTROL_POINT_OPCODES_SUPPORTED(BIT 19) support: true
+12-28 17:25:57.969 W/MediaControlGattService( 1119): Feature MEDIA_STATE(BIT 17) support: true
+12-28 17:25:57.969 D/MediaControlGattService( 1119): updateMediaStateChar
+12-28 17:25:57.969 W/MediaControlGattService( 1119): Feature MEDIA_STATE(BIT 17) support: true
+12-28 17:25:57.969 D/MediaControlGattService( 1119): updateMediaStateChar setting to state= 1
+12-28 17:25:57.969 W/MediaControlGattService( 1119): Feature MEDIA_STATE(BIT 17) support: true
+12-28 17:25:57.970 W/MediaControlGattService( 1119): Feature SEEKING_SPEED(BIT 9) support: true
+12-28 17:25:57.970 W/MediaControlGattService( 1119): Feature SEEKING_SPEED(BIT 9) support: true
+12-28 17:25:57.970 W/MediaControlGattService( 1119): Feature SEEKING_SPEED(BIT 9) support: true
+12-28 17:25:57.970 V/AudioMediaPlayerWrapper( 1119): onPlaybackStateChanged(): it.xonos.ma : PlaybackState {state=PLAYING(3), position=8, buffered position=8, speed=1.0, updated=274193, actions=3145651, custom actions=[], active item id=0, error=null}
+12-28 17:25:57.970 W/AudioMediaPlayerWrapper( 1119): onPlaybackStateChanged(): it.xonos.ma tried to update with no new data
+12-28 17:25:58.004 D/AudioFlinger(  417): mixer(0x7cbacda66930) throttle end: throttle time(36)
+12-28 17:25:58.029 W/NotificationHistory(  548): Attempted to add notif for locked/gone/disabled user 0
+12-28 17:25:58.031 W/AiAiEcho( 1796): LyftNotificationParser Ridesharing ETA not enabled
+12-28 17:25:58.031 W/AiAiEcho( 1796): SmartspaceNotificationPredictor no parser can handle this notification or notification is invalid
+12-28 17:25:58.057 D/EGL_emulation(  916): app_time_stats: avg=25926.88ms min=25926.88ms max=25926.88ms count=1
+12-28 17:25:58.191 W/AiAiEcho( 1796): LyftNotificationParser Ridesharing ETA not enabled
+12-28 17:25:58.191 W/AiAiEcho( 1796): SmartspaceNotificationPredictor no parser can handle this notification or notification is invalid
+12-28 17:25:58.197 D/CompatibilityChangeReporter(  548): Compat change id reported: 203800354; UID 10192; state: ENABLED
+12-28 17:25:58.238 D/MediaResumeListener(  916): Checking for service component for it.xonos.ma
+12-28 17:25:58.239 D/MediaResumeListener(  916): Testing if we can connect to ComponentInfo{it.xonos.ma/it.xonos.ma.playback.PlaybackService}
+12-28 17:25:58.252 I/MR2ServiceImpl(  548): startScan | manager: 1
+12-28 17:25:58.266 W/LocalMediaManager(  916): BluetoothAdapter is null or muting expected device not exist
+12-28 17:25:58.268 D/ConnectivityService(  548): NetReassign [no changes] [c 0] [a 1] [i 1]
+12-28 17:25:58.270 I/CastDatabase( 5363): Opening the database
+12-28 17:25:58.272 D/MediaDeviceManager(  916): Can not get LocalBluetoothLeBroadcast
+12-28 17:25:58.275 D/MediaDeviceManager(  916): Can not get LocalBluetoothLeBroadcast
+12-28 17:25:58.279 I/CastSocket( 5363): Adding new CastClientAuthKeyManager. [CONTEXT service_id=161 ]
+12-28 17:25:58.281 I/MediaBrowserService( 8247): No root for client com.android.systemui from service android.service.media.MediaBrowserService$ServiceBinder$1
+12-28 17:25:58.289 W/DiscoveryManager( 5363): BroadcastReceiver not registered
+12-28 17:25:58.293 E/MediaBrowser(  916): onConnectFailed for ComponentInfo{it.xonos.ma/it.xonos.ma.playback.PlaybackService}
+12-28 17:25:58.293 D/ResumeMediaBrowser(  916): Connection failed for ComponentInfo{it.xonos.ma/it.xonos.ma.playback.PlaybackService}
+12-28 17:25:58.294 E/MediaResumeListener(  916): Cannot resume with ComponentInfo{it.xonos.ma/it.xonos.ma.playback.PlaybackService}
+12-28 17:25:58.298 I/SQLiteCastDBHelper( 5363): Creating cast database
+12-28 17:25:58.313 W/ConstraintSet(  916): id unknown center_vertical_guideline
+12-28 17:25:58.313 W/ConstraintSet(  916): id unknown action_button_guideline
+12-28 17:25:58.313 W/ConstraintSet(  916): id unknown icon
+12-28 17:25:58.313 W/ConstraintSet(  916): id unknown media_seamless
+12-28 17:25:58.313 W/ConstraintSet(  916): id unknown media_action_barrier_start
+12-28 17:25:58.313 W/ConstraintSet(  916): id unknown media_action_barrier_end
+12-28 17:25:58.313 W/ConstraintSet(  916): id unknown media_action_barrier_top
+12-28 17:25:58.313 W/ConstraintSet(  916): id unknown remove_text
+12-28 17:25:58.313 W/ConstraintSet(  916): id unknown settings
+12-28 17:25:58.313 W/ConstraintSet(  916): id unknown dismiss
+12-28 17:25:58.313 W/ConstraintSet(  916): id unknown cancel
+12-28 17:25:58.321 W/ConstraintSet(  916): id unknown center_vertical_guideline
+12-28 17:25:58.322 W/ConstraintSet(  916): id unknown action_button_guideline
+12-28 17:25:58.322 W/ConstraintSet(  916): id unknown icon
+12-28 17:25:58.323 W/ConstraintSet(  916): id unknown media_seamless
+12-28 17:25:58.323 W/ConstraintSet(  916): id unknown media_action_barrier_start
+12-28 17:25:58.324 W/ConstraintSet(  916): id unknown media_action_barrier_end
+12-28 17:25:58.324 W/ConstraintSet(  916): id unknown media_action_barrier_top
+12-28 17:25:58.324 W/ConstraintSet(  916): id unknown remove_text
+12-28 17:25:58.324 W/ConstraintSet(  916): id unknown settings
+12-28 17:25:58.324 W/ConstraintSet(  916): id unknown dismiss
+12-28 17:25:58.324 W/ConstraintSet(  916): id unknown cancel
+12-28 17:25:58.330 W/ConstraintSet(  916): id unknown center_vertical_guideline
+12-28 17:25:58.330 W/ConstraintSet(  916): id unknown action_button_guideline
+12-28 17:25:58.331 W/ConstraintSet(  916): id unknown icon
+12-28 17:25:58.331 W/ConstraintSet(  916): id unknown media_seamless
+12-28 17:25:58.331 W/ConstraintSet(  916): id unknown media_action_barrier_start
+12-28 17:25:58.332 W/ConstraintSet(  916): id unknown media_action_barrier_end
+12-28 17:25:58.332 W/ConstraintSet(  916): id unknown media_action_barrier_top
+12-28 17:25:58.332 W/ConstraintSet(  916): id unknown remove_text
+12-28 17:25:58.332 W/ConstraintSet(  916): id unknown settings
+12-28 17:25:58.332 W/ConstraintSet(  916): id unknown dismiss
+12-28 17:25:58.333 W/ConstraintSet(  916): id unknown cancel
+12-28 17:25:58.337 W/ConstraintSet(  916): id unknown center_vertical_guideline
+12-28 17:25:58.338 W/ConstraintSet(  916): id unknown action_button_guideline
+12-28 17:25:58.338 W/ConstraintSet(  916): id unknown icon
+12-28 17:25:58.338 W/ConstraintSet(  916): id unknown media_seamless
+12-28 17:25:58.339 W/ConstraintSet(  916): id unknown media_action_barrier_start
+12-28 17:25:58.340 W/ConstraintSet(  916): id unknown media_action_barrier_end
+12-28 17:25:58.340 W/ConstraintSet(  916): id unknown media_action_barrier_top
+12-28 17:25:58.340 W/ConstraintSet(  916): id unknown remove_text
+12-28 17:25:58.341 W/ConstraintSet(  916): id unknown settings
+12-28 17:25:58.341 W/ConstraintSet(  916): id unknown dismiss
+12-28 17:25:58.341 W/ConstraintSet(  916): id unknown cancel
+12-28 17:25:58.356 I/DiscoveryManager( 5363): Filter criteria(null) scannerFlags(2)
+12-28 17:25:58.358 W/DatabaseProcessor( 5363): processLocalDevices: failed to get the network info with non-null networkId.
+12-28 17:25:58.359 I/CastMediaRouteProvider( 5363): Published 0 routes
+12-28 17:25:58.365 D/LocalImageResolver(  916): Couldn't use ImageDecoder for drawable, falling back to non-resized load.
+12-28 17:25:58.398 W/ConstraintSet(  916): id unknown center_vertical_guideline
+12-28 17:25:58.398 W/ConstraintSet(  916): id unknown action_button_guideline
+12-28 17:25:58.398 W/ConstraintSet(  916): id unknown icon
+12-28 17:25:58.398 W/ConstraintSet(  916): id unknown media_seamless
+12-28 17:25:58.398 W/ConstraintSet(  916): id unknown media_action_barrier_start
+12-28 17:25:58.398 W/ConstraintSet(  916): id unknown media_action_barrier_end
+12-28 17:25:58.399 W/ConstraintSet(  916): id unknown media_action_barrier_top
+12-28 17:25:58.399 W/ConstraintSet(  916): id unknown remove_text
+12-28 17:25:58.399 W/ConstraintSet(  916): id unknown settings
+12-28 17:25:58.399 W/ConstraintSet(  916): id unknown dismiss
+12-28 17:25:58.399 W/ConstraintSet(  916): id unknown cancel
+12-28 17:25:59.189 I/netd    (  358): tetherGetStats() -> {[]} <0.44ms>
+12-28 17:25:59.191 I/netd    (  358): bandwidthSetGlobalAlert(2097152) <0.09ms>
+12-28 17:25:59.192 I/netd    (  358): bandwidthRemoveInterfaceQuota(eth0) <0.77ms>
+12-28 17:25:59.193 I/netd    (  358): bandwidthSetInterfaceQuota(eth0, 9223372036854775807) <0.71ms>
+12-28 17:26:00.018 I/AiAiEcho( 1796): Predicting[0]: 
+12-28 17:26:00.018 I/AiAiEcho( 1796): EchoTargets: 
+12-28 17:26:00.018 I/AiAiEcho( 1796): Filtered by AiAi flag check: 
+12-28 17:26:00.018 I/AiAiEcho( 1796): Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-28 17:26:00.018 I/AiAiEcho( 1796): #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-28 17:26:00.029 W/PageIndicator(  916): Total number of pages invalid: 0. Assuming 1 page.
+12-28 17:26:00.034 D/EGL_emulation(  916): app_time_stats: avg=658.70ms min=148.39ms max=1612.25ms count=3
+12-28 17:26:00.953 V/AudioMediaPlayerWrapper( 1119): onPlaybackStateChanged(): it.xonos.ma : PlaybackState {state=PLAYING(3), position=3011, buffered position=3011, speed=1.0, updated=277196, actions=3145651, custom actions=[], active item id=0, error=null}
+12-28 17:26:00.954 D/AudioMediaPlayerWrapper( 1119): it.xonos.ma Only Title and Artist info sync for metadata
+12-28 17:26:00.955 V/AudioMediaPlayerWrapper( 1119): trySendMediaUpdate(): Metadata has been updated for it.xonos.ma
+12-28 17:26:00.955 D/MediaPlayerList( 1119): sendMediaUpdate state=PlaybackState {state=PLAYING(3), position=3013, buffered position=3011, speed=1.0, updated=277198, actions=3145651, custom actions=[], active item id=0, error=null}
+12-28 17:26:00.955 D/AvrcpTargetJni( 1119): sendMediaUpdateNative
+12-28 17:26:00.955 I/bt_stack( 1119): [INFO:avrcp_service.cc(515)] virtual void bluetooth::avrcp::AvrcpService::SendMediaUpdate(bool, bool, bool) track_changed=0 :  play_state=1 :  queue=0
+12-28 17:26:00.955 V/AudioMediaPlayerWrapper( 1119): onPlaybackStateChanged(): it.xonos.ma : PlaybackState {state=PLAYING(3), position=3011, buffered position=3011, speed=1.0, updated=277196, actions=3145651, custom actions=[], active item id=0, error=null}
+12-28 17:26:00.956 D/AudioMediaPlayerWrapper( 1119): it.xonos.ma Only Title and Artist info sync for metadata
+12-28 17:26:00.957 V/AudioMediaPlayerWrapper( 1119): trySendMediaUpdate(): Metadata has been updated for it.xonos.ma
+12-28 17:26:00.957 D/MediaPlayerList( 1119): sendMediaUpdate state=PlaybackState {state=PLAYING(3), position=3015, buffered position=3011, speed=1.0, updated=277200, actions=3145651, custom actions=[], active item id=0, error=null}
+12-28 17:26:00.957 D/MediaControlGattService( 1119): updatePlayerState: playbackState= PLAYING
+12-28 17:26:00.957 W/MediaControlGattService( 1119): Feature PLAYBACK_SPEED(BIT 8) support: true
+12-28 17:26:00.957 W/MediaControlGattService( 1119): Feature PLAYBACK_SPEED(BIT 8) support: true
+12-28 17:26:00.957 W/MediaControlGattService( 1119): Feature PLAYBACK_SPEED(BIT 8) support: true
+12-28 17:26:00.957 W/MediaControlGattService( 1119): Feature TRACK_POSITION(BIT 7) support: true
+12-28 17:26:00.957 W/MediaControlGattService( 1119): Feature TRACK_POSITION_NOTIFY support: true
+12-28 17:26:00.957 W/MediaControlGattService( 1119): Feature MEDIA_STATE(BIT 17) support: true
+12-28 17:26:00.957 W/MediaControlGattService( 1119): Feature MEDIA_STATE(BIT 17) support: true
+12-28 17:26:00.958 W/MediaControlGattService( 1119): Feature PLAYER_NAME(BIT 1) support: true
+12-28 17:26:00.958 W/MediaControlGattService( 1119): Feature PLAYER_NAME(BIT 1) support: true
+12-28 17:26:00.958 W/MediaControlGattService( 1119): Feature MEDIA_CONTROL_POINT_OPCODES_SUPPORTED(BIT 19) support: true
+12-28 17:26:00.958 W/MediaControlGattService( 1119): Feature MEDIA_STATE(BIT 17) support: true
+12-28 17:26:00.958 W/MediaControlGattService( 1119): Feature MEDIA_STATE(BIT 17) support: true
+12-28 17:26:00.958 W/MediaControlGattService( 1119): Feature SEEKING_SPEED(BIT 9) support: true
+12-28 17:26:00.958 W/MediaControlGattService( 1119): Feature SEEKING_SPEED(BIT 9) support: true
+12-28 17:26:00.958 W/MediaControlGattService( 1119): Feature SEEKING_SPEED(BIT 9) support: true
+12-28 17:26:01.048 W/linker64( 8295): type=1400 audit(0.0:3306): avc:  denied  { ioctl } for  path="/proc/8247/stat" dev="proc" ino=71880 ioctlcmd=0x5401 scontext=u:r:untrusted_app:s0:c192,c256,c512,c768 tcontext=u:r:untrusted_app:s0:c192,c256,c512,c768 tclass=file permissive=0 app=it.xonos.ma
+12-28 17:26:01.048 W/linker64( 8295): type=1400 audit(0.0:3307): avc:  denied  { ioctl } for  path="/proc/8247/cmdline" dev="proc" ino=71868 ioctlcmd=0x5401 scontext=u:r:untrusted_app:s0:c192,c256,c512,c768 tcontext=u:r:untrusted_app:s0:c192,c256,c512,c768 tclass=file permissive=0 app=it.xonos.ma
+12-28 17:26:01.048 W/linker64( 8295): type=1400 audit(0.0:3308): avc:  denied  { ioctl } for  path="/proc/8295/stat" dev="proc" ino=71906 ioctlcmd=0x5401 scontext=u:r:untrusted_app:s0:c192,c256,c512,c768 tcontext=u:r:untrusted_app:s0:c192,c256,c512,c768 tclass=file permissive=0 app=it.xonos.ma
+12-28 17:26:01.048 W/linker64( 8295): type=1400 audit(0.0:3309): avc:  denied  { ioctl } for  path="/proc/8295/cmdline" dev="proc" ino=71069 ioctlcmd=0x5401 scontext=u:r:untrusted_app:s0:c192,c256,c512,c768 tcontext=u:r:untrusted_app:s0:c192,c256,c512,c768 tclass=file permissive=0 app=it.xonos.ma
+12-28 17:26:02.126 D/StatusBarIconController(  916): ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-28 17:26:02.933 D/OomAdjuster(  548): Not killing cached processes
+12-28 17:26:03.517 D/BoundBrokerSvc( 5392): onUnbind: Intent { act=com.google.android.gms.constellation.service.START pkg=com.google.android.gms }
+12-28 17:26:03.711 D/ActivityManager(  548): freezing 5285 com.google.android.settings.intelligence
+12-28 17:26:03.959 V/AudioMediaPlayerWrapper( 1119): onPlaybackStateChanged(): it.xonos.ma : PlaybackState {state=PLAYING(3), position=6017, buffered position=6017, speed=1.0, updated=280202, actions=3145651, custom actions=[], active item id=0, error=null}
+12-28 17:26:03.959 D/AudioMediaPlayerWrapper( 1119): it.xonos.ma Only Title and Artist info sync for metadata
+12-28 17:26:03.960 V/AudioMediaPlayerWrapper( 1119): trySendMediaUpdate(): Metadata has been updated for it.xonos.ma
+12-28 17:26:03.960 D/MediaPlayerList( 1119): sendMediaUpdate state=PlaybackState {state=PLAYING(3), position=6018, buffered position=6017, speed=1.0, updated=280203, actions=3145651, custom actions=[], active item id=0, error=null}
+12-28 17:26:03.960 D/MediaControlGattService( 1119): updatePlayerState: playbackState= PLAYING
+12-28 17:26:03.960 W/MediaControlGattService( 1119): Feature PLAYBACK_SPEED(BIT 8) support: true
+12-28 17:26:03.960 W/MediaControlGattService( 1119): Feature PLAYBACK_SPEED(BIT 8) support: true
+12-28 17:26:03.960 W/MediaControlGattService( 1119): Feature PLAYBACK_SPEED(BIT 8) support: true
+12-28 17:26:03.960 W/MediaControlGattService( 1119): Feature TRACK_POSITION(BIT 7) support: true
+12-28 17:26:03.960 W/MediaControlGattService( 1119): Feature TRACK_POSITION_NOTIFY support: true
+12-28 17:26:03.960 W/MediaControlGattService( 1119): Feature MEDIA_STATE(BIT 17) support: true
+12-28 17:26:03.960 W/MediaControlGattService( 1119): Feature MEDIA_STATE(BIT 17) support: true
+12-28 17:26:03.961 W/MediaControlGattService( 1119): Feature PLAYER_NAME(BIT 1) support: true
+12-28 17:26:03.961 W/MediaControlGattService( 1119): Feature PLAYER_NAME(BIT 1) support: true
+12-28 17:26:03.961 W/MediaControlGattService( 1119): Feature MEDIA_CONTROL_POINT_OPCODES_SUPPORTED(BIT 19) support: true
+12-28 17:26:03.961 W/MediaControlGattService( 1119): Feature MEDIA_STATE(BIT 17) support: true
+12-28 17:26:03.961 W/MediaControlGattService( 1119): Feature MEDIA_STATE(BIT 17) support: true
+12-28 17:26:03.961 W/MediaControlGattService( 1119): Feature SEEKING_SPEED(BIT 9) support: true
+12-28 17:26:03.961 W/MediaControlGattService( 1119): Feature SEEKING_SPEED(BIT 9) support: true
+12-28 17:26:03.961 W/MediaControlGattService( 1119): Feature SEEKING_SPEED(BIT 9) support: true
+12-28 17:26:03.961 V/AudioMediaPlayerWrapper( 1119): onPlaybackStateChanged(): it.xonos.ma : PlaybackState {state=PLAYING(3), position=6017, buffered position=6017, speed=1.0, updated=280202, actions=3145651, custom actions=[], active item id=0, error=null}
+12-28 17:26:03.963 D/AudioMediaPlayerWrapper( 1119): it.xonos.ma Only Title and Artist info sync for metadata
+12-28 17:26:03.963 V/AudioMediaPlayerWrapper( 1119): trySendMediaUpdate(): Metadata has been updated for it.xonos.ma
+12-28 17:26:03.963 D/MediaPlayerList( 1119): sendMediaUpdate state=PlaybackState {state=PLAYING(3), position=6022, buffered position=6017, speed=1.0, updated=280207, actions=3145651, custom actions=[], active item id=0, error=null}
+12-28 17:26:03.963 D/AvrcpTargetJni( 1119): sendMediaUpdateNative
+12-28 17:26:03.963 I/bt_stack( 1119): [INFO:avrcp_service.cc(515)] virtual void bluetooth::avrcp::AvrcpService::SendMediaUpdate(bool, bool, bool) track_changed=0 :  play_state=1 :  queue=0
+12-28 17:26:05.549 I/netd    (  358): tetherGetStats() -> {[]} <0.45ms>
+12-28 17:26:05.551 I/netd    (  358): bandwidthSetGlobalAlert(2097152) <0.08ms>
+12-28 17:26:06.048 W/linker64( 8295): type=1400 audit(0.0:3310): avc:  denied  { ioctl } for  path="/proc/8247/stat" dev="proc" ino=71880 ioctlcmd=0x5401 scontext=u:r:untrusted_app:s0:c192,c256,c512,c768 tcontext=u:r:untrusted_app:s0:c192,c256,c512,c768 tclass=file permissive=0 app=it.xonos.ma
+12-28 17:26:06.048 W/linker64( 8295): type=1400 audit(0.0:3311): avc:  denied  { ioctl } for  path="/proc/8247/cmdline" dev="proc" ino=71868 ioctlcmd=0x5401 scontext=u:r:untrusted_app:s0:c192,c256,c512,c768 tcontext=u:r:untrusted_app:s0:c192,c256,c512,c768 tclass=file permissive=0 app=it.xonos.ma
+12-28 17:26:06.048 W/linker64( 8295): type=1400 audit(0.0:3312): avc:  denied  { ioctl } for  path="/proc/8295/stat" dev="proc" ino=71906 ioctlcmd=0x5401 scontext=u:r:untrusted_app:s0:c192,c256,c512,c768 tcontext=u:r:untrusted_app:s0:c192,c256,c512,c768 tclass=file permissive=0 app=it.xonos.ma
+12-28 17:26:06.048 W/linker64( 8295): type=1400 audit(0.0:3313): avc:  denied  { ioctl } for  path="/proc/8295/cmdline" dev="proc" ino=71069 ioctlcmd=0x5401 scontext=u:r:untrusted_app:s0:c192,c256,c512,c768 tcontext=u:r:untrusted_app:s0:c192,c256,c512,c768 tclass=file permissive=0 app=it.xonos.ma
+12-28 17:26:06.145 D/StatusBarIconController(  916): ignoring old pipeline callback because the new wifi icon is enabled
+12-28 17:26:06.640 I/NearbyDiscovery( 5363): FastPair: isDestroyable: Scanner is alive. [CONTEXT service_id=265 ]
+12-28 17:26:06.640 I/NearbyDiscovery( 5363): DiscoveryService: Skip stopSelf(), fast pair controller is not destroyable. [CONTEXT service_id=265 ]
+12-28 17:26:06.692 I/FastPair( 5392): ServiceBindHelper: auto unpin triggered, uri = content://com.google.android.gms.nearby.fastpair/method_bind_service_for_discovery_item?is_bind=false
+12-28 17:26:06.693 I/FastPair( 5392): ServiceBindHelper.onSliceUnpinned, unpin slice, uri = content://com.google.android.gms.nearby.fastpair/method_bind_service_for_discovery_item?is_bind=false
+12-28 17:26:06.964 V/AudioMediaPlayerWrapper( 1119): onPlaybackStateChanged(): it.xonos.ma : PlaybackState {state=PLAYING(3), position=9022, buffered position=9022, speed=1.0, updated=283207, actions=3145651, custom actions=[], active item id=0, error=null}
+12-28 17:26:06.965 D/AudioMediaPlayerWrapper( 1119): it.xonos.ma Only Title and Artist info sync for metadata
+12-28 17:26:06.965 V/AudioMediaPlayerWrapper( 1119): trySendMediaUpdate(): Metadata has been updated for it.xonos.ma
+12-28 17:26:06.965 D/MediaPlayerList( 1119): sendMediaUpdate state=PlaybackState {state=PLAYING(3), position=9024, buffered position=9022, speed=1.0, updated=283209, actions=3145651, custom actions=[], active item id=0, error=null}
+12-28 17:26:06.965 D/MediaControlGattService( 1119): updatePlayerState: playbackState= PLAYING
+12-28 17:26:06.965 W/MediaControlGattService( 1119): Feature PLAYBACK_SPEED(BIT 8) support: true
+12-28 17:26:06.965 W/MediaControlGattService( 1119): Feature PLAYBACK_SPEED(BIT 8) support: true
+12-28 17:26:06.965 W/MediaControlGattService( 1119): Feature PLAYBACK_SPEED(BIT 8) support: true
+12-28 17:26:06.965 W/MediaControlGattService( 1119): Feature TRACK_POSITION(BIT 7) support: true
+12-28 17:26:06.965 W/MediaControlGattService( 1119): Feature TRACK_POSITION_NOTIFY support: true
+12-28 17:26:06.965 W/MediaControlGattService( 1119): Feature MEDIA_STATE(BIT 17) support: true
+12-28 17:26:06.965 W/MediaControlGattService( 1119): Feature MEDIA_STATE(BIT 17) support: true
+12-28 17:26:06.966 W/MediaControlGattService( 1119): Feature PLAYER_NAME(BIT 1) support: true
+12-28 17:26:06.966 W/MediaControlGattService( 1119): Feature PLAYER_NAME(BIT 1) support: true
+12-28 17:26:06.966 W/MediaControlGattService( 1119): Feature MEDIA_CONTROL_POINT_OPCODES_SUPPORTED(BIT 19) support: true
+12-28 17:26:06.966 W/MediaControlGattService( 1119): Feature MEDIA_STATE(BIT 17) support: true
+12-28 17:26:06.966 W/MediaControlGattService( 1119): Feature MEDIA_STATE(BIT 17) support: true
+12-28 17:26:06.966 W/MediaControlGattService( 1119): Feature SEEKING_SPEED(BIT 9) support: true
+12-28 17:26:06.966 W/MediaControlGattService( 1119): Feature SEEKING_SPEED(BIT 9) support: true
+12-28 17:26:06.966 W/MediaControlGattService( 1119): Feature SEEKING_SPEED(BIT 9) support: true
+12-28 17:26:06.966 V/AudioMediaPlayerWrapper( 1119): onPlaybackStateChanged(): it.xonos.ma : PlaybackState {state=PLAYING(3), position=9022, buffered position=9022, speed=1.0, updated=283207, actions=3145651, custom actions=[], active item id=0, error=null}
+12-28 17:26:06.967 D/AudioMediaPlayerWrapper( 1119): it.xonos.ma Only Title and Artist info sync for metadata
+12-28 17:26:06.968 V/AudioMediaPlayerWrapper( 1119): trySendMediaUpdate(): Metadata has been updated for it.xonos.ma
+12-28 17:26:06.968 D/MediaPlayerList( 1119): sendMediaUpdate state=PlaybackState {state=PLAYING(3), position=9026, buffered position=9022, speed=1.0, updated=283211, actions=3145651, custom actions=[], active item id=0, error=null}
+12-28 17:26:06.968 D/AvrcpTargetJni( 1119): sendMediaUpdateNative
+12-28 17:26:06.968 I/bt_stack( 1119): [INFO:avrcp_service.cc(515)] virtual void bluetooth::avrcp::AvrcpService::SendMediaUpdate(bool, bool, bool) track_changed=0 :  play_state=1 :  queue=0
+12-28 17:26:09.833 I/XonosServer( 8247): Xonos: suona=true posizione=11.892 s brano=01 Tone 1
+12-28 17:26:09.834 I/MediaController( 8247): Release fd11aa8 [AndroidXMedia3/1.11.1] [emu64xa, sdk_gphone64_x86_64, Google, 34] [media3.common, media3.session]
+12-28 17:26:09.847 D/OomAdjuster(  548): Not killing cached processes
+12-28 17:26:09.852 D/EGL_emulation( 8247): app_time_stats: avg=6262.48ms min=392.34ms max=12132.62ms count=2
+12-28 17:26:09.965 V/AudioMediaPlayerWrapper( 1119): onPlaybackStateChanged(): it.xonos.ma : PlaybackState {state=PLAYING(3), position=12023, buffered position=12023, speed=1.0, updated=286208, actions=3145651, custom actions=[], active item id=0, error=null}
+12-28 17:26:09.966 D/AudioMediaPlayerWrapper( 1119): it.xonos.ma Only Title and Artist info sync for metadata
+12-28 17:26:09.967 V/AudioMediaPlayerWrapper( 1119): trySendMediaUpdate(): Metadata has been updated for it.xonos.ma
+12-28 17:26:09.967 D/MediaPlayerList( 1119): sendMediaUpdate state=PlaybackState {state=PLAYING(3), position=12025, buffered position=12023, speed=1.0, updated=286210, actions=3145651, custom actions=[], active item id=0, error=null}
+12-28 17:26:09.967 D/AvrcpTargetJni( 1119): sendMediaUpdateNative
+12-28 17:26:09.967 I/bt_stack( 1119): [INFO:avrcp_service.cc(515)] virtual void bluetooth::avrcp::AvrcpService::SendMediaUpdate(bool, bool, bool) track_changed=0 :  play_state=1 :  queue=0
+12-28 17:26:09.967 V/AudioMediaPlayerWrapper( 1119): onPlaybackStateChanged(): it.xonos.ma : PlaybackState {state=PLAYING(3), position=12023, buffered position=12023, speed=1.0, updated=286208, actions=3145651, custom actions=[], active item id=0, error=null}
+12-28 17:26:09.968 D/AudioMediaPlayerWrapper( 1119): it.xonos.ma Only Title and Artist info sync for metadata
+12-28 17:26:09.968 V/AudioMediaPlayerWrapper( 1119): trySendMediaUpdate(): Metadata has been updated for it.xonos.ma
+12-28 17:26:09.968 D/MediaPlayerList( 1119): sendMediaUpdate state=PlaybackState {state=PLAYING(3), position=12027, buffered position=12023, speed=1.0, updated=286212, actions=3145651, custom actions=[], active item id=0, error=null}
+12-28 17:26:09.969 D/MediaControlGattService( 1119): updatePlayerState: playbackState= PLAYING
+12-28 17:26:09.969 W/MediaControlGattService( 1119): Feature PLAYBACK_SPEED(BIT 8) support: true
+12-28 17:26:09.969 W/MediaControlGattService( 1119): Feature PLAYBACK_SPEED(BIT 8) support: true
+12-28 17:26:09.969 W/MediaControlGattService( 1119): Feature PLAYBACK_SPEED(BIT 8) support: true
+12-28 17:26:09.969 W/MediaControlGattService( 1119): Feature TRACK_POSITION(BIT 7) support: true
+12-28 17:26:09.969 W/MediaControlGattService( 1119): Feature TRACK_POSITION_NOTIFY support: true
+12-28 17:26:09.969 W/MediaControlGattService( 1119): Feature MEDIA_STATE(BIT 17) support: true
+12-28 17:26:09.969 W/MediaControlGattService( 1119): Feature MEDIA_STATE(BIT 17) support: true
+12-28 17:26:09.969 W/MediaControlGattService( 1119): Feature PLAYER_NAME(BIT 1) support: true
+12-28 17:26:09.969 W/MediaControlGattService( 1119): Feature PLAYER_NAME(BIT 1) support: true
+12-28 17:26:09.969 W/MediaControlGattService( 1119): Feature MEDIA_CONTROL_POINT_OPCODES_SUPPORTED(BIT 19) support: true
+12-28 17:26:09.969 W/MediaControlGattService( 1119): Feature MEDIA_STATE(BIT 17) support: true
+12-28 17:26:09.969 W/MediaControlGattService( 1119): Feature MEDIA_STATE(BIT 17) support: true
+12-28 17:26:09.969 W/MediaControlGattService( 1119): Feature SEEKING_SPEED(BIT 9) support: true
+12-28 17:26:09.969 W/MediaControlGattService( 1119): Feature SEEKING_SPEED(BIT 9) support: true
+12-28 17:26:09.969 W/MediaControlGattService( 1119): Feature SEEKING_SPEED(BIT 9) support: true

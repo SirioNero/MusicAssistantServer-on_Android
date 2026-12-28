@@ -1,0 +1,5 @@
+server 0.0.0, schema 65, base http://127.0.0.1:8095
+brani: 2; suono 01 Tone 1 (library://track/1)
+lettore Xonos (xonos-1355c66688eb) pronto
+lettore xonos-1355c66688eb: playing, 15.1 s suonati
+suona

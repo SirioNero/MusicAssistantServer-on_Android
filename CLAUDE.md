@@ -1472,9 +1472,18 @@ diario.
   - Provato: `MyGlassCheckKt` (19 prove nuove: lo stato letto, i servizi caricati in tempo, `AGAIN` e poi `ALL`, la 0.8.1 e la
     0.8.0, l'attesa contata da collegati, i servizi che non si caricano, `From.LOADING` non tenuta e vuota senza risposta, la
     ricerca che fallisce) e `StartingCheckKt` col finto `tools/harness/starting_ma.py` (lo stato del primo messaggio, l'evento,
-    l'evento perso letto con `info`, nessuno stato, uno sconosciuto, `info` che non c'è, la connessione nuova). La prova vera è
-    sotto, «Provato su GitHub». **Non provato**: sul telefono, con Spotify vero, col server sul telefono vero (quanto ci mette
-    Spotify a caricarsi lì non è misurato).
+    l'evento perso letto con `info`, nessuno stato, uno sconosciuto, `info` che non c'è, la connessione nuova).
+  - Provato su GitHub con myGlass vera (corsa 52322059024 di myGlass, banco `ci/try-music-servizi`, risultati in
+    `ci/preview-ci-try-music-servizi`, `STATES="server-starting back"` in `try_music.py`; la 0.9.0 firmata della Release a
+    mano 52306193226; Xonos di 37b2bb0, senza 95fab77, che tocca solo `release` e la fine di una connessione vecchia). Server
+    appena partito (Xonos congelata, server fermo, il tocco lo fa ripartire), «vento»: con Android 17 la libreria in 2,1 s
+    con `MORE`, i servizi caricati 4,4 s dopo il collegamento, poi `ALL` con 3 brani 10,4 s dopo la sua domanda (a schermo a
+    15,8 s dal tocco); con Android 15 la libreria in 6,5 s (c'era da collegarsi) con `MORE`, i servizi 3,4 s dopo il
+    collegamento, `ALL` con 3 brani in 9,5 s (a schermo a 18,6 s). I primi brani non si muovono, gli altri vengono sotto. Il
+    giro dopo, «sabbia», col server pronto, come prima: la libreria in 2,0 s con `MORE`, `ALL` con 3 brani in 4,0 s, senza
+    aspettare. Il margine: 4,4 s su 5, con Music Assistant sul runner.
+  - **Non provato**: sul telefono, con Spotify vero, col server sul telefono vero (quanto ci mette Spotify a caricarsi lì non
+    è misurato), la 0.8.1 con il server appena partito (solo `MyGlassCheckKt`).
 - Da portare in myCar: solo `Searches` (il suo `PlaybackService` ha la stessa mappa; non è esportato, e viaggi e
   `ServerKeeper` lì non ci sono). `QuickSearches`, `Silences` e `Menu.songs` servono solo a myGlass, che myCar non lo fa
   cercare.
